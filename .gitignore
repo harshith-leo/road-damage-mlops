@@ -1,0 +1,11 @@
+﻿.venv/
+__pycache__/
+*.pyc
+data/
+models/*.pt
+models/*.onnx
+runs/
+mlruns/
+*.db
+.env
+node_modules/
