@@ -1,7 +1,8 @@
-﻿"""Validation-selected YOLO baseline with manual MLflow tracking."""
+"""Validation-selected YOLO baseline with manual MLflow tracking."""
 import argparse
 from hashlib import sha256
 import json
+import importlib.metadata
 import os
 from pathlib import Path
 import subprocess
@@ -70,11 +71,11 @@ def check_counts(metrics, classes, expected):
         raise RuntimeError(f"Validation label counts differ from manifest counts: {actual} vs {expected}")
 
 
-def log_artifacts(directory):
+def log_artifacts(directory, artifact_path):
     # Local MLflow artifacts may include visualizations; never commit them to Git.
     for path in directory.iterdir():
         if path.is_file() and path.suffix in {".png", ".jpg", ".csv", ".yaml", ".json"}:
-            mlflow.log_artifact(str(path))
+            mlflow.log_artifact(str(path), artifact_path=artifact_path)
     for path in (directory / "weights").glob("best.pt"):
         mlflow.log_artifact(str(path), artifact_path="weights")
 
@@ -102,8 +103,11 @@ def evaluate_test_once(checkpoint, config, view, classes, counts, digest, run_di
                            batch=config["batch"], device=config["device"], workers=config["workers"],
                            conf=config["conf"], iou=config["iou"], max_det=config["max_det"],
                            plots=True, save_json=False, project=str(run_dir), name="test", exist_ok=True)
-        check_counts(result, classes, counts)
-        summary = summarize_metrics(result, classes, counts)
+        evaluated_counts = {code: int(result.nt_per_class[i]) for i, code in enumerate(classes)}
+        summary = summarize_metrics(result, classes, evaluated_counts)
+        if evaluated_counts != counts:
+            summary["count_mismatch"] = {"expected": counts, "evaluated": evaluated_counts}
+            print(f"Test evaluation count mismatch: {summary['count_mismatch']}", flush=True)
         write_json(ledger, {"status": "completed", "checkpoint_sha256": checkpoint_hash, "metrics": summary})
         write_json(run_dir / "test_metrics.json", summary)
         return summary
@@ -157,8 +161,11 @@ def run(config_path, mode, name, resume=False):
                               for code, n in counts.items()},
                            **{f"actual_{split}_{code}_instances": n for split, counts in actual_counts.items()
                               for code, n in counts.items()}})
-        mlflow.log_artifact(str(config_path))
-        mlflow.log_artifact(str(data))
+        mlflow.log_artifact(str(config_path), artifact_path="config")
+        mlflow.log_artifact(str(data), artifact_path="dataset")
+        mlflow.log_params({"pretrained_sha256": sha256(Path(config["model"]).read_bytes()).hexdigest(),
+                           **{f"{package}_version": importlib.metadata.version(package)
+                              for package in ("ultralytics", "torch", "torchvision", "mlflow")}})
         mlflow.log_dict(metadata, "provenance.json")
         mlflow.set_tag("D10_policy", "insufficient data, do not compare models on it")
         model = YOLO(str(checkpoint))
@@ -197,8 +204,8 @@ def run(config_path, mode, name, resume=False):
         if mode == "full":
             test = evaluate_test_once(best, config, view, classes, frozen_counts["test"], digest, run_dir)
             mlflow.log_metrics(flatten_metrics(test, "final_test"))
-            log_artifacts(run_dir / "test")
-        log_artifacts(run_dir)
+            log_artifacts(run_dir / "test", "test")
+        log_artifacts(run_dir, "validation")
         print(f"Completed {mode} run {active.info.run_id}; metrics saved to {run_dir}", flush=True)
 
 

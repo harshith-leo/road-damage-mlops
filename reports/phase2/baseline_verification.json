@@ -1,0 +1,28 @@
+{
+  "mlflow_run_id": "a3b6658e9a164a82a6ec17b9c646bb27",
+  "status": "FINISHED",
+  "epochs_logged": 30,
+  "best_epoch": 29,
+  "best_epoch_metric": 0.12239188029303556,
+  "checkpoint_sha256": "3f084a12a430e61c87fd481190bdffa15ee36d97f28c61739c69932f87d85ede",
+  "pretrained_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "test_metric_history_count": 1,
+  "dataset_tag": "phase-1-leakage-checked",
+  "dvc_hash": "5b4e500eb9090b06485eae772b570d81.dir",
+  "git_commit": "4d1137043c3ec0deab31f156c0b12b05ae7dd80e",
+  "package_versions": {
+    "ultralytics": "8.4.228",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "mlflow": "3.18.0"
+  },
+  "fused_layers": 121,
+  "fused_parameters": 2390464,
+  "gflops": 5.4,
+  "training_hours": 0.94,
+  "periodic_checkpoint": {
+    "path": "runs\\phase2\\baseline\\weights\\epoch25.pt",
+    "epoch_zero_based": 25,
+    "has_optimizer": true
+  }
+}

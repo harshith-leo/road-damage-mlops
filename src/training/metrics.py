@@ -1,4 +1,4 @@
-﻿"""Explicit per-class AP and macro aggregation."""
+"""Explicit per-class AP and macro aggregation."""
 from statistics import mean
 
 
@@ -34,7 +34,7 @@ def summarize_metrics(metrics, classes, counts):
 
 def flatten_metrics(summary, split):
     values = {f"{split}/{key}": value for key, value in summary.items()
-              if key != "classes" and value is not None}
+              if isinstance(value, (int, float))}
     for code, metrics in summary["classes"].items():
         values.update({f"{split}/{code}/{key}": value for key, value in metrics.items()
                        if key != "warning" and value is not None})

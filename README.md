@@ -12,6 +12,19 @@ Dataset citation: Arya et al. (2024), *RDD2022: A multi-national image dataset f
 
 The authors' repository identifies the images as CC BY-SA 4.0. The Figshare record's license could not be independently verified during this audit. Dataset images and annotation previews remain local.
 
+## Baseline results (YOLO26n)
+
+| Split | mAP50 (all 4) | mAP50-95 (all 4) | mAP50 (D00/D20/D40) | mAP50-95 (D00/D20/D40) |
+|---|---:|---:|---:|---:|
+| Validation | 0.2345 | 0.0922 | 0.3105 | 0.1224 |
+| Held-out test | 0.3246 | 0.1463 | 0.4257 | 0.1920 |
+
+The checkpoint was selected using validation three-class mAP50-95; epoch 29 was best in a 30-epoch run. Test was evaluated once. These are weak baseline metrics, especially test pothole recall (0.3054), and further controlled comparison is needed before a demo can be described as dependable. Source artifacts: [validation](reports/phase2/baseline_val_metrics.json), [test](reports/phase2/baseline_test_metrics.json), [run verification](reports/phase2/baseline_verification.json).
+
+D10: 8 validation and 9 test instances, **insufficient data, do not compare models on it**.
+
+See [Phase 2 notes](docs/phases/phase-2.md) for training, metrics and interview preparation.
+
 ## Limitations (evaluation draft)
 
 - The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.

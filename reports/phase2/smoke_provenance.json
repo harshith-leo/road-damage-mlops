@@ -1,0 +1,41 @@
+{
+  "mlflow_run_id": "11d675f310794d64b21506c2bd159067",
+  "git_commit": "4d1137043c3ec0deab31f156c0b12b05ae7dd80e",
+  "dataset_tag": "phase-1-leakage-checked",
+  "data_hash": "5b4e500eb9090b06485eae772b570d81.dir",
+  "mode": "smoke",
+  "frozen_counts": {
+    "train": {
+      "D00": 1154,
+      "D10": 51,
+      "D20": 1484,
+      "D40": 2642
+    },
+    "val": {
+      "D00": 228,
+      "D10": 8,
+      "D20": 262,
+      "D40": 306
+    },
+    "test": {
+      "D00": 173,
+      "D10": 9,
+      "D20": 275,
+      "D40": 239
+    }
+  },
+  "actual_train_val_counts": {
+    "train": {
+      "D00": 27,
+      "D10": 1,
+      "D20": 42,
+      "D40": 80
+    },
+    "val": {
+      "D00": 16,
+      "D10": 1,
+      "D20": 19,
+      "D40": 43
+    }
+  }
+}
