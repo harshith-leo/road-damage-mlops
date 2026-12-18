@@ -148,7 +148,8 @@ def prepare(config):
     for first, second in zip(ordered, ordered[1:]):
         gap = int(second.image.stem.rsplit("_", 1)[-1]) - int(first.image.stem.rsplit("_", 1)[-1])
         distance = (first.fingerprint ^ second.fingerprint).bit_count()
-        if gap <= 5 and distance <= 5:
+        if (gap <= config["near_duplicate_index_gap"] and
+                distance <= config["near_duplicate_hash_distance"]):
             adjacent.append(assignments[first.image.name] != assignments[second.image.name])
     if output.exists():
         raise FileExistsError(f"{output} already exists; use a new output_root for regeneration")
@@ -200,3 +201,4 @@ if __name__ == "__main__":
     parser.add_argument("--config", default="configs/data.yaml")
     args = parser.parse_args()
     prepare(yaml.safe_load(Path(args.config).read_text(encoding="utf-8-sig")))
+

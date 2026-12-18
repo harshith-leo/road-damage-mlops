@@ -1,0 +1,11 @@
+Python        : 3.11.9
+PyTorch       : 2.15.0+cu132
+CUDA built    : 13.2
+CUDA available: True
+GPU           : NVIDIA GeForce RTX 4060 Laptop GPU
+VRAM          : 8.0 GB
+10x 4096 matmul: 0.520s
+Found https://ultralytics.com/images/bus.jpg locally at bus.jpg
+YOLO detections on sample image: 5
+
+OK: environment is ready.

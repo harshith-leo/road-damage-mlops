@@ -9,3 +9,5 @@ block_size: 100
 fractions: [0.70, 0.15, 0.15]
 rare_class_instances: 100
 preview_count: 6
+near_duplicate_index_gap: 5
+near_duplicate_hash_distance: 5

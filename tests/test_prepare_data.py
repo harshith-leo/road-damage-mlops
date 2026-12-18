@@ -31,3 +31,24 @@ def test_block_split_disjoint_and_reproducible():
     assert not groups[0] & groups[2]
     assert not groups[1] & groups[2]
     assert sum(map(len, first.values())) == len(samples)
+
+def test_prepared_manifests_share_holdout():
+    root = Path("data/prepared")
+    if not (root / "combined_test.txt").is_file():
+        pytest.skip("Run data preparation to validate real manifests")
+    sets = {}
+    for variant in ("india", "combined"):
+        for split in ("train", "val", "test"):
+            paths = (root / f"{variant}_{split}.txt").read_text().splitlines()
+            assert len(paths) == len(set(paths))
+            sets[variant, split] = set(paths)
+            for path in paths:
+                assert (root / path).is_file()
+                label = root / path.replace("/images/", "/labels/").replace(".jpg", ".txt")
+                assert label.is_file()
+    for split in ("val", "test"):
+        assert sets["india", split] == sets["combined", split]
+        assert all("/India/" in p for p in sets["combined", split])
+    assert not sets["india", "val"] & sets["india", "test"]
+    assert not sets["combined", "train"] & (sets["india", "val"] | sets["india", "test"])
+    assert sets["india", "train"] <= sets["combined", "train"]

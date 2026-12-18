@@ -1,0 +1,6 @@
+outs:
+- md5: f176655e311ea998949c5564b5e52e58.dir
+  size: 1578948197
+  nfiles: 42088
+  hash: md5
+  path: prepared

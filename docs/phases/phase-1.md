@@ -25,3 +25,50 @@ Pitfalls include non-target classes, malformed or out-of-bounds boxes, duplicate
 4. Why keep India-only evaluation? The intended domain is India, so holding its test set fixed lets us compare training-country choices.
 5. How does DVC complement Git? Git versions code and content pointers, while DVC versions large datasets in a cache and remote.
 6. What cannot this split prove? It cannot guarantee route or city independence or generalization to Mumbai phone images.
+
+## Verification and results
+
+Commands run from the project root using the existing virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_env.py
+git status --short --branch
+git log -5 --oneline
+.\.venv\Scripts\python.exe -m src.data.prepare
+.\.venv\Scripts\python.exe scripts/render_eda.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+- [Environment output](../../reports/environment.txt) confirms CUDA on RTX 4060 with 8 GB VRAM and five YOLO detections in the smoke test.
+- [EDA](../../reports/eda.md) and [machine-readable measurements](../../reports/eda.json) contain the full source audit, split counts and box statistics.
+- [Metadata count cross-check](../../reports/metadata_counts.csv) agrees with extracted train and official test counts.
+- India: 7,706 valid labeled images. Train 5,370, validation 1,146, test 1,190. All images are 720 × 720.
+- Japan: one malformed target annotation (Japan_001265, zero-width D20 box) caused exclusion of that image. Czech: all 2,829 labeled images are valid.
+- Four adjacent India image pairs met the visual similarity heuristic; none crossed splits. No byte-identical duplicate was found in the valid labeled images across the three countries. True sequence and route boundaries remain unknown.
+- D10 has 45 training, 15 validation, and 8 test boxes. AP and recall for D10 are too unstable for strong claims. A single missed ground-truth D10 instance changes test recall by 12.5 percentage points. Preserve the evaluation split and consider the combined training experiment as planned.
+- Three pytest tests passed, including an integration check of actual manifests and labels. Ultralytics check_det_dataset resolved the India YAML and manifests successfully. Six local training previews were inspected and their boxes align with plausible annotated road damage. They are excluded from Git.
+- A broad existing Git ignore pattern also matched src/data; it was scoped to dataset directories. The existing tracked smoke-test model and bus image were removed from the index and remain locally available.
+- DVC attempted to write a shared cache to ProgramData and failed with access denied. Setting DVC_SITE_CACHE_DIR and core.site_cache_dir to an ignored workspace folder resolved the problem.
+- The Figshare record page could not be accessed through the web research tool. The authors' GitHub README declares CC BY-SA 4.0, and we preserve attribution and avoid redistributing dataset images.
+
+For future training, use the absolute path to data/prepared/india.yaml. The combined YAML uses the identical India validation and test manifests. Run preparation against a fresh output_root to regenerate safely.
+
+### DVC snapshot
+
+```powershell
+$env:DVC_SITE_CACHE_DIR = "$PWD\.dvc-store\site-cache"
+.\.venv\Scripts\dvc.exe add data/prepared
+.\.venv\Scripts\dvc.exe push -j 8
+.\.venv\Scripts\dvc.exe status
+```
+
+The [DVC pointer](../../data/prepared.dvc) records directory hash f176655e311ea998949c5564b5e52e58.dir, 42,088 files, and 1,578,948,197 bytes. The local remote is ignored under .dvc-store/remote. This is a separate local store for transfer practice, but loss of the drive could destroy both cache and remote. Use the same local remote to pull the snapshot when available.
+
+DVC add completed, push transferred 33,242 unique cache objects, and the explicit pointer checks returned:
+
+```text
+Data and pipelines are up to date.
+Cache and remote 'local' are in sync.
+```
+
+DVC stores repeated content once (including identical empty label files), which accounts for the difference between snapshot file count and cache object count.
