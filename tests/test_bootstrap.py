@@ -52,3 +52,14 @@ def test_record_manifest_includes_empty_images(tmp_path):
     manifest.write_text("images/India/a.jpg\nimages/India/c.jpg\n")
     with pytest.raises(RuntimeError):
         verify_manifest_records(records,manifest)
+
+def test_cluster_bootstrap_group_membership(tmp_path):
+    import json
+    from src.evaluation.bootstrap import cluster_membership
+    path=tmp_path/"groups.json"
+    path.write_text(json.dumps({"groups":[["a.jpg","c.jpg"],["b.jpg"],["d.jpg"]]}))
+    membership,units=cluster_membership(["a.jpg","b.jpg","c.jpg"],path)
+    assert units==2
+    assert membership.tolist()==[0,1,0]
+    with pytest.raises(ValueError,match="crosses"):
+        cluster_membership(["a.jpg","b.jpg"],path)

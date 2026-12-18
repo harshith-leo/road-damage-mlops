@@ -17,10 +17,14 @@ from src.evaluation.bootstrap import bootstrap
 def interval_metrics(directory, summary, config, manifest):
     verify_manifest_records(directory / "image_records.npz", manifest)
     intervals, draws = bootstrap(directory / "image_records.npz", config["bootstrap_draws"],
-                                 config["bootstrap_seed"])
+                                 config["bootstrap_seed"], Path(config["data_root"]) / "similarity_groups.json")
     for key, values in intervals["metrics"].items():
         if abs(values["point"] - summary[key]) > 1e-6:
             raise RuntimeError(f"AP mismatch for {key}: bootstrap {values['point']} vs official {summary[key]}")
+    image_intervals, image_draws = bootstrap(directory / "image_records.npz", config["bootstrap_draws"],
+                                             config["bootstrap_seed"])
+    intervals["image_level"] = image_intervals
+    np.save(directory / "image_bootstrap_draws.npy", image_draws)
     np.save(directory / "bootstrap_draws.npy", draws)
     write_json(directory / "bootstrap.json", intervals)
     return intervals
@@ -45,8 +49,10 @@ def capture_val(checkpoint, config, view, classes, counts, run_dir):
 
 
 def interval_log(intervals, split):
-    return {f"{split}/{name}_ci_{bound}": row[bound] for name,row in intervals["metrics"].items()
-            for bound in ("lower","upper")}
+    return {**{f"{split}/{name}_ci_{bound}": row[bound] for name,row in intervals["metrics"].items()
+               for bound in ("lower","upper")},
+            **{f"{split}/{name}_image_ci_{bound}": row[bound] for name,row in intervals["image_level"]["metrics"].items()
+               for bound in ("lower","upper")}}
 
 
 def select_on_val(results):
@@ -66,10 +72,10 @@ def select_on_val(results):
         if (ci["lower"] <= reference["upper"] and ci["upper"] >= reference["lower"]) or abs(top["val"]["map50_95_3"]-row["val"]["map50_95_3"]) <= observed_spread:
             comparable.append(row)
     chosen = min(comparable, key=lambda row: (
-        row["model"] != "nano", row["scope"] != "india", -row["val"]["map50_95_3"]))
+        row["model"] != "nano", row["scope"] != "india", row["imgsz"], -row["val"]["map50_95_3"]))
     return {"selected": chosen["name"], "highest_validation_map50_95_3": top["name"],
             "comparable_validation_candidates": [row["name"] for row in comparable], "observed_seed_spread":observed_spread,
-            "rule": "Highest validation three-class mAP50-95; among overlapping CIs or differences within observed seed spread prefer nano, then India-only, then higher validation mAP."}
+            "rule": "Highest validation three-class mAP50-95; among overlapping CIs or differences within observed seed spread prefer nano, then India-only, then lower input size, then higher validation mAP."}
 
 
 def run(plan_path):
@@ -93,6 +99,7 @@ def run(plan_path):
         val_history = np.atleast_1d(val_history)
         row = {"name":name,"scope":config["scope"],"model":experiment["model"],
                "seed":config["seed"],"epoch_budget":config["epochs"],"actual_epochs":len(val_history),
+               "imgsz":config["imgsz"],"termination":"epoch cap" if len(val_history)>=config["epochs"] else "early stopping",
                "run_id":metadata["mlflow_run_id"],"checkpoint":str(checkpoint),
                "country_train_counts":metadata["country_train_counts"],
                "val":summary,"val_ci":intervals}
@@ -142,10 +149,13 @@ def run(plan_path):
             files=[Path(configs[pair[scope]["name"]]["runs_root"])/pair[scope]["name"]/
                    ("val_capture" if split=="val" else "test")/"bootstrap_draws.npy" for scope in ("india","combined")]
             difference=np.load(files[1])-np.load(files[0])
+            image_difference=np.load(files[1].with_name("image_bootstrap_draws.npy"))-np.load(files[0].with_name("image_bootstrap_draws.npy"))
             pair["india"].setdefault("scope_differences",{})[split]={
                 metric:{"difference":pair["combined"][split][metric]-pair["india"][split][metric],
                         "lower":float(np.percentile(difference[:,index],2.5)),
-                        "upper":float(np.percentile(difference[:,index],97.5))}
+                        "upper":float(np.percentile(difference[:,index],97.5)),
+                        "image_lower":float(np.percentile(image_difference[:,index],2.5)),
+                        "image_upper":float(np.percentile(image_difference[:,index],97.5))}
                 for metric,index in (("map50_3",2),("map50_95_3",3))}
     write_json(report_dir/"model_results.json",results)
 

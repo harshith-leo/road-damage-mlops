@@ -26,3 +26,8 @@
 - **Selection isolation.** Defer every comparison test evaluation until a validation-only selection is recorded. A common checkpoint/data-hash ledger prevents repeat test inference; saving per-image matches in the same pass enables test bootstrap later without model inference.
 - **D40 operating point.** Lower confidence can improve pothole recall at increased false-positive workload. The existing 640-trained model did not improve when inferred at 800 or 960, so retain 640 training and compare confidence points on validation. Human reviewers still face substantial false positives and missed objects.
 - **Raw ONNX contract.** Preserve the Phase 2 traditional one-to-many head with nms=None raw ONNX export. CPU decoder uses class-wise NMS and inverse letterbox scaling. Confirmed 1×8×8400 output for the four-class 640 baseline; full FP32/INT8 parity belongs to Phase 4.
+
+## 2026-12-19 — Phase 3 approved queue
+
+- **Uncertainty and extra resolution experiment.** Primary intervals now resample similarity groups; retain image-level values. Small boxes account for 73 of 137 missed baseline D40 annotations at the F2 operating point, triggering the requested 960-pixel run after the timing probe. Same 80-epoch cap and patience; comparison remains validation-selected. The extra run increases estimated training to about 13.88 GPU-hours.
+- **Detached execution.** Start a hidden PowerShell queue with separate log files and exclusive lock; checkpoint resume and completed-run skipping permit continuation after session interruption. Combined evaluation remains identical India-only; equal epoch budgets imply more combined minibatches and optimizer exposure. Measure CPU model-only and end-to-end latency separately.

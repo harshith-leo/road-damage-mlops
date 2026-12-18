@@ -71,6 +71,13 @@ def training_country_counts(config, frozen):
                           else report["unique_by_country"][country]["instances"])
                 for country in countries}
     paths = manifest_paths(Path(config["data_root"]), "train", scope)
+    root = Path(config["data_root"])
+    if scope == "combined":
+        for split in ("val", "test"):
+            heldout = manifest_paths(root, split)
+            combined = [Path(line) for line in (root / f"combined_{split}.txt").read_text().splitlines() if line]
+            if heldout != combined or any(path.parts[1] != "India" for path in heldout) or set(paths).intersection(heldout):
+                raise RuntimeError(f"Combined {split} manifest violates India holdout isolation")
     actual_countries = {path.parts[1] for path in paths}
     if actual_countries != set(countries):
         raise RuntimeError("Training manifest differs from configured countries")
@@ -164,7 +171,11 @@ def run(config_path, mode, name, resume=False):
     mlflow.set_tracking_uri(f"sqlite:///{Path(config['tracking']['database']).resolve().as_posix()}")
     mlflow.set_experiment(config["tracking"]["experiment"])
     mlflow.autolog(disable=True)
-    checkpoint = run_dir / "weights" / "last.pt" if resume else Path(config["model"])
+    last_checkpoint = run_dir / "weights" / "last.pt"
+    resume_weights = resume and last_checkpoint.is_file()
+    if resume and not resume_weights and (run_dir / "results.csv").exists():
+        raise RuntimeError("Training history exists but last checkpoint is missing")
+    checkpoint = last_checkpoint if resume_weights else Path(config["model"])
     if not checkpoint.is_file():
         raise FileNotFoundError(checkpoint)
     old = json.loads(metadata_path.read_text()) if resume else None
@@ -196,7 +207,7 @@ def run(config_path, mode, name, resume=False):
         mlflow.log_dict(metadata, "provenance.json")
         mlflow.set_tag("D10_policy", "insufficient data, do not compare models on it")
         model = YOLO(str(checkpoint))
-        if not resume:
+        if not resume_weights:
             model.model.yaml["end2end"] = config["end2end"]
 
         def log_epoch(trainer):
@@ -211,7 +222,7 @@ def run(config_path, mode, name, resume=False):
                   f"3={summary['map50_95_3']}", flush=True)
 
         model.add_callback("on_model_save", log_epoch)
-        if resume:
+        if resume_weights:
             model.train(trainer=ValidationTrainer, resume=True, data=str(data))
         else:
             model.train(trainer=ValidationTrainer, data=str(data),

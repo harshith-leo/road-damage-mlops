@@ -1,0 +1,30 @@
+{
+  "train_country_images": {
+    "India": 5394,
+    "Japan": 10505,
+    "Czech": 2829
+  },
+  "train_minibatches_per_epoch_batch16": {
+    "india": 338,
+    "combined": 1171
+  },
+  "heldout": {
+    "val": {
+      "images": 1156,
+      "countries": {
+        "India": 1156
+      },
+      "identical_ordered_manifests": true,
+      "overlap_combined_train": 0
+    },
+    "test": {
+      "images": 1156,
+      "countries": {
+        "India": 1156
+      },
+      "identical_ordered_manifests": true,
+      "overlap_combined_train": 0
+    }
+  },
+  "checkpoint_selection": "ValidationTrainer.validate uses India validation three-class mAP50-95; training YAML omits test and full runs defer test."
+}

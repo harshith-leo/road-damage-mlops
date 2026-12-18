@@ -15,7 +15,7 @@ import numpy as np
 import yaml
 from ultralytics import YOLO
 
-from src.inference.onnx_detector import OnnxDetector
+from src.inference.onnx_detector import OnnxDetector, letterbox
 
 
 def benchmark(checkpoint, report, config):
@@ -41,6 +41,14 @@ def benchmark(checkpoint, report, config):
         start = time.perf_counter_ns()
         detector.predict(image)
         times.append((time.perf_counter_ns()-start)/1e6)
+    blobs = [letterbox(image, config["imgsz"])[0] for image in images]
+    for blob in blobs[:config["warmup"]]:
+        detector.session.run(None, {detector.input_name: blob})
+    model_times = []
+    for blob in blobs:
+        start = time.perf_counter_ns()
+        detector.session.run(None, {detector.input_name: blob})
+        model_times.append((time.perf_counter_ns()-start)/1e6)
     cpu = platform.processor()
     if os.name == "nt":
         import winreg
@@ -52,7 +60,8 @@ def benchmark(checkpoint, report, config):
               "nms_iou":config["nms_iou"],"input_shape":detector.session.get_inputs()[0].shape,
               "output_shape":detector.session.get_outputs()[0].shape,
               "latency_p50_ms":float(np.percentile(times,50)), "latency_p95_ms":float(np.percentile(times,95)),
-              "latency_samples_ms":times,"params":params,"gflops":gflops}
+              "latency_samples_ms":times,"model_only_p50_ms":float(np.percentile(model_times,50)),
+              "model_only_p95_ms":float(np.percentile(model_times,95)),"model_only_samples_ms":model_times,"params":params,"gflops":gflops}
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(result,indent=2),encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="latency_samples_ms"},indent=2))
@@ -63,5 +72,9 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint",required=True,type=Path)
     parser.add_argument("--report",required=True,type=Path)
     parser.add_argument("--config",type=Path,default=Path("configs/onnx_benchmark.yaml"))
+    parser.add_argument("--imgsz",type=int)
     args=parser.parse_args()
-    benchmark(args.checkpoint,args.report,yaml.safe_load(args.config.read_text(encoding="utf-8-sig")))
+    config=yaml.safe_load(args.config.read_text(encoding="utf-8-sig"))
+    if args.imgsz:
+        config["imgsz"]=args.imgsz
+    benchmark(args.checkpoint,args.report,config)

@@ -50,13 +50,17 @@ def run(config_path):
             metrics = summarize_metrics(result,classes,actual)
             metrics["end2end"] = bool(model.model.end2end)
             metrics_path.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
-        intervals, samples = bootstrap(records_path, config["bootstrap_draws"], config["bootstrap_seed"])
+        intervals, samples = bootstrap(records_path, config["bootstrap_draws"], config["bootstrap_seed"],
+                                       Path("data/prepared/similarity_groups.json"))
+        image_intervals, image_samples = bootstrap(records_path, config["bootstrap_draws"], config["bootstrap_seed"])
+        intervals["image_level"] = image_intervals
         for key, values in intervals["metrics"].items():
             if abs(values["point"] - metrics[key]) > 1e-6:
                 raise RuntimeError(f"Bootstrap point estimate differs from official {key}: {values['point']} vs {metrics[key]}")
         np_path = directory / "bootstrap_draws.npy"
         import numpy as np
         np.save(np_path,samples)
+        np.save(directory / "image_bootstrap_draws.npy", image_samples)
         error = analyze(read_records(records_path),config,previews,view/"images/India",size)
         results[str(size)] = {"metrics":metrics,"bootstrap":intervals,"pothole":error}
         (reports/"baseline_validation_analysis.json").write_text(json.dumps(results,indent=2),encoding="utf-8")

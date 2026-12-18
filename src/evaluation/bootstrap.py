@@ -1,5 +1,6 @@
 ﻿"""Image-cluster bootstrap of macro AP using fixed per-image matching results."""
 from pathlib import Path
+import json
 
 import numpy as np
 
@@ -28,7 +29,27 @@ def ap_weighted(tp, weights, targets):
     return float(extended[np.searchsorted(recall, np.linspace(0, 1, 101))].mean())
 
 
-def bootstrap(path, draws=1000, seed=2026):
+def cluster_membership(names, group_file):
+    groups = json.loads(Path(group_file).read_text())["groups"]
+    owner = {}
+    for idx, group in enumerate(groups):
+        for name in group:
+            if name in owner:
+                raise ValueError(f"Duplicate group membership: {name}")
+            owner[name] = idx
+    missing = set(names) - owner.keys()
+    if missing:
+        raise ValueError(f"Missing similarity groups: {sorted(missing)[:5]}")
+    # All images from a component must be present in the same split.
+    members = set(names)
+    used = sorted({owner[name] for name in names})
+    if any(not set(groups[idx]) <= members for idx in used):
+        raise ValueError("Similarity component crosses evaluation split")
+    dense = {idx: i for i, idx in enumerate(used)}
+    return np.array([dense[owner[name]] for name in names]), len(used)
+
+
+def bootstrap(path, draws=1000, seed=2026, group_file=None):
     data = np.load(path, allow_pickle=False)
     names = data["names"]
     n = len(names)
@@ -59,9 +80,16 @@ def bootstrap(path, draws=1000, seed=2026):
 
     point = evaluate(np.ones(n, dtype=int))
     rng = np.random.default_rng(seed)
-    samples = np.array([evaluate(np.bincount(rng.integers(0, n, n), minlength=n)) for _ in range(draws)])
+    if group_file is None:
+        membership, units = np.arange(n), n
+        method = "image bootstrap percentile"
+    else:
+        membership, units = cluster_membership(sorted(names.tolist()), group_file)
+        method = "similarity-group cluster bootstrap percentile"
+    samples = np.array([evaluate(np.bincount(rng.integers(0, units, units), minlength=units)[membership])
+                        for _ in range(draws)])
     keys = ("map50_4", "map50_95_4", "map50_3", "map50_95_3")
-    result = {"images": n, "draws": draws, "seed": seed, "method": "image bootstrap percentile",
+    result = {"images": n, "draws": draws, "seed": seed, "method": method, "resampling_units": units,
               "metrics": {}}
     for i, key in enumerate(keys):
         valid = samples[np.isfinite(samples[:, i]), i]

@@ -54,3 +54,17 @@ git log -5 --oneline --decorate
 ```
 
 After approval the sequential queue can be run from the project root with `.\scripts\run_phase3.ps1`. It runs training/validation for all five experiments, then records a validation-only selection, then performs one test pass per final checkpoint (guarded by a shared ledger by data and checkpoint hashes), then the CPU benchmark and comparison report. The Phase 3 tag will only be created when all results are complete.
+
+## Approved detached queue update
+
+2026-12-19: User approved training and requested the detached, resume-capable queue, similarity-group cluster bootstrap, and a conditional 960-pixel run. At the baseline validation F2 point, 73 of 137 missed potholes have box area below 1% of the image (53.3%), meeting the condition. The full 960 timing probe took 114.551 seconds per epoch with batch 16, approximately 2.55 GPU-hours for 80 epochs. With this additional run last, the six-run training cap is approximately 13.88 GPU-hours, plus evaluation overhead; the estimate was sent before launch. Early stopping can reduce this.
+
+Cluster bootstrap now samples complete similarity groups with replacement (465 groups in validation), retaining image-level intervals alongside. At 640, three-class validation mAP50-95 is 0.1228, cluster 95% CI [0.1079, 0.1508], image CI [0.1099, 0.1412]. All new validation/test intervals and paired differences use cluster bootstrap as primary. The historical Phase 2 test CI remains unavailable.
+
+[Split verification](../../reports/phase3/split_verification.json) confirms both combined evaluation manifests are identical to the India-only manifests (1,156 images each, all India), and disjoint from combined train. Checkpoint selection uses India validation three-class mAP50-95; full runs defer test evaluation until validation-only selection is frozen.
+
+Equal epochs mean 338 India minibatches versus 1,171 combined minibatches at batch 16, so the combined runs have more gradient steps (with the same gradient accumulation recipe) and training exposure. The scope comparison measures the combined effect of added data and added training steps, not data diversity alone. The final report and phase notes will record actual epochs and whether each run reached its cap or early stopping.
+
+The detached PowerShell queue skips completed validation results, resumes from last.pt, restarts an interrupted pre-checkpoint run with its original run metadata, and takes an exclusive lock to avoid duplicate queue processes. Test evaluation has a separate checkpoint/data ledger. CPU benchmark now times both preloaded-tensor ORT inference and end-to-end letterbox/inference/NMS at the configured model input size.
+
+The updated repeat CPU benchmark measured model-only p50/p95 of 23.29/32.67 ms and end-to-end p50/p95 of 28.52/42.99 ms. The earlier end-to-end measurement was 19.31/22.77 ms (saved in commit 0adfb25); laptop load and thermal state can change timing, so the final queue benchmarks each checkpoint serially under the same protocol.

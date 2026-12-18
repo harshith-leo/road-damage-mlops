@@ -1,18 +1,21 @@
-﻿# Phase 3 — baseline pothole validation analysis
+# Phase 3 — baseline pothole validation analysis
 
 This is an analysis of the already-selected Phase 2 YOLO26n checkpoint on the fixed 1,156-image India validation split. There are 306 D40 instances. No test inference was performed. The 640 result is a fresh validation-only pass with batch 8 and an image-level capture, so tiny differences from the Phase 2 final validation pass are expected. All comparisons below share the same checkpoint, validation images, confidence floor 0.001, NMS IoU 0.7, and maximum 300 predictions per image. The 800/960 experiments change inference image size only.
 
 ## Bootstrap uncertainty and image resolution
 
-| Input size | Four-class mAP50 | Four-class mAP50-95 | Three-class mAP50 [95% CI] | Three-class mAP50-95 [95% CI] |
+| Input size | Four-class mAP50 | Four-class mAP50-95 | Three-class mAP50 [cluster CI; image CI] | Three-class mAP50-95 [cluster CI; image CI] |
 |---|---:|---:|---:|---:|
-| 640 | 0.2349 | 0.0925 | 0.3110 [0.2821, 0.3484] | 0.1228 [0.1099, 0.1412] |
-| 800 | 0.2270 | 0.0888 | 0.3011 [0.2728, 0.3419] | 0.1178 [0.1056, 0.1357] |
-| 960 | 0.2140 | 0.0811 | 0.2822 [0.2557, 0.3200] | 0.1073 [0.0964, 0.1248] |
+| 640 | 0.2349 | 0.0925 | 0.3110 [0.2803, 0.3577]; [0.2821, 0.3484] | 0.1228 [0.1079, 0.1508]; [0.1099, 0.1412] |
+| 800 | 0.2270 | 0.0888 | 0.3011 [0.2679, 0.3456]; [0.2728, 0.3419] | 0.1178 [0.1036, 0.1412]; [0.1056, 0.1357] |
+| 960 | 0.2140 | 0.0811 | 0.2822 [0.2497, 0.3256]; [0.2557, 0.3200] | 0.1073 [0.0951, 0.1268]; [0.0964, 0.1248] |
 
-Each interval uses 1,000 seeded image-level resamples, including images without targets, and recomputes AP from the pooled true/false-positive match records. The four-class and three-class point estimates independently match Ultralytics' official metrics to within 1e-6. D10 has eight validation instances: **insufficient data, do not compare models on it**. Its sparse AP remains included in the four-class aggregate.
+Primary intervals use 1,000 seeded draws of the 465 complete validation similarity groups, including negative images. Image-level intervals are retained alongside. Both methods recompute AP from the pooled match records; the four-class and three-class point estimates match Ultralytics to within 1e-6. D10 has eight validation instances: insufficient data, do not compare models on it.
 
-On the same paired bootstrap draws, 800 minus 640 three-class mAP50-95 is -0.0050 (95% CI [-0.0131, 0.0025]), and 960 minus 640 is -0.0155 ([-0.0257, -0.0051]). All marginal 95% intervals overlap. Neither larger size establishes a useful improvement; 960 even has lower paired performance on these particular images. This is an inference-size experiment, not evidence that training at higher resolution could never help. The comparison training plan keeps 640 pixels fixed. Image-level resampling cannot completely account for correlation among shots from the same road.
+- 800 minus 640 three-class mAP50-95: -0.0050, cluster CI [-0.0153, 0.0023], image CI [-0.0131, 0.0025].
+- 960 minus 640 three-class mAP50-95: -0.0155, cluster CI [-0.0315, -0.0055], image CI [-0.0257, -0.0051].
+
+The marginal intervals overlap and neither larger size establishes a useful improvement with the existing 640-trained model. This is inference-size analysis; a separate 960-trained run is now planned to test whether higher-resolution training helps.
 
 ## D40 confidence trade-off
 
@@ -44,7 +47,7 @@ Area fractions are in original image coordinates. The following uses 640 at the 
 | 1–5% | 93 | 48 | 51.6% |
 | At least 5% | 44 | 25 | 56.8% |
 
-The mid-size bin has lower observed recall, but the larger bin has only 44 instances, and the recall spread is modest. The data do not establish a strong size-only explanation for missed potholes.
+Of 137 missed potholes, 73 are small boxes (53.3%). This majority triggers the requested 960-pixel training experiment. The mid-size bin has lower observed recall, but the larger bin has only 44 instances, and the recall spread is modest. The data do not establish a strong size-only explanation for missed potholes.
 
 | False-negative reason | Count | False-positive reason | Count |
 |---|---:|---|---:|

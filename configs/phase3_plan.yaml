@@ -1,7 +1,7 @@
 epoch_cap: 80
 patience: 12
-estimated_training_gpu_hours: 11.3312
-measured_probe_gpu_hours: 0.0839
+estimated_training_gpu_hours: 13.8768
+measured_probe_gpu_hours: 0.1157
 experiments:
 - name: scope-india-s42
   model: nano
@@ -9,27 +9,39 @@ experiments:
   seed: 42
   config: configs/phase3_experiments/scope-india-s42.yaml
   estimated_gpu_hours: 1.4128
+  imgsz: 640
 - name: size-small-s42
   model: small
   scope: india
   seed: 42
   config: configs/phase3_experiments/size-small-s42.yaml
   estimated_gpu_hours: 2.093
+  imgsz: 640
 - name: scope-combined-s42
   model: nano
   scope: combined
   seed: 42
   config: configs/phase3_experiments/scope-combined-s42.yaml
   estimated_gpu_hours: 3.2063
+  imgsz: 640
 - name: scope-india-s43
   model: nano
   scope: india
   seed: 43
   config: configs/phase3_experiments/scope-india-s43.yaml
   estimated_gpu_hours: 1.4128
+  imgsz: 640
 - name: scope-combined-s43
   model: nano
   scope: combined
   seed: 43
   config: configs/phase3_experiments/scope-combined-s43.yaml
   estimated_gpu_hours: 3.2063
+  imgsz: 640
+- name: resolution-nano-india-960-s42
+  model: nano
+  scope: india
+  seed: 42
+  imgsz: 960
+  config: configs/phase3_experiments/resolution-nano-india-960-s42.yaml
+  estimated_gpu_hours: 2.5456
