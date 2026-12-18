@@ -1,0 +1,24 @@
+﻿# Shared evaluation and error-analysis protocol, fixed before comparison training.
+bootstrap_draws: 1000
+bootstrap_seed: 2026
+analysis_seed: 42
+validation_sizes: [640, 800, 960]
+validation_batch: 8
+conf_floor: 0.001
+nms_iou: 0.7
+match_iou: 0.5
+max_det: 300
+confidence_points: [0.05, 0.10, 0.25]
+confidence_grid_steps: 100
+recall_beta: 2
+box_area_fraction_boundaries: [0.01, 0.05]
+examples_per_error_type: 20
+timing:
+  workers: 2
+  batch: 16
+  epochs: 1
+  seed: 42
+  setups:
+    nano-india: {model: models/yolo26n.pt, scope: india}
+    small-india: {model: models/yolo26s.pt, scope: india}
+    nano-combined: {model: models/yolo26n.pt, scope: combined}

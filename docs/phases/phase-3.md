@@ -1,0 +1,56 @@
+﻿# Phase 3 — Model-size and country-scope comparison
+
+## Plan before training
+
+Compare YOLO26 nano with small on the fixed India holdout, and compare India-only with India+Japan+Czech using nano for two matched seeds. The India validation split controls model/checkpoint selection, early stopping and operating-point analysis. The final test inference for each checkpoint is executed once and recorded. The previous baseline test record is reused; its per-image predictions were not saved, so its bootstrap intervals cannot be recovered without prohibited repeat inference.
+
+Baseline improvement continued late in the 30-epoch run (see reports/phase2/baseline_epochs.csv). A longer schedule is desirable, but combined training includes substantially more images. First measure full one-epoch throughput with the same input size and batch where possible, using a dedicated timing-only run with validation and no test inference. Compare against the previous baseline timing. Show the proposed schedule and budget before starting comparison training.
+
+Use image-level bootstrap intervals by sampling complete images, including negatives, with replacement and recomputing class AP from pooled detections. Use identical draws across models on the same split so paired differences can be estimated. This quantifies image sampling variation conditional on trained weights; two matched seeds give a separate check on training variation. Correlated road scenes mean image-level intervals can be optimistic.
+
+Analyze D40 errors using validation only. Save per-image detections and matched ground truth, area-stratified recall, false positives/negatives, confusion and PR curves. Assess inference at 640, 800 and 960 pixels, and confidence operating points using validation; preserve the comparison training resolution and test procedure. Examples and dataset imagery remain local.
+
+Alternatives: a medium model would increase runtime, so keep nano/small. A random holdout would break the audited split. Test-set-driven model or threshold selection is invalid. A conventional detection head is retained from Phase 2 for consistent comparison and external NMS in the torch-free ONNX pipeline. The installed exporter and graph layout will be verified before assuming the output contract.
+
+Pitfalls: Windows data loader multiprocessing, GPU RAM, timing overhead, differing country sample counts, rare D10, bootstrap computational cost, dataset domain gaps and duplicated test evaluation. Record actual per-country training and India validation/test counts in MLflow. Save artifacts locally, commit only aggregate evidence and code.
+
+## Measured plan (pre-launch)
+
+The one-epoch probes included the full validation split, with two DataLoader workers at batch 16 and 640 pixels. The measured timing and exact configs are saved in [timing.json](../../reports/phase3/timing.json). No test evaluation occurred. The draft training code was uncommitted during these measurement runs, which is explicitly recorded separately from the final comparison provenance.
+
+| Setup | Seconds per epoch | Seeds/runs | 80-epoch maximum GPU-hours |
+|---|---:|---|---:|
+| Nano, India | 63.577 | 42, 43 | 2.826 |
+| Small, India | 94.187 | 42 | 2.093 |
+| Nano, combined | 144.284 | 42, 43 | 6.413 |
+| Total | | 5 | 11.331 |
+
+The measured training budget is about 11.33 GPU-hours plus 0.084 hours for the probes, and the final validation/test passes and resolution checks. The cap is 80 epochs with patience 12 and the same optimizer, input size and batch as Phase 2, using two workers for throughput. Early stopping may reduce runtime. Timing is an estimate sensitive to laptop thermals and competing activity. Matching the same budget allows the India nano seed 42 run to serve both comparisons. The [plan](../../configs/phase3_plan.yaml) and per-run configs are ready. Full training is awaiting the announced plan review.
+
+## Validation-only error analysis and bootstrap proof
+
+The [baseline validation analysis](../../reports/phase3/d40_validation_analysis.md) was completed at 640, 800 and 960 inputs. It confirms that increasing inference size with the same trained checkpoint does not improve D40 recall. At 640, lowering confidence from 0.25 to 0.05 raises recall from 24.8% to 55.2% while adding substantial review workload. The validation F2 grid optimum is about 0.0515 (169 true positives, 737 false positives, 137 false negatives). This is a recall-favouring example, not a final deployment threshold. The final model must be calibrated on validation alone.
+
+The image-level bootstrap resamples whole images because multiple boxes and background predictions within an image are related. For example, resampling a pothole image twice repeats all its predictions and labels twice; sampling an empty road also carries its false positives. The AP calculation is repeated on each resampled pool. At 640 the original Phase 2 model's three-class validation mAP50-95 is 0.1228, with percentile 95% CI [0.1099, 0.1412], using 1,000 draws. Pairwise bootstrap differences use the same seeded image draws. These intervals do not capture training seed variance or guarantee road-route independence; the two-seed data experiment gives an additional noise check. The original Phase 2 test CI is unavailable because per-image match data was not saved and the test must not be evaluated again.
+
+## YOLO26 head and ONNX benchmark
+
+The trained Phase 2 checkpoint has end2end=False, a traditional one-to-many detection head. It is not the YOLO26 optional NMS-free one-to-one head. The installed Ultralytics 8.4.228 exporter uses nms=None for raw predictions; a boolean False can request the NMS-free head in current YOLO26 documentation and is therefore avoided for this checkpoint. The exported FP32 graph was tested at fixed 1 × 3 × 640 × 640 input with output shape 1 × 8 × 8400. The eight channels encode four center-format box coordinates followed by four class scores. Phase 4 can reuse the CPU-only letterbox, decoding, class-wise NMS and inverse scaling in src/inference/onnx_detector.py. No torch is imported in that inference module. Export and training still use PyTorch.
+
+The [baseline CPU benchmark](../../reports/phase3/baseline_cpu_benchmark.json) used an Intel Core i7-14650HX, four ORT intra-op threads, 10 warmup and 100 measured validation images at confidence 0.10. End-to-end p50 was 19.31 ms and p95 22.77 ms (excluding disk read, including pre/postprocess). This verifies the raw ONNX contract; detailed parity and quantization are Phase 4 tasks. The benchmark's original CPU identification returned an empty string because CIM access was denied in the sandbox; the CPU name was verified with the Windows hardware registry and the helper now uses that registry. See [official export documentation](https://docs.ultralytics.com/integrations/onnx) and [YOLO26 head behavior](https://docs.ultralytics.com/guides/end2end-detection).
+
+## Commands used for preparation
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_env.py
+git status --short --branch
+git log -5 --oneline --decorate
+.\.venv\Scripts\python.exe -m src.training.train --config runs/phase3/probe_configs/nano-india.yaml --mode probe --name probe-nano-india
+.\.venv\Scripts\python.exe -m src.training.train --config runs/phase3/probe_configs/small-india.yaml --mode probe --name probe-small-india
+.\.venv\Scripts\python.exe -m src.training.train --config runs/phase3/probe_configs/nano-combined.yaml --mode probe --name probe-nano-combined
+.\.venv\Scripts\python.exe -m src.evaluation.validation_analysis
+.\.venv\Scripts\python.exe -m src.inference.benchmark --checkpoint runs/phase2/baseline/weights/best.pt --report reports/phase3/baseline_cpu_benchmark.json
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+After approval the sequential queue can be run from the project root with `.\scripts\run_phase3.ps1`. It runs training/validation for all five experiments, then records a validation-only selection, then performs one test pass per final checkpoint (guarded by a shared ledger by data and checkpoint hashes), then the CPU benchmark and comparison report. The Phase 3 tag will only be created when all results are complete.

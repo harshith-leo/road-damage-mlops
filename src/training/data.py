@@ -17,8 +17,10 @@ def classes_in_label(path):
     return [int(line.split()[0]) for line in path.read_text().splitlines() if line.strip()]
 
 
-def manifest_paths(root, split):
-    return [Path(line) for line in (root / f"india_{split}.txt").read_text().splitlines() if line]
+def manifest_paths(root, split, scope="india"):
+    # India is always the held-out domain, regardless of training scope.
+    prefix = scope if split == "train" else "india"
+    return [Path(line) for line in (root / f"{prefix}_{split}.txt").read_text().splitlines() if line]
 
 
 def choose_smoke(root, paths, limit, seed, class_count):
@@ -68,7 +70,7 @@ def training_view(config, view, classes, mode):
     root = Path(config["data_root"])
     counts = {}
     for split in ("train", "val"):
-        paths = manifest_paths(root, split)
+        paths = manifest_paths(root, split, config.get("scope", "india"))
         if mode == "smoke":
             paths = choose_smoke(root, paths, config["smoke"][f"{split}_images"],
                                  config["seed"], len(classes))

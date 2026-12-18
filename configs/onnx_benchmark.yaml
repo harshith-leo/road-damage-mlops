@@ -1,0 +1,9 @@
+﻿imgsz: 640
+threads: 4
+warmup: 10
+runs: 100
+confidence: 0.10
+nms_iou: 0.7
+max_det: 300
+seed: 42
+opset: 17

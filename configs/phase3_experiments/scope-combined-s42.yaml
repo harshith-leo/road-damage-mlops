@@ -1,0 +1,37 @@
+dataset_tag: phase-1-leakage-checked
+data_pointer: data/prepared.dvc
+data_root: data/prepared
+data_report: reports/eda.json
+model: models/yolo26n.pt
+model_family: yolo26
+end2end: false
+seed: 42
+imgsz: 640
+batch: 16
+device: 0
+workers: 2
+amp: true
+deterministic: true
+epochs: 80
+patience: 12
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+save_period: 5
+conf: 0.001
+iou: 0.7
+max_det: 300
+smoke:
+  epochs: 2
+  train_images: 128
+  val_images: 64
+tracking:
+  database: mlflow.db
+  experiment: road-damage-detection
+runs_root: runs/phase3
+scope: combined
+data_config: configs/data.yaml
+defer_test: true
+bootstrap_draws: 1000
+bootstrap_seed: 2026
+test_ledger_root: runs/phase2/test_evaluations
