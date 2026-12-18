@@ -1,4 +1,6 @@
-﻿# Phase 1 — Dataset preparation
+# Phase 1 — Dataset preparation
+
+> **Superseded split.** The original filename-block results below are historical. The current source of truth is the revised [leakage audit](../../reports/leakage_check.md) and [EDA](../../reports/eda.md). See the follow-up section at the end.
 
 ## Plan
 
@@ -72,3 +74,13 @@ Cache and remote 'local' are in sync.
 ```
 
 DVC stores repeated content once (including identical empty label files), which accounts for the difference between snapshot file count and cache object count.
+
+## Pre-Phase-2 leakage follow-up
+
+The empirical [leakage report](../../reports/leakage_check.md) supersedes the earlier filename-block split. Consecutive filenames were no more similar than distant ones and visually matching frames crossed the original splits. Content-based connected components now combine hash and thumbnail similarity, ORB geometric verification, and reviewed residual links before assigning groups to train, validation and test. No detected graph link crosses the revised splits.
+
+The new India split is 5,394 / 1,156 / 1,156 images. D10 has 51 / 8 / 9 annotations, respectively, and is flagged "insufficient data, do not compare models on it". The largest component has 2,293 images; grouping changes the class mix and cannot guarantee geographical independence.
+
+The original phase-1 tag remains historical. The revised DVC pointer is 5b4e500eb9090b06485eae772b570d81.dir and was pushed to the local remote. DVC reports the data and cache/remote in sync. The Git-tracked data directory contains only the pointer. See the report for prior metrics, the reproducible commands and the reasoning for the new split. Phase 2 awaits explicit approval.
+
+Verification after the corrected snapshot: 15 pytest tests passed, including deterministic assignment of the actual persisted groups, all four class IDs, invalid and empty boxes, and disjoint India-only evaluation manifests for both variants.

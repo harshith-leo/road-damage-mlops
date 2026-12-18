@@ -37,7 +37,14 @@ def main():
                   f"These include {report['cross_split_near_adjacent_pairs']} across split boundaries. "
                   f"A suspicion is a pair within {config['near_duplicate_index_gap']} filename indices and "
                   f"{config['near_duplicate_hash_distance']} differing bits of a 64-bit difference hash.",
-                  "This heuristic is approximate and examines adjacent files only. Numeric blocks cannot guarantee route independence.",
+                  "This historical adjacent-file heuristic is insufficient because filenames do not encode collection order. See [leakage_check.md](leakage_check.md).",
+                  f"Content grouping found {report['similarity_groups']['candidate_edges']} perceptual/color-similarity pairs, "
+                  f"{report['similarity_groups']['geometric_edges']} additional geometrically verified pairs, "
+                  f"and {report['similarity_groups']['reviewed_edges']} manually reviewed links.",
+                  f"The {report['similarity_groups']['components']} connected components were split together; "
+                  f"{report['similarity_groups']['cross_split_edges']} detected links cross splits. "
+                  f"The largest component contains {report['similarity_groups']['largest_component']} images, so the class mix differs across splits.",
+                  "Unknown route IDs and imperfect visual matching leave residual geographic overlap possible.",
                   "", "| Split | Images | Share | No target | " + " | ".join(classes) + " |",
                   "|---|---:|---:|---:|" + "---:|" * len(classes)])
     total = sum(s["images"] for s in report["india_splits"].values())
@@ -52,6 +59,9 @@ def main():
                  "No class falls below the configured annotation-count warning threshold. Counts alone do not establish statistical reliability.")
     if rare:
         lines.append("Per-class AP and recall for these classes are unreliable with low annotation support. Preserve the held-out set across model comparisons.")
+    d10 = report["countries"]["India"]["instances"]["D10"]
+    lines.append(f"India D10 total: {d10} instances. D10 status: insufficient data, do not compare models on it. "
+                 "All future model-result tables report four-class and D00/D20/D40 macro-average mAP50 and mAP50-95.")
     for stats in report["countries"].values():
         for error in stats["errors"]:
             lines.append(f"Excluded annotation or image: {error}.")

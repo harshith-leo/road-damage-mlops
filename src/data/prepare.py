@@ -1,4 +1,4 @@
-﻿"""Audit RDD2022 and prepare deterministic YOLO datasets."""
+"""Audit RDD2022 and prepare deterministic YOLO datasets."""
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from PIL import Image, ImageDraw
 import yaml
+
+from src.data.similarity import content_split
 
 
 @dataclass
@@ -122,48 +124,10 @@ def summarize(samples, classes):
     return result
 
 
-def prepare(config):
-    raw, output = Path(config["raw_root"]), Path(config["output_root"])
-    classes = config["classes"]
-    countries = list(dict.fromkeys([config["holdout_country"], *config["countries"],
-                                   *config["experiment_countries"]]))
-    audit, unique, seen = {}, {}, {}
-    duplicates = []
-    for country in countries:
-        samples, audit[country] = audit_country(raw / country, classes)
-        unique[country] = []
-        for sample in samples:
-            if sample.digest in seen:
-                previous = seen[sample.digest]
-                duplicates.append({"first": previous.image.name, "duplicate": sample.image.name,
-                                   "label_conflict": sorted(previous.boxes) != sorted(sample.boxes)})
-                continue
-            seen[sample.digest] = sample
-            unique[country].append(sample)
+
+def write_split_outputs(output, config, unique, splits):
     india = config["holdout_country"]
-    splits = block_split(unique[india], config["seed"], config["block_size"], config["fractions"])
-    assignments = {s.image.name: split for split, samples in splits.items() for s in samples}
-    adjacent = []
-    ordered = sorted(unique[india], key=lambda s: s.image.stem)
-    for first, second in zip(ordered, ordered[1:]):
-        gap = int(second.image.stem.rsplit("_", 1)[-1]) - int(first.image.stem.rsplit("_", 1)[-1])
-        distance = (first.fingerprint ^ second.fingerprint).bit_count()
-        if (gap <= config["near_duplicate_index_gap"] and
-                distance <= config["near_duplicate_hash_distance"]):
-            adjacent.append(assignments[first.image.name] != assignments[second.image.name])
-    if output.exists():
-        raise FileExistsError(f"{output} already exists; use a new output_root for regeneration")
-    output.mkdir(parents=True)
-    for country, samples in unique.items():
-        image_dir = output / "images" / country
-        label_dir = output / "labels" / country
-        image_dir.mkdir(parents=True)
-        label_dir.mkdir(parents=True)
-        for sample in samples:
-            shutil.copyfile(sample.image, image_dir / sample.image.name)
-            (label_dir / f"{sample.image.stem}.txt").write_text(
-                "".join(f"{b[0]} " + " ".join(f"{v:.8f}" for v in b[1:]) + "\n"
-                        for b in sample.boxes), encoding="utf-8")
+    classes = config["classes"]
     for name, train_countries in (("india", config["countries"]),
                                   ("combined", config["experiment_countries"])):
         train = [s for c in train_countries for s in (splits["train"] if c == india else unique[c])]
@@ -188,8 +152,54 @@ def prepare(config):
                 draw.rectangle(rect, outline="red", width=3)
                 draw.text(rect[:2], classes[index], fill="yellow", stroke_width=1, stroke_fill="black")
             image.save(previews / sample.image.name)
+
+def prepare(config):
+    raw, output = Path(config["raw_root"]), Path(config["output_root"])
+    classes = config["classes"]
+    countries = list(dict.fromkeys([config["holdout_country"], *config["countries"],
+                                   *config["experiment_countries"]]))
+    audit, unique, seen = {}, {}, {}
+    duplicates = []
+    for country in countries:
+        samples, audit[country] = audit_country(raw / country, classes)
+        unique[country] = []
+        for sample in samples:
+            if sample.digest in seen:
+                previous = seen[sample.digest]
+                duplicates.append({"first": previous.image.name, "duplicate": sample.image.name,
+                                   "label_conflict": sorted(previous.boxes) != sorted(sample.boxes)})
+                continue
+            seen[sample.digest] = sample
+            unique[country].append(sample)
+    india = config["holdout_country"]
+    splits, similarity, evidence = content_split(unique[india], config)
+    assignments = {s.image.name: split for split, samples in splits.items() for s in samples}
+    adjacent = []
+    ordered = sorted(unique[india], key=lambda s: s.image.stem)
+    for first, second in zip(ordered, ordered[1:]):
+        gap = int(second.image.stem.rsplit("_", 1)[-1]) - int(first.image.stem.rsplit("_", 1)[-1])
+        distance = (first.fingerprint ^ second.fingerprint).bit_count()
+        if (gap <= config["near_duplicate_index_gap"] and
+                distance <= config["near_duplicate_hash_distance"]):
+            adjacent.append(assignments[first.image.name] != assignments[second.image.name])
+    if output.exists():
+        raise FileExistsError(f"{output} already exists; use a new output_root for regeneration")
+    output.mkdir(parents=True)
+    for country, samples in unique.items():
+        image_dir = output / "images" / country
+        label_dir = output / "labels" / country
+        image_dir.mkdir(parents=True)
+        label_dir.mkdir(parents=True)
+        for sample in samples:
+            shutil.copyfile(sample.image, image_dir / sample.image.name)
+            (label_dir / f"{sample.image.stem}.txt").write_text(
+                "".join(f"{b[0]} " + " ".join(f"{v:.8f}" for v in b[1:]) + "\n"
+                        for b in sample.boxes), encoding="utf-8")
+    write_split_outputs(output, config, unique, splits)
+    (output / "similarity_groups.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
     report = {"countries": audit, "exact_duplicates": duplicates,
               "near_adjacent_pairs": len(adjacent), "cross_split_near_adjacent_pairs": sum(adjacent),
+              "similarity_groups": similarity,
               "india_splits": {k: summarize(v, classes) for k, v in splits.items()},
               "unique_by_country": {k: summarize(v, classes) for k, v in unique.items()}}
     Path("reports/eda.json").write_text(json.dumps(report, indent=2), encoding="utf-8")

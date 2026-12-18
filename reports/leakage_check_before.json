@@ -1,0 +1,1596 @@
+{
+  "nearest": {
+    "test_to_train": {
+      "phash": {
+        "n": 1190,
+        "p01": 4.0,
+        "p05": 6.0,
+        "median": 12.0,
+        "p95": 16.0,
+        "mean": 11.761344537815127,
+        "at_most_6": 61,
+        "at_most_10": 450
+      },
+      "dhash": {
+        "n": 1190,
+        "p01": 1.8900000000000006,
+        "p05": 3.0,
+        "median": 9.0,
+        "p95": 15.0,
+        "mean": 8.86638655462185,
+        "at_most_6": 321,
+        "at_most_10": 803
+      }
+    },
+    "val_to_train": {
+      "phash": {
+        "n": 1146,
+        "p01": 4.0,
+        "p05": 6.0,
+        "median": 12.0,
+        "p95": 16.0,
+        "mean": 11.537521815008725,
+        "at_most_6": 77,
+        "at_most_10": 456
+      },
+      "dhash": {
+        "n": 1146,
+        "p01": 2.0,
+        "p05": 3.0,
+        "median": 9.0,
+        "p95": 15.0,
+        "mean": 8.775741710296684,
+        "at_most_6": 318,
+        "at_most_10": 788
+      }
+    },
+    "train_to_distant_train": {
+      "phash": {
+        "n": 1190,
+        "p01": 4.0,
+        "p05": 6.0,
+        "median": 12.0,
+        "p95": 16.0,
+        "mean": 11.534453781512605,
+        "at_most_6": 73,
+        "at_most_10": 488
+      },
+      "dhash": {
+        "n": 1190,
+        "p01": 2.0,
+        "p05": 3.0,
+        "median": 8.0,
+        "p95": 14.0,
+        "mean": 8.456302521008404,
+        "at_most_6": 350,
+        "at_most_10": 865
+      }
+    }
+  },
+  "filename_gap": {
+    "1": {
+      "phash": {
+        "n": 6011,
+        "p01": 18.0,
+        "p05": 22.0,
+        "median": 30.0,
+        "p95": 36.0,
+        "mean": 29.28996839128265,
+        "at_most_6": 0,
+        "at_most_10": 0
+      },
+      "dhash": {
+        "n": 6011,
+        "p01": 12.0,
+        "p05": 17.0,
+        "median": 26.0,
+        "p95": 37.0,
+        "mean": 26.387289968391283,
+        "at_most_6": 4,
+        "at_most_10": 22
+      }
+    },
+    "2": {
+      "phash": {
+        "n": 6020,
+        "p01": 18.0,
+        "p05": 22.0,
+        "median": 30.0,
+        "p95": 36.0,
+        "mean": 29.285382059800664,
+        "at_most_6": 0,
+        "at_most_10": 0
+      },
+      "dhash": {
+        "n": 6020,
+        "p01": 12.0,
+        "p05": 17.0,
+        "median": 26.0,
+        "p95": 36.0,
+        "mean": 26.304152823920266,
+        "at_most_6": 1,
+        "at_most_10": 23
+      }
+    },
+    "5": {
+      "phash": {
+        "n": 6013,
+        "p01": 18.0,
+        "p05": 22.0,
+        "median": 30.0,
+        "p95": 36.0,
+        "mean": 29.37003159820389,
+        "at_most_6": 0,
+        "at_most_10": 1
+      },
+      "dhash": {
+        "n": 6013,
+        "p01": 13.0,
+        "p05": 17.0,
+        "median": 26.0,
+        "p95": 36.0,
+        "mean": 26.40645268584733,
+        "at_most_6": 1,
+        "at_most_10": 20
+      }
+    },
+    "10": {
+      "phash": {
+        "n": 5992,
+        "p01": 18.0,
+        "p05": 22.0,
+        "median": 30.0,
+        "p95": 36.0,
+        "mean": 29.310080106809078,
+        "at_most_6": 0,
+        "at_most_10": 0
+      },
+      "dhash": {
+        "n": 5992,
+        "p01": 13.0,
+        "p05": 17.0,
+        "median": 26.0,
+        "p95": 36.0,
+        "mean": 26.345794392523363,
+        "at_most_6": 3,
+        "at_most_10": 21
+      }
+    },
+    "100": {
+      "phash": {
+        "n": 5952,
+        "p01": 18.0,
+        "p05": 22.0,
+        "median": 30.0,
+        "p95": 36.0,
+        "mean": 29.407258064516128,
+        "at_most_6": 0,
+        "at_most_10": 1
+      },
+      "dhash": {
+        "n": 5952,
+        "p01": 12.0,
+        "p05": 17.0,
+        "median": 26.0,
+        "p95": 36.0,
+        "mean": 26.336525537634408,
+        "at_most_6": 1,
+        "at_most_10": 22
+      }
+    },
+    "random_distant": {
+      "phash": {
+        "n": 19349,
+        "p01": 18.0,
+        "p05": 22.0,
+        "median": 30.0,
+        "p95": 36.0,
+        "mean": 29.317070649645977,
+        "at_most_6": 0,
+        "at_most_10": 4
+      },
+      "dhash": {
+        "n": 19349,
+        "p01": 13.0,
+        "p05": 17.0,
+        "median": 26.0,
+        "p95": 36.0,
+        "mean": 26.35433355728978,
+        "at_most_6": 9,
+        "at_most_10": 70
+      }
+    }
+  },
+  "grouping_rule": {
+    "all_pairs_matching": 11662,
+    "cross_split_pairs": 5264,
+    "by_split_pair": {
+      "test_to_train": 2239,
+      "val_to_train": 2564,
+      "test_to_val": 461
+    }
+  },
+  "geometric_verification": {
+    "candidates": 125089,
+    "verified_pairs": 2985,
+    "cross_split_pairs": 1424,
+    "by_split_pair": {
+      "test_to_train": 650,
+      "val_to_train": 636,
+      "test_to_val": 138
+    }
+  },
+  "cross_split_candidates": {
+    "test_to_train": {
+      "candidate_count": 2612,
+      "mae_le_10": 244,
+      "mae_le_15": 544,
+      "closest": [
+        {
+          "first": "./images/India/India_000443.jpg",
+          "second": "./images/India/India_000144.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 4,
+          "dhash": 2,
+          "thumbnail_mae": 3.546875
+        },
+        {
+          "first": "./images/India/India_009488.jpg",
+          "second": "./images/India/India_001097.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 4,
+          "thumbnail_mae": 4.035807291666667
+        },
+        {
+          "first": "./images/India/India_006922.jpg",
+          "second": "./images/India/India_000108.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 4,
+          "dhash": 1,
+          "thumbnail_mae": 4.068684895833333
+        },
+        {
+          "first": "./images/India/India_000406.jpg",
+          "second": "./images/India/India_007996.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 2,
+          "dhash": 1,
+          "thumbnail_mae": 4.4609375
+        },
+        {
+          "first": "./images/India/India_001488.jpg",
+          "second": "./images/India/India_003846.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 4.475911458333333
+        },
+        {
+          "first": "./images/India/India_002804.jpg",
+          "second": "./images/India/India_007281.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 4.664388020833333
+        },
+        {
+          "first": "./images/India/India_000330.jpg",
+          "second": "./images/India/India_004567.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 5,
+          "thumbnail_mae": 4.903645833333333
+        },
+        {
+          "first": "./images/India/India_001186.jpg",
+          "second": "./images/India/India_008285.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 4.9326171875
+        },
+        {
+          "first": "./images/India/India_001766.jpg",
+          "second": "./images/India/India_003080.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 10,
+          "thumbnail_mae": 5.0224609375
+        },
+        {
+          "first": "./images/India/India_007535.jpg",
+          "second": "./images/India/India_000175.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 4,
+          "thumbnail_mae": 5.158854166666667
+        },
+        {
+          "first": "./images/India/India_002804.jpg",
+          "second": "./images/India/India_003444.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 6,
+          "thumbnail_mae": 5.279622395833333
+        },
+        {
+          "first": "./images/India/India_006931.jpg",
+          "second": "./images/India/India_004069.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 4,
+          "thumbnail_mae": 5.29296875
+        },
+        {
+          "first": "./images/India/India_003124.jpg",
+          "second": "./images/India/India_008513.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 14,
+          "dhash": 6,
+          "thumbnail_mae": 5.328776041666667
+        },
+        {
+          "first": "./images/India/India_008692.jpg",
+          "second": "./images/India/India_008594.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 18,
+          "dhash": 6,
+          "thumbnail_mae": 5.34375
+        },
+        {
+          "first": "./images/India/India_003558.jpg",
+          "second": "./images/India/India_007360.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 3,
+          "thumbnail_mae": 5.434244791666667
+        },
+        {
+          "first": "./images/India/India_001445.jpg",
+          "second": "./images/India/India_004665.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 2,
+          "thumbnail_mae": 5.5068359375
+        },
+        {
+          "first": "./images/India/India_001482.jpg",
+          "second": "./images/India/India_002432.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 5.5400390625
+        },
+        {
+          "first": "./images/India/India_007518.jpg",
+          "second": "./images/India/India_001689.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 6,
+          "thumbnail_mae": 5.551432291666667
+        },
+        {
+          "first": "./images/India/India_000321.jpg",
+          "second": "./images/India/India_009130.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 6,
+          "thumbnail_mae": 5.6474609375
+        },
+        {
+          "first": "./images/India/India_001367.jpg",
+          "second": "./images/India/India_005611.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 5.659505208333333
+        },
+        {
+          "first": "./images/India/India_003505.jpg",
+          "second": "./images/India/India_008989.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 4,
+          "thumbnail_mae": 5.6728515625
+        },
+        {
+          "first": "./images/India/India_005483.jpg",
+          "second": "./images/India/India_005160.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 4,
+          "dhash": 5,
+          "thumbnail_mae": 5.69140625
+        },
+        {
+          "first": "./images/India/India_000444.jpg",
+          "second": "./images/India/India_002255.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 7,
+          "thumbnail_mae": 5.701497395833333
+        },
+        {
+          "first": "./images/India/India_009495.jpg",
+          "second": "./images/India/India_008534.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 8,
+          "thumbnail_mae": 5.7041015625
+        },
+        {
+          "first": "./images/India/India_001124.jpg",
+          "second": "./images/India/India_005181.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 5.869466145833333
+        },
+        {
+          "first": "./images/India/India_000351.jpg",
+          "second": "./images/India/India_007041.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 9,
+          "thumbnail_mae": 5.888020833333333
+        },
+        {
+          "first": "./images/India/India_001470.jpg",
+          "second": "./images/India/India_005159.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 6,
+          "thumbnail_mae": 5.9150390625
+        },
+        {
+          "first": "./images/India/India_009426.jpg",
+          "second": "./images/India/India_001694.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 6,
+          "thumbnail_mae": 5.9228515625
+        },
+        {
+          "first": "./images/India/India_007535.jpg",
+          "second": "./images/India/India_006125.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 4,
+          "thumbnail_mae": 5.9287109375
+        },
+        {
+          "first": "./images/India/India_008170.jpg",
+          "second": "./images/India/India_006519.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 11,
+          "thumbnail_mae": 5.931966145833333
+        },
+        {
+          "first": "./images/India/India_000395.jpg",
+          "second": "./images/India/India_000930.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 9,
+          "thumbnail_mae": 5.940755208333333
+        },
+        {
+          "first": "./images/India/India_001733.jpg",
+          "second": "./images/India/India_007962.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 9,
+          "thumbnail_mae": 5.982096354166667
+        },
+        {
+          "first": "./images/India/India_001311.jpg",
+          "second": "./images/India/India_004838.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 8,
+          "thumbnail_mae": 5.987955729166667
+        },
+        {
+          "first": "./images/India/India_006948.jpg",
+          "second": "./images/India/India_006062.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 5,
+          "thumbnail_mae": 6.055989583333333
+        },
+        {
+          "first": "./images/India/India_000334.jpg",
+          "second": "./images/India/India_005114.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 6.1552734375
+        },
+        {
+          "first": "./images/India/India_003165.jpg",
+          "second": "./images/India/India_001065.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 3,
+          "thumbnail_mae": 6.200846354166667
+        },
+        {
+          "first": "./images/India/India_007535.jpg",
+          "second": "./images/India/India_006161.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 12,
+          "thumbnail_mae": 6.272786458333333
+        },
+        {
+          "first": "./images/India/India_009426.jpg",
+          "second": "./images/India/India_001627.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 10,
+          "thumbnail_mae": 6.338216145833333
+        },
+        {
+          "first": "./images/India/India_003165.jpg",
+          "second": "./images/India/India_006829.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 6.412760416666667
+        },
+        {
+          "first": "./images/India/India_001732.jpg",
+          "second": "./images/India/India_006038.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 3,
+          "thumbnail_mae": 6.441731770833333
+        },
+        {
+          "first": "./images/India/India_001488.jpg",
+          "second": "./images/India/India_007434.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 7,
+          "thumbnail_mae": 6.460286458333333
+        },
+        {
+          "first": "./images/India/India_001192.jpg",
+          "second": "./images/India/India_006543.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 4,
+          "thumbnail_mae": 6.466796875
+        },
+        {
+          "first": "./images/India/India_001494.jpg",
+          "second": "./images/India/India_008267.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 2,
+          "thumbnail_mae": 6.485026041666667
+        },
+        {
+          "first": "./images/India/India_009488.jpg",
+          "second": "./images/India/India_000276.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 4,
+          "thumbnail_mae": 6.6083984375
+        },
+        {
+          "first": "./images/India/India_001445.jpg",
+          "second": "./images/India/India_003671.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 16,
+          "dhash": 5,
+          "thumbnail_mae": 6.640299479166667
+        },
+        {
+          "first": "./images/India/India_005449.jpg",
+          "second": "./images/India/India_000572.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 3,
+          "thumbnail_mae": 6.641276041666667
+        },
+        {
+          "first": "./images/India/India_000334.jpg",
+          "second": "./images/India/India_005635.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 6.688151041666667
+        },
+        {
+          "first": "./images/India/India_005444.jpg",
+          "second": "./images/India/India_008513.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 6.702473958333333
+        },
+        {
+          "first": "./images/India/India_008692.jpg",
+          "second": "./images/India/India_005055.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 8,
+          "thumbnail_mae": 6.724283854166667
+        },
+        {
+          "first": "./images/India/India_000484.jpg",
+          "second": "./images/India/India_000999.jpg",
+          "first_split": "test",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 10,
+          "thumbnail_mae": 6.74609375
+        }
+      ]
+    },
+    "val_to_train": {
+      "candidate_count": 2237,
+      "mae_le_10": 256,
+      "mae_le_15": 672,
+      "closest": [
+        {
+          "first": "./images/India/India_009577.jpg",
+          "second": "./images/India/India_005565.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 3,
+          "thumbnail_mae": 2.7522786458333335
+        },
+        {
+          "first": "./images/India/India_007719.jpg",
+          "second": "./images/India/India_005565.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 3.5699869791666665
+        },
+        {
+          "first": "./images/India/India_008333.jpg",
+          "second": "./images/India/India_003674.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 2,
+          "thumbnail_mae": 3.7571614583333335
+        },
+        {
+          "first": "./images/India/India_002558.jpg",
+          "second": "./images/India/India_003496.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 4.08203125
+        },
+        {
+          "first": "./images/India/India_007184.jpg",
+          "second": "./images/India/India_008513.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 4.0927734375
+        },
+        {
+          "first": "./images/India/India_009610.jpg",
+          "second": "./images/India/India_005565.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 4.142903645833333
+        },
+        {
+          "first": "./images/India/India_002710.jpg",
+          "second": "./images/India/India_006705.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 4,
+          "thumbnail_mae": 4.379557291666667
+        },
+        {
+          "first": "./images/India/India_002741.jpg",
+          "second": "./images/India/India_001036.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 6,
+          "thumbnail_mae": 4.4130859375
+        },
+        {
+          "first": "./images/India/India_000041.jpg",
+          "second": "./images/India/India_009130.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 3,
+          "thumbnail_mae": 4.417643229166667
+        },
+        {
+          "first": "./images/India/India_009640.jpg",
+          "second": "./images/India/India_003999.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 4.702473958333333
+        },
+        {
+          "first": "./images/India/India_009640.jpg",
+          "second": "./images/India/India_004727.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 9,
+          "thumbnail_mae": 4.802408854166667
+        },
+        {
+          "first": "./images/India/India_009226.jpg",
+          "second": "./images/India/India_004003.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 3,
+          "thumbnail_mae": 4.811848958333333
+        },
+        {
+          "first": "./images/India/India_002917.jpg",
+          "second": "./images/India/India_005114.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 4,
+          "dhash": 2,
+          "thumbnail_mae": 4.812825520833333
+        },
+        {
+          "first": "./images/India/India_009279.jpg",
+          "second": "./images/India/India_006317.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 4.842447916666667
+        },
+        {
+          "first": "./images/India/India_009585.jpg",
+          "second": "./images/India/India_005845.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 4,
+          "dhash": 6,
+          "thumbnail_mae": 4.927734375
+        },
+        {
+          "first": "./images/India/India_009245.jpg",
+          "second": "./images/India/India_003784.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 5,
+          "thumbnail_mae": 4.928059895833333
+        },
+        {
+          "first": "./images/India/India_002741.jpg",
+          "second": "./images/India/India_000836.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 4,
+          "thumbnail_mae": 4.935872395833333
+        },
+        {
+          "first": "./images/India/India_007719.jpg",
+          "second": "./images/India/India_004916.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 4.954752604166667
+        },
+        {
+          "first": "./images/India/India_006432.jpg",
+          "second": "./images/India/India_004922.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 5.078125
+        },
+        {
+          "first": "./images/India/India_007129.jpg",
+          "second": "./images/India/India_007962.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 5.090494791666667
+        },
+        {
+          "first": "./images/India/India_009585.jpg",
+          "second": "./images/India/India_006161.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 5.092122395833333
+        },
+        {
+          "first": "./images/India/India_007745.jpg",
+          "second": "./images/India/India_003810.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 3,
+          "thumbnail_mae": 5.126627604166667
+        },
+        {
+          "first": "./images/India/India_002735.jpg",
+          "second": "./images/India/India_007987.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 3,
+          "thumbnail_mae": 5.141927083333333
+        },
+        {
+          "first": "./images/India/India_008890.jpg",
+          "second": "./images/India/India_006763.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 6,
+          "thumbnail_mae": 5.170247395833333
+        },
+        {
+          "first": "./images/India/India_008333.jpg",
+          "second": "./images/India/India_009358.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 5,
+          "thumbnail_mae": 5.263346354166667
+        },
+        {
+          "first": "./images/India/India_007785.jpg",
+          "second": "./images/India/India_007915.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 5.2802734375
+        },
+        {
+          "first": "./images/India/India_009217.jpg",
+          "second": "./images/India/India_004079.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 4,
+          "thumbnail_mae": 5.287434895833333
+        },
+        {
+          "first": "./images/India/India_002558.jpg",
+          "second": "./images/India/India_007884.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 3,
+          "thumbnail_mae": 5.4208984375
+        },
+        {
+          "first": "./images/India/India_009593.jpg",
+          "second": "./images/India/India_008572.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 2,
+          "dhash": 1,
+          "thumbnail_mae": 5.497395833333333
+        },
+        {
+          "first": "./images/India/India_009644.jpg",
+          "second": "./images/India/India_003953.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 10,
+          "thumbnail_mae": 5.596354166666667
+        },
+        {
+          "first": "./images/India/India_008798.jpg",
+          "second": "./images/India/India_004471.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 8,
+          "thumbnail_mae": 5.6171875
+        },
+        {
+          "first": "./images/India/India_008333.jpg",
+          "second": "./images/India/India_008582.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 3,
+          "thumbnail_mae": 5.666341145833333
+        },
+        {
+          "first": "./images/India/India_008333.jpg",
+          "second": "./images/India/India_005853.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 2,
+          "thumbnail_mae": 5.713541666666667
+        },
+        {
+          "first": "./images/India/India_007121.jpg",
+          "second": "./images/India/India_005806.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 8,
+          "thumbnail_mae": 5.741536458333333
+        },
+        {
+          "first": "./images/India/India_002510.jpg",
+          "second": "./images/India/India_006531.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 7,
+          "thumbnail_mae": 5.805989583333333
+        },
+        {
+          "first": "./images/India/India_008881.jpg",
+          "second": "./images/India/India_007861.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 5.805989583333333
+        },
+        {
+          "first": "./images/India/India_000095.jpg",
+          "second": "./images/India/India_002109.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 1,
+          "thumbnail_mae": 5.8212890625
+        },
+        {
+          "first": "./images/India/India_009205.jpg",
+          "second": "./images/India/India_003696.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 2,
+          "dhash": 3,
+          "thumbnail_mae": 5.853515625
+        },
+        {
+          "first": "./images/India/India_005317.jpg",
+          "second": "./images/India/India_001809.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 6,
+          "thumbnail_mae": 5.862630208333333
+        },
+        {
+          "first": "./images/India/India_008832.jpg",
+          "second": "./images/India/India_002644.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 5.888671875
+        },
+        {
+          "first": "./images/India/India_007749.jpg",
+          "second": "./images/India/India_007644.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 5,
+          "thumbnail_mae": 5.905924479166667
+        },
+        {
+          "first": "./images/India/India_006485.jpg",
+          "second": "./images/India/India_005261.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 6,
+          "thumbnail_mae": 5.944661458333333
+        },
+        {
+          "first": "./images/India/India_005761.jpg",
+          "second": "./images/India/India_003712.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 6,
+          "dhash": 2,
+          "thumbnail_mae": 5.963216145833333
+        },
+        {
+          "first": "./images/India/India_009577.jpg",
+          "second": "./images/India/India_004916.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 5,
+          "thumbnail_mae": 5.9853515625
+        },
+        {
+          "first": "./images/India/India_000049.jpg",
+          "second": "./images/India/India_009334.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 7,
+          "thumbnail_mae": 6.0458984375
+        },
+        {
+          "first": "./images/India/India_007181.jpg",
+          "second": "./images/India/India_000749.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 6.050130208333333
+        },
+        {
+          "first": "./images/India/India_000075.jpg",
+          "second": "./images/India/India_005181.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 14,
+          "dhash": 6,
+          "thumbnail_mae": 6.095377604166667
+        },
+        {
+          "first": "./images/India/India_008383.jpg",
+          "second": "./images/India/India_004446.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 10,
+          "dhash": 7,
+          "thumbnail_mae": 6.155598958333333
+        },
+        {
+          "first": "./images/India/India_007745.jpg",
+          "second": "./images/India/India_006325.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 6.2314453125
+        },
+        {
+          "first": "./images/India/India_008701.jpg",
+          "second": "./images/India/India_009794.jpg",
+          "first_split": "val",
+          "second_split": "train",
+          "phash": 16,
+          "dhash": 6,
+          "thumbnail_mae": 6.244791666666667
+        }
+      ]
+    },
+    "test_to_val": {
+      "candidate_count": 431,
+      "mae_le_10": 50,
+      "mae_le_15": 101,
+      "closest": [
+        {
+          "first": "./images/India/India_001716.jpg",
+          "second": "./images/India/India_007742.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 6,
+          "dhash": 3,
+          "thumbnail_mae": 3.7216796875
+        },
+        {
+          "first": "./images/India/India_000321.jpg",
+          "second": "./images/India/India_000041.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 6,
+          "dhash": 3,
+          "thumbnail_mae": 3.9934895833333335
+        },
+        {
+          "first": "./images/India/India_003565.jpg",
+          "second": "./images/India/India_008860.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 5.074869791666667
+        },
+        {
+          "first": "./images/India/India_007535.jpg",
+          "second": "./images/India/India_002517.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 9,
+          "thumbnail_mae": 5.114908854166667
+        },
+        {
+          "first": "./images/India/India_001318.jpg",
+          "second": "./images/India/India_009270.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 5.510416666666667
+        },
+        {
+          "first": "./images/India/India_005437.jpg",
+          "second": "./images/India/India_008880.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 8,
+          "thumbnail_mae": 5.700520833333333
+        },
+        {
+          "first": "./images/India/India_003581.jpg",
+          "second": "./images/India/India_002741.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 5.806315104166667
+        },
+        {
+          "first": "./images/India/India_009401.jpg",
+          "second": "./images/India/India_007742.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 10,
+          "thumbnail_mae": 5.900065104166667
+        },
+        {
+          "first": "./images/India/India_001321.jpg",
+          "second": "./images/India/India_008800.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 6.120442708333333
+        },
+        {
+          "first": "./images/India/India_007518.jpg",
+          "second": "./images/India/India_009544.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 2,
+          "dhash": 7,
+          "thumbnail_mae": 6.305013020833333
+        },
+        {
+          "first": "./images/India/India_003128.jpg",
+          "second": "./images/India/India_002741.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 14,
+          "dhash": 6,
+          "thumbnail_mae": 6.3681640625
+        },
+        {
+          "first": "./images/India/India_000486.jpg",
+          "second": "./images/India/India_009581.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 16,
+          "dhash": 2,
+          "thumbnail_mae": 6.561848958333333
+        },
+        {
+          "first": "./images/India/India_007500.jpg",
+          "second": "./images/India/India_007126.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 20,
+          "dhash": 6,
+          "thumbnail_mae": 6.587565104166667
+        },
+        {
+          "first": "./images/India/India_001124.jpg",
+          "second": "./images/India/India_009549.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 6.620768229166667
+        },
+        {
+          "first": "./images/India/India_003560.jpg",
+          "second": "./images/India/India_008800.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 16,
+          "dhash": 5,
+          "thumbnail_mae": 6.653971354166667
+        },
+        {
+          "first": "./images/India/India_001144.jpg",
+          "second": "./images/India/India_009692.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 9,
+          "thumbnail_mae": 6.775065104166667
+        },
+        {
+          "first": "./images/India/India_001321.jpg",
+          "second": "./images/India/India_007141.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 5,
+          "thumbnail_mae": 7.065104166666667
+        },
+        {
+          "first": "./images/India/India_002843.jpg",
+          "second": "./images/India/India_009604.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 7,
+          "thumbnail_mae": 7.216471354166667
+        },
+        {
+          "first": "./images/India/India_005449.jpg",
+          "second": "./images/India/India_002922.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 7.22265625
+        },
+        {
+          "first": "./images/India/India_000486.jpg",
+          "second": "./images/India/India_005755.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 14,
+          "dhash": 5,
+          "thumbnail_mae": 7.7822265625
+        },
+        {
+          "first": "./images/India/India_009488.jpg",
+          "second": "./images/India/India_009210.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 16,
+          "dhash": 6,
+          "thumbnail_mae": 7.899088541666667
+        },
+        {
+          "first": "./images/India/India_006977.jpg",
+          "second": "./images/India/India_000052.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 4,
+          "dhash": 9,
+          "thumbnail_mae": 7.959309895833333
+        },
+        {
+          "first": "./images/India/India_003535.jpg",
+          "second": "./images/India/India_009213.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 14,
+          "dhash": 5,
+          "thumbnail_mae": 8.010416666666666
+        },
+        {
+          "first": "./images/India/India_007535.jpg",
+          "second": "./images/India/India_009585.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 11,
+          "thumbnail_mae": 8.1201171875
+        },
+        {
+          "first": "./images/India/India_003199.jpg",
+          "second": "./images/India/India_009610.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 11,
+          "thumbnail_mae": 8.127604166666666
+        },
+        {
+          "first": "./images/India/India_003560.jpg",
+          "second": "./images/India/India_007141.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 8,
+          "thumbnail_mae": 8.164388020833334
+        },
+        {
+          "first": "./images/India/India_008692.jpg",
+          "second": "./images/India/India_007764.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 8,
+          "thumbnail_mae": 8.176432291666666
+        },
+        {
+          "first": "./images/India/India_003553.jpg",
+          "second": "./images/India/India_009226.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 14,
+          "dhash": 6,
+          "thumbnail_mae": 8.188151041666666
+        },
+        {
+          "first": "./images/India/India_006922.jpg",
+          "second": "./images/India/India_005794.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 6,
+          "dhash": 4,
+          "thumbnail_mae": 8.194661458333334
+        },
+        {
+          "first": "./images/India/India_008618.jpg",
+          "second": "./images/India/India_002965.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 4,
+          "thumbnail_mae": 8.203450520833334
+        },
+        {
+          "first": "./images/India/India_001415.jpg",
+          "second": "./images/India/India_002703.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 8,
+          "thumbnail_mae": 8.2392578125
+        },
+        {
+          "first": "./images/India/India_007547.jpg",
+          "second": "./images/India/India_009626.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 3,
+          "thumbnail_mae": 8.285481770833334
+        },
+        {
+          "first": "./images/India/India_001400.jpg",
+          "second": "./images/India/India_008810.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 6,
+          "dhash": 5,
+          "thumbnail_mae": 8.398111979166666
+        },
+        {
+          "first": "./images/India/India_008170.jpg",
+          "second": "./images/India/India_009638.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 10,
+          "thumbnail_mae": 8.5234375
+        },
+        {
+          "first": "./images/India/India_005478.jpg",
+          "second": "./images/India/India_008810.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 6,
+          "thumbnail_mae": 8.62109375
+        },
+        {
+          "first": "./images/India/India_008662.jpg",
+          "second": "./images/India/India_008395.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 3,
+          "thumbnail_mae": 8.7412109375
+        },
+        {
+          "first": "./images/India/India_000334.jpg",
+          "second": "./images/India/India_002917.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 12,
+          "dhash": 6,
+          "thumbnail_mae": 8.763671875
+        },
+        {
+          "first": "./images/India/India_001318.jpg",
+          "second": "./images/India/India_009589.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 6,
+          "dhash": 7,
+          "thumbnail_mae": 8.875325520833334
+        },
+        {
+          "first": "./images/India/India_000311.jpg",
+          "second": "./images/India/India_002741.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 9,
+          "thumbnail_mae": 8.8935546875
+        },
+        {
+          "first": "./images/India/India_001772.jpg",
+          "second": "./images/India/India_007108.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 12,
+          "thumbnail_mae": 9.111979166666666
+        },
+        {
+          "first": "./images/India/India_000351.jpg",
+          "second": "./images/India/India_002741.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 7,
+          "thumbnail_mae": 9.283854166666666
+        },
+        {
+          "first": "./images/India/India_001732.jpg",
+          "second": "./images/India/India_009507.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 16,
+          "dhash": 5,
+          "thumbnail_mae": 9.435221354166666
+        },
+        {
+          "first": "./images/India/India_002819.jpg",
+          "second": "./images/India/India_008825.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 12,
+          "dhash": 5,
+          "thumbnail_mae": 9.445963541666666
+        },
+        {
+          "first": "./images/India/India_003565.jpg",
+          "second": "./images/India/India_008826.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 8,
+          "dhash": 6,
+          "thumbnail_mae": 9.561197916666666
+        },
+        {
+          "first": "./images/India/India_002804.jpg",
+          "second": "./images/India/India_002558.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 8,
+          "thumbnail_mae": 9.709309895833334
+        },
+        {
+          "first": "./images/India/India_006922.jpg",
+          "second": "./images/India/India_002917.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 16,
+          "dhash": 5,
+          "thumbnail_mae": 9.775716145833334
+        },
+        {
+          "first": "./images/India/India_008614.jpg",
+          "second": "./images/India/India_009599.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 12,
+          "dhash": 3,
+          "thumbnail_mae": 9.8232421875
+        },
+        {
+          "first": "./images/India/India_008607.jpg",
+          "second": "./images/India/India_002517.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 4,
+          "dhash": 11,
+          "thumbnail_mae": 9.869140625
+        },
+        {
+          "first": "./images/India/India_000382.jpg",
+          "second": "./images/India/India_008301.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 10,
+          "dhash": 5,
+          "thumbnail_mae": 9.932291666666666
+        },
+        {
+          "first": "./images/India/India_009445.jpg",
+          "second": "./images/India/India_007134.jpg",
+          "first_split": "test",
+          "second_split": "val",
+          "phash": 18,
+          "dhash": 5,
+          "thumbnail_mae": 9.943033854166666
+        }
+      ]
+    }
+  }
+}

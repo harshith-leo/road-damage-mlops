@@ -17,3 +17,6 @@ node_modules/
 /data/raw/
 /data/prepared/
 /data/external_phone/
+/data/leakage_features.npz
+/data/prepared_rebuild/
+/data/leakage_geometry.json

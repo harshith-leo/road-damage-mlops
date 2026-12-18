@@ -30,19 +30,23 @@ Non-target codes are dropped from labels. Images are retained if valid, includin
 
 Byte-identical duplicates removed: 0. Conflicting labels among those duplicates: 0. India takes priority over the other countries.
 Suspected visually similar adjacent India pairs: 4. These include 0 across split boundaries. A suspicion is a pair within 5 filename indices and 5 differing bits of a 64-bit difference hash.
-This heuristic is approximate and examines adjacent files only. Numeric blocks cannot guarantee route independence.
+This historical adjacent-file heuristic is insufficient because filenames do not encode collection order. See [leakage_check.md](leakage_check.md).
+Content grouping found 11662 perceptual/color-similarity pairs, 2985 additional geometrically verified pairs, and 13 manually reviewed links.
+The 3077 connected components were split together; 0 detected links cross splits. The largest component contains 2293 images, so the class mix differs across splits.
+Unknown route IDs and imperfect visual matching leave residual geographic overlap possible.
 
 | Split | Images | Share | No target | D00 | D10 | D20 | D40 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| train | 5370 | 69.7% | 3109 | 1053 | 45 | 1448 | 2152 |
-| val | 1146 | 14.9% | 676 | 256 | 15 | 294 | 484 |
-| test | 1190 | 15.4% | 698 | 246 | 8 | 279 | 551 |
+| train | 5394 | 70.0% | 3020 | 1154 | 51 | 1484 | 2642 |
+| val | 1156 | 15.0% | 713 | 228 | 8 | 262 | 306 |
+| test | 1156 | 15.0% | 750 | 173 | 9 | 275 | 239 |
 
 The combined manifest adds the unique Japan and Czech samples to India training only.
 
 ### Rare classes
 val/D10, test/D10
 Per-class AP and recall for these classes are unreliable with low annotation support. Preserve the held-out set across model comparisons.
+India D10 total: 68 instances. D10 status: insufficient data, do not compare models on it. All future model-result tables report four-class and D00/D20/D40 macro-average mAP50 and mAP50-95.
 Excluded annotation or image: Japan_001265: Invalid bounding box D20: (198.0, 474.0, 198.0, 475.0).
 Extracted counts agree with the published file list; see [metadata_counts.csv](metadata_counts.csv).
 

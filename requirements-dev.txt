@@ -3,3 +3,5 @@ PyYAML==6.0.4
 numpy==2.4.6
 pytest==9.2.0
 dvc==3.67.1
+scipy==1.17.1
+opencv-python==5.1.0.95
