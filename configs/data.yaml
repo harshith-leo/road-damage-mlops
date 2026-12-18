@@ -1,0 +1,11 @@
+﻿seed: 42
+raw_root: data/raw/RDD2022
+output_root: data/prepared
+countries: [India]
+experiment_countries: [India, Japan, Czech]
+holdout_country: India
+classes: [D00, D10, D20, D40]
+block_size: 100
+fractions: [0.70, 0.15, 0.15]
+rare_class_instances: 100
+preview_count: 6

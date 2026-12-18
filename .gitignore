@@ -1,7 +1,7 @@
-﻿.venv/
+.venv/
 __pycache__/
 *.pyc
-data/
+/data/raw/
 models/*.pt
 models/*.onnx
 runs/
@@ -9,3 +9,11 @@ mlruns/
 *.db
 .env
 node_modules/
+
+*.pt
+/bus.jpg
+/reports/previews/
+/.dvc-store/
+.pytest_cache/
+/data/prepared/
+/data/external_phone/
