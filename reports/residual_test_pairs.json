@@ -1,0 +1,66 @@
+[
+  {
+    "test": "./images/India/India_000743.jpg",
+    "train": "./images/India/India_007407.jpg",
+    "phash": 6,
+    "dhash": 14,
+    "mae": 22.037760416666668,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_007876.jpg",
+    "train": "./images/India/India_003426.jpg",
+    "phash": 6,
+    "dhash": 20,
+    "mae": 24.87890625,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_008632.jpg",
+    "train": "./images/India/India_001074.jpg",
+    "phash": 6,
+    "dhash": 27,
+    "mae": 34.274088541666664,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_004815.jpg",
+    "train": "./images/India/India_005605.jpg",
+    "phash": 6,
+    "dhash": 22,
+    "mae": 27.341796875,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_008192.jpg",
+    "train": "./images/India/India_000428.jpg",
+    "phash": 6,
+    "dhash": 16,
+    "mae": 24.799153645833332,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_009791.jpg",
+    "train": "./images/India/India_008604.jpg",
+    "phash": 6,
+    "dhash": 19,
+    "mae": 35.274739583333336,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_006223.jpg",
+    "train": "./images/India/India_002498.jpg",
+    "phash": 6,
+    "dhash": 23,
+    "mae": 29.9482421875,
+    "tied_train_matches": 1
+  },
+  {
+    "test": "./images/India/India_003856.jpg",
+    "train": "./images/India/India_007052.jpg",
+    "phash": 6,
+    "dhash": 18,
+    "mae": 40.117513020833336,
+    "tied_train_matches": 1
+  }
+]

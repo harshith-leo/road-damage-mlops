@@ -12,4 +12,13 @@ Dataset citation: Arya et al. (2024), *RDD2022: A multi-national image dataset f
 
 The authors' repository identifies the images as CC BY-SA 4.0. The Figshare record's license could not be independently verified during this audit. Dataset images and annotation previews remain local.
 
+## Limitations (evaluation draft)
+
+- The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.
+- The largest connected similarity group contains 2,293 images. Keeping it together changes the train, validation and test class mixes and reduces effective independent sample counts. The split deliberately preserves groups before class balance; all comparisons use the same held-out split.
+- D10 is insufficient data, do not compare models on it. India has 68 D10 annotations, of which 51 are training, 8 validation and 9 test. Model tables show both all-four-class and D00/D20/D40 mAP50 and mAP50-95.
+- India images originate from Delhi, Gurugram and Haryana. Mumbai phone photos differ in geography, viewpoint and capture conditions. Thin cracks and small objects remain difficult.
+
+Evidence: [leakage audit](reports/leakage_check.md), [residual pair review](reports/residual_test_pairs.md), and [EDA](reports/eda.md).
+
 See [Phase 1 notes](docs/phases/phase-1.md) for implementation and learning notes.

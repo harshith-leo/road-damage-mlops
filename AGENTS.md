@@ -1,4 +1,4 @@
-﻿# ROLE AND GOAL
+# ROLE AND GOAL
 
 You are continuing a portfolio project for me, Harshith (freelance full-stack TypeScript developer, B.Tech CSE student). I need a deep-learning project with a complete MLOps pipeline and a public demo, and I must be able to EXPLAIN EVERY DECISION IN INTERVIEWS. That means you build AND teach: every phase ends with notes I can learn from.
 
@@ -48,6 +48,7 @@ NEW to me (explain slowly, with intuition and a small example): object detection
 - D10 reporting policy: India contains only 68 D10 (transverse crack) instances in total. Whenever D10 metrics are reported, include the evaluated split's ground-truth instance count and flag them exactly as "insufficient data, do not compare models on it". Never use D10 alone for model selection or performance comparison.
 - Every table reporting detection mAP must include both the four-class macro-average (D00/D10/D20/D40) and the three-class macro-average (D00/D20/D40), for both mAP50 and mAP50-95. Compute these from the same per-class AP values, show validation and test separately, and retain D10 in the official four-class numbers.
 
+- Use validation alone for checkpoint selection, early stopping, and tuning. Evaluate the frozen test set only once per final checkpoint; reuse the saved metrics for comparisons. Log the phase-1-leakage-checked tag, DVC hash, and per-class train/val/test instance counts in every MLflow run.
 - Never overstate results. Report val AND test metrics separately; never tune on the test set. A single training run has variance: say so, and if differences between models are within plausible noise, say they are not meaningfully different.
 - Tell me explicitly when a metric is too weak to claim (e.g. per-class AP for a rare class, INT8 accuracy loss, small test counts).
 - Every number in README/docs must come from a saved artifact (metrics JSON, MLflow run, benchmark output). No invented numbers.
