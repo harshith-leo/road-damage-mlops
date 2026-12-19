@@ -1,0 +1,76 @@
+{
+  "graph_sha256": "93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2",
+  "config": {
+    "imgsz": 640,
+    "threads": 4,
+    "warmup": 10,
+    "runs": 100,
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "seed": 42,
+    "opset": 17,
+    "calibration_images": 128,
+    "parity_images": 12,
+    "parity_score_atol": 0.0001,
+    "parity_box_atol": 0.05,
+    "parity_confidence": 0.1,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 2026
+  },
+  "cpu": "Intel(R) Core(TM) i7-14650HX",
+  "repeats": [
+    {
+      "model_only_p50_ms": 22.97885,
+      "model_only_p95_ms": 29.788865,
+      "latency_p50_ms": 28.2682,
+      "latency_p95_ms": 36.099495
+    },
+    {
+      "model_only_p50_ms": 23.739849999999997,
+      "model_only_p95_ms": 32.42796,
+      "latency_p50_ms": 27.663,
+      "latency_p95_ms": 36.22365
+    },
+    {
+      "model_only_p50_ms": 24.03425,
+      "model_only_p95_ms": 35.31286999999999,
+      "latency_p50_ms": 30.88925,
+      "latency_p95_ms": 44.222269999999995
+    },
+    {
+      "model_only_p50_ms": 23.033549999999998,
+      "model_only_p95_ms": 29.62746,
+      "latency_p50_ms": 28.8489,
+      "latency_p95_ms": 39.843709999999994
+    },
+    {
+      "model_only_p50_ms": 23.33645,
+      "model_only_p95_ms": 37.42666,
+      "latency_p50_ms": 28.26115,
+      "latency_p95_ms": 39.451855
+    }
+  ],
+  "summary": {
+    "model_only_p50_ms": {
+      "median": 23.33645,
+      "min": 22.97885,
+      "max": 24.03425
+    },
+    "model_only_p95_ms": {
+      "median": 32.42796,
+      "min": 29.62746,
+      "max": 37.42666
+    },
+    "latency_p50_ms": {
+      "median": 28.2682,
+      "min": 27.663,
+      "max": 30.88925
+    },
+    "latency_p95_ms": {
+      "median": 39.451855,
+      "min": 36.099495,
+      "max": 44.222269999999995
+    }
+  }
+}
