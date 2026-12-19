@@ -25,6 +25,17 @@ D10: 8 validation and 9 test instances, **insufficient data, do not compare mode
 
 See [Phase 2 notes](docs/phases/phase-2.md) for training, metrics and interview preparation.
 
+## Selected serving model (Phase 4)
+
+The validation-selected model is YOLO26n trained on India, Japan and Czech, seed 43, exported to fixed-input FP32 ONNX. Validation and test remain India-only. The combined nano mean improved over India-only by 0.0286 on validation three-class mAP50-95; paired cluster CI [0.0104, 0.0440]. The combined small run did not pass the selection rule. [Phase 3 comparison](reports/model_comparison.md).
+
+| Split | mAP50 (all 4) | mAP50-95 (all 4) | mAP50 (D00/D20/D40) | mAP50-95 (D00/D20/D40) |
+|---|---:|---:|---:|---:|
+| Validation, FP32 ONNX | 0.2703 | 0.1098 | 0.3535 | 0.1454 |
+| Held-out test, FP32 ONNX | 0.3262 | 0.1461 | 0.4205 | 0.1909 |
+
+FP32 end-to-end CPU latency p50/p95 is 28.00/36.19 ms on Intel Core i7-14650HX with four ORT threads. INT8 reduced size from 9.81 MB to 3.01 MB but worsened validation accuracy and latency. The review operating point reaches 57.5% validation pothole recall and 0.4775 false alarms per image; test recall is 56.5% descriptively. D10 validation/test counts are 8/9: insufficient data, do not compare models on it. The fixed 640 deployment protocol differs from PyTorch rectangular batch validation; CPU parity confirms close results under identical input shape. [Phase 4 report](reports/phase4/onnx_comparison.md) and [operating points](reports/phase3/operating_points.md).
+
 ## Limitations (evaluation draft)
 
 - The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.

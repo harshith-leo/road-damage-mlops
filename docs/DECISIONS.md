@@ -39,3 +39,8 @@
 - **Operating thresholds.** Use fixed-input FP32 serving validation predictions, all classes individually. Balanced maximizes F1; review maximizes F2 with a threshold no higher than balanced. F2 emphasizes recall for human verification. Apply the thresholds to saved test predictions once for descriptive reporting. D10 remains insufficient data, do not compare models on it.
 
 - **Scope close-out.** Remove the optional phone-photo evaluation. Freeze the evaluated India target domain and existing country scopes. Additional countries, ensembles, test-time augmentation, hyperparameter search, class merging and further higher-resolution experiments are excluded. Retain the geography and smartphone domain-gap limitations.
+
+## 2026-12-19 — Phase 4 deployment precision
+
+- **Fixed raw ONNX and CPU parity.** Export 640 by 640, batch one, traditional raw graph; use the same torch-free OpenCV/ORT preprocessing, class-aware NMS and rescale for evaluation and serving. CPU PyTorch fixed-shape validation verifies the input-protocol effect. Raw parity on 12 images checks coordinates and scores. Dynamic input shapes would complicate calibration.
+- **Static INT8.** Calibrate 128 seeded India train images using Conv QDQ, per-channel weights. Choose INT8 only if validation three-class mAP50-95 loss <=0.01, D40 AP50 loss <=0.03, and p50 end-to-end speedup >=1.1. The measured INT8 loss 0.0168 and speedup 0.52x fail the gate. Select FP32. The smaller INT8 file is retained locally for reproducibility; test values are descriptive.

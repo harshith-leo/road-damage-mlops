@@ -1,0 +1,8 @@
+{
+  "checkpoint": "scope-combined-s43",
+  "recommended": "fp32",
+  "rule": "Prefer INT8 when validation 3-class mAP50-95 loss <= 0.01, D40 AP50 loss <= 0.03, and end-to-end p50 speedup >= 1.1; otherwise FP32.",
+  "val_map50_95_3_loss": 0.016812891363185478,
+  "val_d40_ap50_loss": 0.02159036024117439,
+  "p50_speedup": 0.5151469158390204
+}

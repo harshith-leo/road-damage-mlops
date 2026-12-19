@@ -1,0 +1,30 @@
+{
+  "fp32": {
+    "val": {
+      "graph_sha256": "93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2",
+      "reference_sha256": "4a21c63227051a6149dc003b9d601bfdbc7ba461c0f90a9628459475101db103",
+      "split": "val",
+      "status": "completed"
+    },
+    "test": {
+      "graph_sha256": "93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2",
+      "reference_sha256": "f444752061e497cf1761531795722a968f54bbd1c6991ce45190af7ada447d3e",
+      "split": "test",
+      "status": "completed"
+    }
+  },
+  "int8": {
+    "val": {
+      "graph_sha256": "0be6664a0ed772357cd83448fb17646004f9a4297b28640cda944a1275bdf802",
+      "reference_sha256": "4a21c63227051a6149dc003b9d601bfdbc7ba461c0f90a9628459475101db103",
+      "split": "val",
+      "status": "completed"
+    },
+    "test": {
+      "graph_sha256": "0be6664a0ed772357cd83448fb17646004f9a4297b28640cda944a1275bdf802",
+      "reference_sha256": "f444752061e497cf1761531795722a968f54bbd1c6991ce45190af7ada447d3e",
+      "split": "test",
+      "status": "completed"
+    }
+  }
+}

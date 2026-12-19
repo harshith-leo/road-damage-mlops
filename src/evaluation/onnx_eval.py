@@ -53,9 +53,9 @@ def summarize(records_path, config):
             classes[name] = row
     cluster, draws = bootstrap(records_path, config["bootstrap_draws"], config["bootstrap_seed"],
                                Path("data/prepared/similarity_groups.json"))
-    image, _ = bootstrap(records_path, config["bootstrap_draws"], config["bootstrap_seed"])
+    image, image_draws = bootstrap(records_path, config["bootstrap_draws"], config["bootstrap_seed"])
     return {"classes": classes, **{name: row["point"] for name, row in cluster["metrics"].items()},
-            "cluster": cluster, "image": image}, draws
+            "cluster": cluster, "image": image}, draws, image_draws
 
 
 def evaluate(graph, reference_records, output, config, split):
@@ -89,9 +89,10 @@ def evaluate(graph, reference_records, output, config, split):
         save_records(records_path, records)
         state["status"] = "completed"
         ledger.write_text(json.dumps(state, indent=2), encoding="utf-8")
-    summary, draws = summarize(records_path, config)
+    summary, draws, image_draws = summarize(records_path, config)
     (output / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     np.save(output / "bootstrap_draws.npy", draws)
+    np.save(output / "image_bootstrap_draws.npy", image_draws)
     return summary
 
 

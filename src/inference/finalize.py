@@ -12,6 +12,7 @@ from src.inference.export import prepare, digest
 from src.evaluation.operating_points import operating_points
 from src.evaluation.label_audit import audit
 from src.evaluation.report import render
+from src.evaluation.phase4_report import render as render_phase4
 
 
 def run():
@@ -66,9 +67,11 @@ def run():
     (report / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     paired = {}
     for split in ("val", "test"):
-        diff = np.load(output / "int8" / split / "bootstrap_draws.npy") - np.load(output / "fp32" / split / "bootstrap_draws.npy")
-        paired[split] = {name: [float(x) for x in np.percentile(diff[:, i], [2.5, 97.5])]
-                         for name, i in (("map50_3", 2), ("map50_95_3", 3))}
+        paired[split] = {}
+        for label, filename in (("cluster", "bootstrap_draws.npy"), ("image", "image_bootstrap_draws.npy")):
+            diff = np.load(output / "int8" / split / filename) - np.load(output / "fp32" / split / filename)
+            paired[split][label] = {name: [float(x) for x in np.percentile(diff[:, i], [2.5, 97.5])]
+                                   for name, i in (("map50_3", 2), ("map50_95_3", 3))}
     (report / "paired_cluster_differences.json").write_text(json.dumps(paired, indent=2), encoding="utf-8")
     # Phase 3 CPU benchmark uses exactly the original harness/config for comparison.
     small = next(row for row in results if row["name"] == "size-small-combined-s42")
@@ -82,6 +85,7 @@ def run():
                      phase3, Path("configs/inference.yaml"))
     shutil.copyfile(output / f"{recommended}.onnx", Path("models/road_damage.onnx"))
     audit(graph_records / "val/image_records.npz", Path("reports/label_audit"))
+    render_phase4()
     print(json.dumps(decision, indent=2), flush=True)
 
 
