@@ -12,7 +12,9 @@ from fastapi.responses import JSONResponse
 import yaml
 
 from src.api.images import InvalidImage, decode_upload, severity_for, valid_coordinates
-from src.api.schemas import Detection, Health, Mode, ModelInfo, Prediction
+from src.api.schemas import Detection, DetectionList, Health, Mode, ModelInfo, Prediction, ReviewStatus, ReviewUpdate, Severity, StoredDetection
+from src.monitoring.statistics import image_statistics
+from src.storage.store import Store
 from src.inference.onnx_detector import OnnxDetector
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,15 +71,23 @@ def create_app(config_root=ROOT / "configs", detector_factory=OnnxDetector):
         if actual_hash != provenance["onnx_sha256"]:
             raise RuntimeError("ONNX file hash differs from pinned model provenance")
         app.state.detector = detector_factory(model_path, inference)
+        public = config["public_demo"]
+        if public and (ROOT / config["demo_database_path"]).resolve() == (ROOT / config["database_path"]).resolve():
+            raise RuntimeError("Public demo database must be separate from local database")
+        app.state.store = Store(ROOT / config["demo_database_path" if public else "database_path"],
+                                ROOT / config["retained_images_path"] if config["retain_images"] and not public else None)
+        app.state.review_writes = config["review_writes_enabled"] and not public
         app.state.model_info = ModelInfo(**provenance, classes=inference["classes"], imgsz=inference["imgsz"],
                                          default_mode=inference["operating_point"], operating_points=inference["operating_points"],
-                                         confidence_floor=inference["confidence"], severity_thresholds=config["severity"])
+                                         confidence_floor=inference["confidence"], severity_thresholds=config["severity"],
+                                         public_demo=public, retain_images=app.state.store.retained_images is not None,
+                                         review_writes_enabled=app.state.review_writes)
         yield
 
     app = FastAPI(title="Road damage detection", version="1.0.0", lifespan=lifespan,
                   description="CPU road damage detections. Severity is a class-and-box-area heuristic.")
     app.add_middleware(UploadLimit, max_bytes=config["max_upload_bytes"] + config["max_multipart_overhead_bytes"])
-    app.add_middleware(CORSMiddleware, allow_origins=config["allowed_origins"], allow_methods=["GET", "POST"],
+    app.add_middleware(CORSMiddleware, allow_origins=config["allowed_origins"], allow_methods=["GET", "POST", "PATCH"],
                        allow_headers=["Content-Type"])
 
     @app.get("/health", response_model=Health)
@@ -124,9 +134,36 @@ def create_app(config_root=ROOT / "configs", detector_factory=OnnxDetector):
             area = max(0, normalized["x2"] - normalized["x1"]) * max(0, normalized["y2"] - normalized["y1"])
             detections.append(Detection(id=str(uuid4()), class_code=code, confidence=float(score), box_pixels=pixels,
                                         box_normalized=normalized, severity=severity_for(code, area, config["severity"])))
-        return Prediction(model_version=provenance["model_version"], mode=selected_mode, confidence_override=override,
-                          thresholds=thresholds, image_size={"width": width, "height": height}, location=location,
-                          detections=detections)
+        prediction = Prediction(id=str(uuid4()), model_version=provenance["model_version"], mode=selected_mode,
+                                confidence_override=override, thresholds=thresholds,
+                                image_size={"width": width, "height": height}, location=location, detections=detections)
+        stats = await run_in_threadpool(image_statistics, image)
+        await run_in_threadpool(request.app.state.store.log, prediction, hashlib.sha256(payload).hexdigest(), stats, image)
+        return prediction
+
+    @app.get("/detections", response_model=DetectionList)
+    def list_detections(request: Request, bbox: str | None = None, severity: Severity | None = None,
+                        status: ReviewStatus | None = None, limit: Annotated[int, Query(ge=1, le=500)] = 100,
+                        offset: Annotated[int, Query(ge=0)] = 0):
+        bounds = None
+        if bbox is not None:
+            try:
+                west, south, east, north = map(float, bbox.split(","))
+                if not valid_coordinates(south, west) or not valid_coordinates(north, east) or west > east or south > north:
+                    raise ValueError
+                bounds = (west, south, east, north)
+            except ValueError as error:
+                raise HTTPException(422, "bbox must be west,south,east,north with valid ordered coordinates") from error
+        return request.app.state.store.list_detections(bounds, severity, status, limit, offset)
+
+    @app.patch("/detections/{detection_id}/review", response_model=StoredDetection)
+    def review_detection(request: Request, detection_id: str, update: ReviewUpdate):
+        if not request.app.state.review_writes:
+            raise HTTPException(403, "Review writes are disabled")
+        result = request.app.state.store.review(detection_id, update.status, update.reviewed_class)
+        if result is None:
+            raise HTTPException(404, "Detection not found")
+        return result
 
     return app
 

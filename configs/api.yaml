@@ -9,3 +9,9 @@ severity:
   D10: {medium: 0.02, high: 0.08}
   D20: {medium: 0.01, high: 0.05}
   D40: {medium: 0.005, high: 0.03}
+database_path: runs/service/predictions.db
+retained_images_path: runs/service/retained_images
+retain_images: false
+public_demo: false
+review_writes_enabled: true
+demo_database_path: runs/demo/demo.db

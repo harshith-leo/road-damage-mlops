@@ -30,7 +30,7 @@ def jpeg():
 
 
 @pytest.fixture
-def client(tmp_path):
+def service_config(tmp_path):
     for file in Path("configs").glob("*.yaml"):
         if file.name in {"api.yaml", "model.yaml", "inference.yaml"}:
             (tmp_path / file.name).write_bytes(file.read_bytes())
@@ -43,11 +43,19 @@ def client(tmp_path):
     metadata["onnx_sha256"] = hashlib.sha256(model.read_bytes()).hexdigest()
     (tmp_path / "model.yaml").write_text(yaml.safe_dump(metadata))
     api = yaml.safe_load((tmp_path / "api.yaml").read_text())
+    api["database_path"] = str(tmp_path / "predictions.db")
+    api["demo_database_path"] = str(tmp_path / "demo.db")
+    api["retained_images_path"] = str(tmp_path / "retained")
     api["max_upload_bytes"] = 10000
     api["max_multipart_overhead_bytes"] = 1000
     api["max_image_pixels"] = 10000
     (tmp_path / "api.yaml").write_text(yaml.safe_dump(api))
-    with TestClient(create_app(tmp_path, FakeDetector)) as client:
+    return tmp_path
+
+
+@pytest.fixture
+def client(service_config):
+    with TestClient(create_app(service_config, FakeDetector)) as client:
         yield client
 
 
@@ -59,6 +67,7 @@ def test_contract_and_modes(client):
     info = client.get("/model-info").json()
     assert info["precision"] == "FP32" and len(info["onnx_sha256"]) == 64
     assert info["dataset_tag"] and info["dvc_hash"] and info["mlflow_run_id"]
+    assert not info["retain_images"] and info["review_writes_enabled"]
     assert client.get("/health").json()["status"] == "ok"
     result = upload(client, data={"lat": "19.1", "lon": "72.9"})
     assert result.status_code == 200, result.text
@@ -129,6 +138,86 @@ def test_exif_fallback_and_form_precedence(client):
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["image_size"] == {"width": 80, "height": 100}
+    assert body["detections"][0]["box_normalized"]["x1"] == pytest.approx(10 / 80)
+    assert body["detections"][0]["box_normalized"]["y1"] == pytest.approx(10 / 100)
     assert body["location"] == {"latitude":19.5, "longitude":72.75, "source":"exif"}
     assert upload(client, payload=payload, data={"lat":"0", "lon":"0"}).json()["location"]["source"] == "form"
     assert upload(client).json()["location"] is None
+
+
+def test_review_metadata_and_filters(client, service_config):
+    from src.storage.store import Store
+    response = upload(client, data={"lat":"19.1", "lon":"72.9"}).json()
+    detection = response["detections"][0]
+    path = f"/detections/{detection['id']}/review"
+    listed = client.get("/detections", params={"bbox":"72,19,73,20", "severity":"high", "status":"pending"}).json()
+    assert listed["total"] == 1 and listed["items"][0]["prediction_id"] == response["id"]
+    assert client.get("/detections", params={"bbox":"0,0,1,1"}).json()["total"] == 0
+    assert client.get("/detections?bbox=oops").status_code == 422
+    assert client.patch(path, json={"status":"relabelled"}).status_code == 422
+    assert client.patch(path, json={"status":"confirmed", "reviewed_class":"D20"}).status_code == 422
+    updated = client.patch(path, json={"status":"relabelled", "reviewed_class":"D20"}).json()
+    assert updated["review_status"] == "relabelled" and updated["reviewed_class"] == "D20" and updated["reviewed_at"]
+    assert not updated["image_retained"]
+    assert client.get("/detections?status=relabelled").json()["total"] == 1
+    assert client.patch("/detections/unknown/review", json={"status":"confirmed"}).status_code == 404
+    assert client.patch(path, json={"status":"pending"}).json()["reviewed_at"] is None
+    store = Store(service_config / "predictions.db")
+    with store.connect() as db:
+        row = db.execute("SELECT * FROM predictions").fetchone()
+        assert row["image_hash"] == hashlib.sha256(jpeg()).hexdigest()
+        assert row["width"] == 100 and row["height"] == 80 and row["n_detections"] == 1
+        assert row["brightness"] > 0 and row["contrast"] == 0 and row["blur"] == 0
+    assert not (service_config / "retained").exists()
+
+
+def test_opt_in_review_export_and_public_demo(service_config):
+    from src.storage.store import Store
+    from src.storage.export_reviewed import export_reviewed
+    from src.storage.reset_demo import reset_demo
+    path = service_config / "api.yaml"
+    config = yaml.safe_load(path.read_text())
+    with TestClient(create_app(service_config, FakeDetector)) as client:
+        first = upload(client).json()["detections"][0]["id"]
+        assert client.patch(f"/detections/{first}/review", json={"status":"confirmed"}).status_code == 200
+    config["retain_images"] = True
+    path.write_text(yaml.safe_dump(config))
+    with TestClient(create_app(service_config, FakeDetector)) as client:
+        rows = upload(client, "/predict?mode=review").json()["detections"]
+        assert client.patch(f"/detections/{rows[0]['id']}/review", json={"status":"relabelled", "reviewed_class":"D20"}).status_code == 200
+        assert client.patch(f"/detections/{rows[1]['id']}/review", json={"status":"rejected"}).status_code == 200
+    store = Store(config["database_path"], config["retained_images_path"])
+    output = service_config / "export"
+    summary = export_reviewed(store, output)
+    assert summary["reviewed"] == 3 and summary["exported"] == 1
+    assert summary["skipped_not_retained"] == 1 and summary["skipped_rejected"] == 1
+    image_hash = hashlib.sha256(jpeg()).hexdigest()
+    assert (output / "images" / f"{image_hash}.png").exists()
+    assert (output / "labels" / f"{image_hash}.txt").read_text().split()[0] == "2"
+    assert list(map(float, (output / "labels" / f"{image_hash}.txt").read_text().split()[1:])) == pytest.approx([.2,.25,.2,.25])
+    with pytest.raises(ValueError):
+        export_reviewed(store, output)
+    config["public_demo"] = True
+    path.write_text(yaml.safe_dump(config))
+    with TestClient(create_app(service_config, FakeDetector)) as client:
+        detection = upload(client).json()["detections"][0]["id"]
+        info = client.get("/model-info").json()
+        assert info["public_demo"] and not info["retain_images"] and not info["review_writes_enabled"]
+        assert client.get("/detections").json()["items"][0]["image_retained"] is False
+        assert client.patch(f"/detections/{detection}/review", json={"status":"confirmed"}).status_code == 403
+        assert reset_demo(config) == 1
+        assert client.get("/detections").json()["total"] == 0
+    assert store.list_detections()["total"] == 3
+
+
+def test_portrait_pixel_orientation():
+    from src.api.images import decode_upload
+    source = Image.new("RGB", (100, 80), "black")
+    source.paste((255, 0, 0), (0, 0, 20, 20))
+    exif = Image.Exif()
+    exif[274] = 6
+    buffer = BytesIO()
+    source.save(buffer, format="JPEG", exif=exif, quality=100)
+    pixels, _ = decode_upload(buffer.getvalue(), "image/jpeg", 10000)
+    assert pixels.shape == (100, 80, 3)
+    assert pixels[10, 70, 2] > 240 and pixels[10, 10, 2] < 10

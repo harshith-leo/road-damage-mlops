@@ -1,6 +1,6 @@
-﻿"""Typed service response contracts."""
+"""Typed service response contracts."""
 from typing import Literal
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 Mode = Literal["balanced", "review"]
 
@@ -34,6 +34,7 @@ class Detection(BaseModel):
 
 
 class Prediction(BaseModel):
+    id: str
     model_version: str
     mode: Mode
     confidence_override: float | None
@@ -59,8 +60,44 @@ class ModelInfo(BaseModel):
     confidence_floor: float
     severity_method: Literal["heuristic"] = "heuristic"
     severity_thresholds: dict[str, dict[str, float]]
+    public_demo: bool
+    retain_images: bool
+    review_writes_enabled: bool
 
 
 class Health(BaseModel):
     status: Literal["ok"]
     model_version: str
+
+
+ReviewStatus = Literal["pending", "confirmed", "rejected", "relabelled"]
+Severity = Literal["low", "medium", "high"]
+DamageClass = Literal["D00", "D10", "D20", "D40"]
+
+
+class ReviewUpdate(BaseModel):
+    status: ReviewStatus
+    reviewed_class: DamageClass | None = None
+
+    @model_validator(mode="after")
+    def check_class(self):
+        if (self.status == "relabelled") != (self.reviewed_class is not None):
+            raise ValueError("reviewed_class is required only for relabelled status")
+        return self
+
+
+class StoredDetection(Detection):
+    prediction_id: str
+    timestamp: str
+    model_version: str
+    lat: float | None
+    lon: float | None
+    review_status: ReviewStatus
+    reviewed_class: DamageClass | None
+    reviewed_at: str | None
+    image_retained: bool
+
+
+class DetectionList(BaseModel):
+    total: int
+    items: list[StoredDetection]
