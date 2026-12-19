@@ -112,3 +112,7 @@ Commands (from project root):
 ### Operating points
 
 Serving thresholds were fitted on the selected fixed-input FP32 ONNX validation records. Balanced maximizes each class F1; review maximizes F2 at confidence no higher than balanced. For D40 the balanced confidence 0.1814 yields recall 0.3856 and 0.1107 false alarms/image. Review confidence 0.0589 yields recall 0.5752 and 0.4775 false alarms/image. The frozen test record gives review recall 0.5649 and 0.4135 false alarms/image descriptively. The reviewer workload increases markedly. See [operating point results](../../reports/phase3/operating_points.md), [validation curves](../../reports/phase3/validation_operating_curves.png), and [serving thresholds](../../configs/inference.yaml). D10 has 8 validation and 9 test instances: insufficient data, do not compare models on it.
+
+### Label audit
+
+At confidence >= 0.5 the chosen serving graph produced only 12 unmatched D40 and five D00 boxes on validation, so all were reviewed; 20 of 23 D20 were sampled with seed 42. The local contact sheets are ignored by Git. The non-authoritative visual estimate is about five plausible unannotated damage detections out of 37 reviewed (D40 two, D00 two, D20 one). Many other unmatched detections overlap existing annotations. No relabeling or metric revision was performed. [Summary](../../reports/phase3/label_audit_summary.md).

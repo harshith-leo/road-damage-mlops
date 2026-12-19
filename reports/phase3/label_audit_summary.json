@@ -1,0 +1,47 @@
+{
+  "model": "scope-combined-s43 FP32 ONNX",
+  "split": "India validation",
+  "confidence_min": 0.5,
+  "match_iou": 0.5,
+  "assessment": "Non-authoritative visual estimate from contact sheets; no relabeling.",
+  "classes": {
+    "D40": {
+      "requested": 40,
+      "available": 12,
+      "sampled": 12,
+      "plausible_unlabeled_damage": 2,
+      "candidate_numbers": [
+        5,
+        6
+      ],
+      "ambiguous_numbers": [
+        9
+      ]
+    },
+    "D00": {
+      "requested": 20,
+      "available": 5,
+      "sampled": 5,
+      "plausible_unlabeled_damage": 2,
+      "candidate_numbers": [
+        1,
+        2
+      ],
+      "ambiguous_numbers": [
+        5
+      ]
+    },
+    "D20": {
+      "requested": 20,
+      "available": 23,
+      "sampled": 20,
+      "plausible_unlabeled_damage": 1,
+      "candidate_numbers": [
+        15
+      ],
+      "ambiguous_numbers": [
+        13
+      ]
+    }
+  }
+}

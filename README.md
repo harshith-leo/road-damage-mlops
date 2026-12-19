@@ -32,6 +32,8 @@ See [Phase 2 notes](docs/phases/phase-2.md) for training, metrics and interview 
 - D10 is insufficient data, do not compare models on it. India has 68 D10 annotations, of which 51 are training, 8 validation and 9 test. Model tables show both all-four-class and D00/D20/D40 mAP50 and mAP50-95.
 - India images originate from Delhi, Gurugram and Haryana. Mumbai phone photos differ in geography, viewpoint and capture conditions. Thin cracks and small objects remain difficult.
 
+- A limited validation audit inspected 37 high-confidence unmatched detections. Approximately five looked like possible unannotated road damage in a non-authoritative visual estimate. Localization differences and existing-box overlap were also common. The sample is confidence-selected, so it cannot establish a dataset-wide missing-label rate. No labels were changed. [Audit summary](reports/phase3/label_audit_summary.md).
+
 Evidence: [leakage audit](reports/leakage_check.md), [residual pair review](reports/residual_test_pairs.md), and [EDA](reports/eda.md).
 
 See [Phase 1 notes](docs/phases/phase-1.md) for implementation and learning notes.
