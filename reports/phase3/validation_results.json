@@ -772,5 +772,142 @@
         }
       }
     }
+  },
+  {
+    "name": "size-small-combined-s42",
+    "scope": "combined",
+    "model": "small",
+    "seed": 42,
+    "epoch_budget": 80,
+    "actual_epochs": 47,
+    "imgsz": 640,
+    "termination": "early stopping",
+    "run_id": "583249cbf051468eb7b19f4d5b5bf121",
+    "checkpoint": "runs\\phase3\\size-small-combined-s42\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      },
+      "Japan": {
+        "D00": 4048,
+        "D10": 3979,
+        "D20": 6196,
+        "D40": 2243
+      },
+      "Czech": {
+        "D00": 988,
+        "D10": 399,
+        "D20": 161,
+        "D40": 197
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.34566922091679875,
+          "recall": 0.2543859649122807,
+          "ap50": 0.20139060524215996,
+          "ap50_95": 0.08323518667999712,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ap50": 0.02729722524287192,
+          "ap50_95": 0.013336728037047602,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.46334599105744506,
+          "recall": 0.5668138691953833,
+          "ap50": 0.5020897588619536,
+          "ap50_95": 0.23369571062513456,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.3932174007751653,
+          "recall": 0.34967320261437906,
+          "ap50": 0.339115401307243,
+          "ap50_95": 0.14296071060262325,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.2674732476635571,
+      "map50_95_4": 0.11830708398620063,
+      "map50_3": 0.3475319218037855,
+      "map50_95_3": 0.1532972026359183,
+      "precision_4": 0.3005581531873523,
+      "recall_4": 0.29271825918051075
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.2674732476635571,
+          "lower": 0.22954076097828444,
+          "upper": 0.3062770013059987,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.11830708398620064,
+          "lower": 0.10331764463414073,
+          "upper": 0.1403331755662548,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.34753192180378556,
+          "lower": 0.29485319447723807,
+          "upper": 0.39336727928554427,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.1532972026359183,
+          "lower": 0.13025379770175402,
+          "upper": 0.17978303134875961,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.2674732476635571,
+            "lower": 0.24548397976918696,
+            "upper": 0.30089958704840103,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.11830708398620064,
+            "lower": 0.1067818860890221,
+            "upper": 0.13733172674481658,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.34753192180378556,
+            "lower": 0.31974609359275463,
+            "upper": 0.38706072502251254,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.1532972026359183,
+            "lower": 0.13870918466357615,
+            "upper": 0.1750675532862957,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
   }
 ]

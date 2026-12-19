@@ -5,7 +5,8 @@
     "nano-india-640": 0.12628804649148254,
     "small-india-640": 0.13184909778559675,
     "nano-combined-640": 0.1548784878127746,
-    "nano-india-960": 0.10705834253874538
+    "nano-india-960": 0.10705834253874538,
+    "small-combined-640": 0.1532972026359183
   },
   "observed_seed_spread": 0.0070847780172224595,
   "comparisons": [
@@ -27,6 +28,17 @@
       "cluster_ci": [
         -0.0652759039072231,
         -0.02772443766645557
+      ],
+      "more_expensive": true,
+      "supported": false
+    },
+    {
+      "candidate": "small-combined-640",
+      "reference": "nano-combined-640",
+      "difference": -0.0015812851768562952,
+      "cluster_ci": [
+        -0.012782707600813155,
+        0.007903689330428112
       ],
       "more_expensive": true,
       "supported": false
