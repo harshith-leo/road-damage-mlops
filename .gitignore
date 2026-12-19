@@ -20,3 +20,4 @@ node_modules/
 /data/leakage_features.npz
 /data/prepared_rebuild/
 /data/leakage_geometry.json
+/reports/label_audit/

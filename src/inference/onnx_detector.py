@@ -1,4 +1,4 @@
-﻿"""CPU-only raw YOLO detector with letterbox and external class-aware NMS."""
+"""CPU-only raw YOLO detector with letterbox and external class-aware NMS."""
 from pathlib import Path
 
 import cv2
@@ -59,4 +59,10 @@ class OnnxDetector:
         config = self.config
         blob, gain, pad = letterbox(image, config["imgsz"])
         raw = self.session.run(None, {self.input_name: blob})[0]
-        return decode(raw, image.shape[:2], gain, pad, config["confidence"], config["nms_iou"], config["max_det"])
+        detections = decode(raw, image.shape[:2], gain, pad, config["confidence"], config["nms_iou"], config["max_det"])
+        if "operating_point" in config:
+            thresholds = config["operating_points"][config["operating_point"]]
+            codes = config["classes"]
+            minimum = np.array([thresholds[code] for code in codes])
+            detections = detections[detections[:, 4] >= minimum[detections[:, 5].astype(int)]]
+        return detections

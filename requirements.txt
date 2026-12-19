@@ -1,1 +1,4 @@
-# Runtime dependencies will be pinned when the inference service is implemented.
+numpy==2.4.6
+opencv-python==5.1.0.95
+onnxruntime==1.32.0
+PyYAML==6.0.4
