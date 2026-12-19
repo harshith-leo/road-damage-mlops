@@ -1,4 +1,4 @@
-ï»¿"""Final comparison: capture validation, select, then evaluate test once."""
+"""Final comparison: capture validation, select, then evaluate test once."""
 import argparse
 import json
 from pathlib import Path
@@ -17,6 +17,12 @@ from src.evaluation.selection import select_on_val
 
 def interval_metrics(directory, summary, config, manifest):
     verify_manifest_records(directory / "image_records.npz", manifest)
+    cached = directory / "bootstrap.json"
+    if cached.exists() and all((directory / file).exists() for file in ("bootstrap_draws.npy", "image_bootstrap_draws.npy")):
+        intervals = json.loads(cached.read_text())
+        if (intervals["draws"] == config["bootstrap_draws"] and intervals["seed"] == config["bootstrap_seed"]
+                and all(abs(values["point"] - summary[key]) <= 1e-6 for key, values in intervals["metrics"].items())):
+            return intervals
     intervals, draws = bootstrap(directory / "image_records.npz", config["bootstrap_draws"],
                                  config["bootstrap_seed"], Path(config["data_root"]) / "similarity_groups.json")
     for key, values in intervals["metrics"].items():

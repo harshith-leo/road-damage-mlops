@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 import pytest
 
 from src.evaluation.bootstrap import ap_weighted
@@ -63,3 +63,23 @@ def test_cluster_bootstrap_group_membership(tmp_path):
     assert membership.tolist()==[0,1,0]
     with pytest.raises(ValueError,match="crosses"):
         cluster_membership(["a.jpg","b.jpg"],path)
+
+
+def test_selection_uses_paired_mean_and_cost_gate(tmp_path, monkeypatch):
+    from src.evaluation.selection import select_on_val
+    monkeypatch.chdir(tmp_path)
+    rows = []
+    for name, model, scope, seed, value in (("i42", "nano", "india", 42, .10),
+                                           ("i43", "nano", "india", 43, .11),
+                                           ("c42", "nano", "combined", 42, .14),
+                                           ("c43", "nano", "combined", 43, .15),
+                                           ("small", "small", "combined", 42, .154)):
+        path = tmp_path / "runs/phase3" / name / "val_capture"
+        path.mkdir(parents=True)
+        draws = np.tile(np.linspace(-.03,.03,100)[:,None],(1,4)) + value
+        np.save(path/"bootstrap_draws.npy", draws)
+        rows.append({"name":name,"scope":scope,"model":model,"seed":seed,"imgsz":640,"val":{"map50_95_3":value}})
+    result = select_on_val(rows)
+    assert result["selected"] == "c43"
+    assert result["comparisons"][0]["supported"]
+    assert not result["comparisons"][-1]["supported"]

@@ -21,17 +21,6 @@
       "supported": true
     },
     {
-      "candidate": "nano-india-640",
-      "reference": "nano-combined-640",
-      "difference": -0.02859044132129207,
-      "cluster_ci": [
-        -0.04396065855492527,
-        -0.010408450423001021
-      ],
-      "more_expensive": false,
-      "supported": false
-    },
-    {
       "candidate": "nano-india-960",
       "reference": "nano-combined-640",
       "difference": -0.047820145274029224,

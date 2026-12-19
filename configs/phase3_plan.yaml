@@ -1,7 +1,7 @@
 epoch_cap: 80
 patience: 12
-estimated_training_gpu_hours: 13.8768
-measured_probe_gpu_hours: 0.1157
+estimated_training_gpu_hours: 19.3626
+measured_probe_gpu_hours: 0.1842725
 experiments:
 - name: scope-india-s42
   model: nano
@@ -45,3 +45,10 @@ experiments:
   imgsz: 960
   config: configs/phase3_experiments/resolution-nano-india-960-s42.yaml
   estimated_gpu_hours: 2.5456
+- name: size-small-combined-s42
+  model: small
+  scope: combined
+  seed: 42
+  config: configs/phase3_experiments/size-small-combined-s42.yaml
+  estimated_gpu_hours: 5.485799999999999
+  imgsz: 640

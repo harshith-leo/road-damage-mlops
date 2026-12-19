@@ -24,10 +24,9 @@ def select_on_val(results):
         return f"{key[0]}-{key[1]}-{key[2]}"
     comparisons = []
     chosen = min(groups, key=lambda key: (cost(key), key[1] != "india", -means[key]))
-    # Compare every candidate to the cheaper incumbent, including equal-cost scope changes.
-    for candidate in sorted(groups, key=lambda key: (cost(key), -means[key])):
-        if candidate == chosen:
-            continue
+    # Compare candidates to the incumbent in increasing CPU-cost order.
+    candidates = sorted((key for key in groups if key != chosen), key=lambda key: (cost(key), -means[key]))
+    for candidate in candidates:
         delta = means[candidate] - means[chosen]
         low, high = np.percentile(draws[candidate] - draws[chosen], [2.5, 97.5])
         expensive = cost(candidate) > cost(chosen)

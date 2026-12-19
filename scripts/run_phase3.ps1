@@ -1,5 +1,6 @@
 param(
-    [string]$Plan = "configs/phase3_plan.yaml"
+    [string]$Plan = "configs/phase3_plan.yaml",
+    [switch]$DeferBenchmark
 )
 $ErrorActionPreference = "Continue"
 $python = ".\.venv\Scripts\python.exe"
@@ -30,6 +31,10 @@ Write-Host "Training queue complete. Test evaluation starts only after validatio
 & $python -u -m src.evaluation.compare --plan $Plan *> "runs/phase3/comparison.log"
 if ($LASTEXITCODE -ne 0) { throw "Comparison failed. Inspect runs/phase3/comparison.log; the test ledger prevents repeated inference." }
 
+if ($DeferBenchmark) {
+    Write-Host "Training and test capture complete. CPU benchmarks deferred until Phase 4 preparation finishes."
+    return
+}
 foreach ($experiment in $experiments) {
     $benchmark = Join-Path "reports/phase3" ($experiment.name + "_benchmark.json")
     if (-not (Test-Path -LiteralPath $benchmark)) {

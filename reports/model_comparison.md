@@ -1,4 +1,4 @@
-# Phase 3 — model and data-scope comparison
+# Phase 3 â€” model and data-scope comparison
 
 Validation-only selection: **scope-combined-s43**. Highest raw validation three-class mAP50-95: scope-combined-s43.
 The original rule preferred India-only when individual intervals overlapped, even when paired differences supported combined training. The revised rule uses paired cluster differences and observed seed spread across validation family means, plus a 0.01 gain for a higher CPU cost. It was reapplied to saved validation predictions without new test inference. Test scores are descriptive.
@@ -12,7 +12,6 @@ Three-class mAP columns include percentile 95% similarity-group cluster bootstra
 - nano-combined-640: mean validation three-class mAP50-95 0.1549.
 - nano-india-960: mean validation three-class mAP50-95 0.1071.
 - nano-combined-640 vs nano-india-640: delta +0.0286, paired cluster CI [0.0104, 0.0440], passes the rule.
-- nano-india-640 vs nano-combined-640: delta -0.0286, paired cluster CI [-0.0440, -0.0104], does not pass the rule.
 - nano-india-960 vs nano-combined-640: delta -0.0478, paired cluster CI [-0.0653, -0.0277], does not pass the rule.
 - small-india-640 vs nano-combined-640: delta -0.0230, paired cluster CI [-0.0399, -0.0028], does not pass the rule.
 - Maximum observed seed spread: 0.0071. Small has one seed; its own seed variation is unknown. CPU cost ordering is based on measured nano/small latencies.
@@ -100,18 +99,22 @@ Each seed pairs India-only and combined training at the same epoch cap, seed and
 - val, map50_3: India mean 0.3201, combined mean 0.3671, delta +0.0471, largest observed seed spread 0.0138.
   - Paired seed difference +0.0415, cluster 95% CI [0.0059, 0.0741], image 95% CI [0.0181, 0.0672].
   - Paired seed difference +0.0526, cluster 95% CI [0.0094, 0.0860], image 95% CI [0.0260, 0.0810].
+  - Individual model CIs overlap (informational).
   - The measured direction exceeds these observed uncertainty checks; only two seeds were run.
 - val, map50_95_3: India mean 0.1263, combined mean 0.1549, delta +0.0286, largest observed seed spread 0.0071.
   - Paired seed difference +0.0261, cluster 95% CI [0.0086, 0.0405], image 95% CI [0.0138, 0.0390].
   - Paired seed difference +0.0311, cluster 95% CI [0.0100, 0.0504], image 95% CI [0.0163, 0.0441].
+  - Individual model CIs overlap (informational).
   - The measured direction exceeds these observed uncertainty checks; only two seeds were run.
 - test, map50_3: India mean 0.3824, combined mean 0.4259, delta +0.0435, largest observed seed spread 0.0153.
   - Paired seed difference +0.0494, cluster 95% CI [0.0230, 0.0869], image 95% CI [0.0221, 0.0784].
   - Paired seed difference +0.0377, cluster 95% CI [0.0122, 0.0803], image 95% CI [0.0142, 0.0627].
+  - Individual model CIs overlap (informational).
   - The measured direction exceeds these observed uncertainty checks; only two seeds were run.
 - test, map50_95_3: India mean 0.1723, combined mean 0.1976, delta +0.0252, largest observed seed spread 0.0122.
   - Paired seed difference +0.0290, cluster 95% CI [0.0158, 0.0513], image 95% CI [0.0163, 0.0440].
   - Paired seed difference +0.0215, cluster 95% CI [0.0124, 0.0388], image 95% CI [0.0087, 0.0353].
+  - Individual model CIs overlap (informational).
   - The measured direction exceeds these observed uncertainty checks; only two seeds were run.
 
 ## Matched model-size comparison
@@ -119,12 +122,16 @@ Each seed pairs India-only and combined training at the same epoch cap, seed and
 Nano and small use India-only training at seed 42 and the same maximum epoch budget. The single seed limits conclusions about training variance.
 
 - val, map50_3: small minus nano +0.0166, paired cluster 95% CI [-0.0089, 0.0522], image 95% CI [-0.0102, 0.0446], India nano observed seed spread 0.0027.
+  - Individual model CIs overlap (informational).
   - No meaningful difference is established.
 - val, map50_95_3: small minus nano +0.0066, paired cluster 95% CI [-0.0056, 0.0225], image 95% CI [-0.0061, 0.0194], India nano observed seed spread 0.0020.
+  - Individual model CIs overlap (informational).
   - No meaningful difference is established.
 - test, map50_3: small minus nano +0.0531, paired cluster 95% CI [0.0282, 0.0873], image 95% CI [0.0274, 0.0808], India nano observed seed spread 0.0153.
+  - Individual model CIs overlap (informational).
   - The measured difference exceeds these uncertainty checks; size comparison used one seed.
 - test, map50_95_3: small minus nano +0.0227, paired cluster 95% CI [0.0121, 0.0425], image 95% CI [0.0102, 0.0348], India nano observed seed spread 0.0122.
+  - Individual model CIs overlap (informational).
   - The measured difference exceeds these uncertainty checks; size comparison used one seed.
 
 ## Matched training-resolution comparison

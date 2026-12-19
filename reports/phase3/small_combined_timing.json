@@ -1,0 +1,71 @@
+{
+  "seconds_per_epoch": 246.861,
+  "estimated_gpu_hours_80": 5.485799999999999,
+  "epoch_cap": 80,
+  "estimated_gpu_hours": 5.485799999999999,
+  "peak_gpu_memory_gb": 4.49,
+  "run": {
+    "mlflow_run_id": "70f3f62281c14f3c8145db2f45e5cbab",
+    "git_commit": "fa9c02f9784e7a1b9f72c7ab3efbd2b9e620397f",
+    "dataset_tag": "phase-1-leakage-checked",
+    "data_hash": "5b4e500eb9090b06485eae772b570d81.dir",
+    "mode": "probe",
+    "scope": "combined",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      },
+      "Japan": {
+        "D00": 4048,
+        "D10": 3979,
+        "D20": 6196,
+        "D40": 2243
+      },
+      "Czech": {
+        "D00": 988,
+        "D10": 399,
+        "D20": 161,
+        "D40": 197
+      }
+    },
+    "config_sha256": "6beaf73128d74fbdeea9eaffe6f8d2294e3b01e420460c135bd9bb8d04cec3c6",
+    "frozen_counts": {
+      "train": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      },
+      "val": {
+        "D00": 228,
+        "D10": 8,
+        "D20": 262,
+        "D40": 306
+      },
+      "test": {
+        "D00": 173,
+        "D10": 9,
+        "D20": 275,
+        "D40": 239
+      }
+    },
+    "actual_train_val_counts": {
+      "train": {
+        "D00": 6190,
+        "D10": 4429,
+        "D20": 7841,
+        "D40": 5082
+      },
+      "val": {
+        "D00": 228,
+        "D10": 8,
+        "D20": 262,
+        "D40": 306
+      }
+    }
+  },
+  "method": "one full train and validation epoch; no test inference"
+}
