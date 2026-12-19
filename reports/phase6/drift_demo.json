@@ -1,0 +1,895 @@
+{
+  "normal India test": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "normal",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.04671271751238969,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.15637818894825786,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 0.04021953253513977,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.7527539053152326,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.3109066000291698,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 2.596491132365966,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "normal",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.029254276033362912,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 169
+        },
+        "detections_per_image": {
+          "psi": 0.004257724447207249,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "darkening 0.55": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 5.505686004398446,
+          "threshold": 0.2685867257992287,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 6.162765131850255,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 2.522280281466004,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 5.382766073964348,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 5.672439334425903,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 4.469650105051545,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "normal",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.054625887527062725,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 150
+        },
+        "detections_per_image": {
+          "psi": 0.015321440372340399,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "darkening 0.25": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 9.322938708569893,
+          "threshold": 0.2685867257992287,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 12.95537887637979,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 5.511300597467295,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 10.104485882392227,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 13.459279101345928,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 5.5240111388774595,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "normal",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.1224636167683121,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 96
+        },
+        "detections_per_image": {
+          "psi": 0.07693708637514378,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "blur 2.0": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.04671271751238969,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.206418130812145,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 8.184700681201901,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.7527539053152326,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.39369564582692745,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 8.776478915509916,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.30599452816135886,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 31
+        },
+        "detections_per_image": {
+          "psi": 0.5688887851268677,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "blur 5.0": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.04671271751238969,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.2653398015822608,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 12.95537887637979,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.7527539053152326,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.4568364884034527,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 14.177741331517533,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "status": "insufficient data",
+          "observations": 0
+        },
+        "detections_per_image": {
+          "psi": 1.918719624817634,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "noise 18.0": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.034802058950573,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.13930138275885798,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 8.743264980560973,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.6619128276014611,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.3501485513340035,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 3.273372168708169,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 1.5957269402044019,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 85
+        },
+        "detections_per_image": {
+          "psi": 0.14987197629455165,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "noise 40.0": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "height": {
+          "psi": 0.011264605836107847,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.041410844797038104,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.20953282188393355,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 11.880770041119519,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 4.934247255519418,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.6493223813585326,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.37205068551002995,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 5.514434721556147,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.8759457318143089,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 136
+        },
+        "detections_per_image": {
+          "psi": 0.016793875488580932,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "downscaling 0.5": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 15.48199312209855,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 15.48199312209855,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.04882338608736629,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.17526280869204658,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 0.20167880938489527,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 16.003391823174184,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 16.003391823174184,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.7571638820488388,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.3326497473306295,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 2.3144906660913853,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "normal",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.06166197794507633,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 136
+        },
+        "detections_per_image": {
+          "psi": 0.013094058884563903,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "downscaling 0.25": {
+    "images": 256,
+    "mode": "balanced",
+    "input_target": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 15.48199312209855,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 15.48199312209855,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.04671271751238969,
+          "threshold": 0.2685867257992287,
+          "flagged": false,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.20606475706287344,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 0.5915480108445241,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "input_combined": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "width": {
+          "psi": 16.003391823174184,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "height": {
+          "psi": 16.003391823174184,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "brightness": {
+          "psi": 0.7527539053152326,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "contrast": {
+          "psi": 0.3531865653168814,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        },
+        "blur": {
+          "psi": 2.2525471739709118,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "confidence_proxy": {
+      "status": "shifted",
+      "images": 256,
+      "features": {
+        "confidence": {
+          "psi": 0.1964266770555453,
+          "threshold": 0.25,
+          "flagged": false,
+          "observations": 39
+        },
+        "detections_per_image": {
+          "psi": 0.47443134401272075,
+          "threshold": 0.25,
+          "flagged": true,
+          "observations": 256
+        }
+      }
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "short window": {
+    "images": 20,
+    "mode": "balanced",
+    "input_target": {
+      "status": "insufficient data",
+      "images": 20,
+      "features": {}
+    },
+    "input_combined": {
+      "status": "insufficient data",
+      "images": 20,
+      "features": {}
+    },
+    "confidence_proxy": {
+      "status": "insufficient data",
+      "images": 20,
+      "features": {}
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  }
+}

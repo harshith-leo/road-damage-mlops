@@ -90,10 +90,10 @@ PHASE 5 - FastAPI service
 PHASE 6 - Logging, review loop, monitoring
 - SQLite (SQLAlchemy or plain sqlite3; keep simple). Tables: predictions (id, timestamp, model version, image hash, image stats, n detections), detections (id, prediction_id, class, confidence, box, severity, lat, lon, review_status [pending/confirmed/rejected/relabelled], reviewed_class, reviewed_at).
 - Review endpoints (list, filter by bbox/severity/status; PATCH review).
-- Input stats logged per image for drift: width/height, brightness, contrast, blur (variance of Laplacian), maybe color stats. Reference stats computed from the TRAIN set and versioned.
+- Input stats logged per image for drift: width/height, brightness, contrast, blur (variance of Laplacian), maybe color stats. Reference stats computed from the combined India+Japan+Czech TRAIN set and versioned, including country strata.
 - Drift report (src/monitoring/): input drift (PSI and/or KS test via scipy; explain both) and confidence drift (distribution of detection confidences, detections per image, vs reference from validation set). State clearly that confidence drift without labels is only a PROXY signal. Output a markdown/HTML report; test drift functions with synthetic shifted data.
-- Drift demo: use unlabeled India test images as the "normal" batch and a sample of Japan or Czech images as a deliberately shifted batch; the report must clearly flag the shifted batch.
-- Export reviewed labels to YOLO format for a future retraining set (a script, plus a test); do not auto-retrain.
+- Drift demo: use India held-out test images without labels as the normal batch, then synthetic darkening, blur, noise and downscaling at increasing strengths. Use India-conditioned target alerts and the combined reference as a composition diagnostic. Define a minimum window and report insufficient data for smaller windows.
+- Export reviewed labels to YOLO format for a future retraining set, with a script and a test. Only use retained images and report skipped reviewed detections. Keep retain_images false by default and force it false for the public demo. Public demo review writes are disabled, with a separate resettable database. Do not auto-retrain.
 
 PHASE 7 - Dashboard (TypeScript)
 - Vite + React + TypeScript + Leaflet with OpenStreetMap tiles (keep attribution). Map markers colored by severity, popups with class/confidence/image info, filters (severity, class, status), list panel, upload-and-detect page with box overlay, review buttons (confirm / reject / change class) wired to the API. Keep it clean and small; no auth, no accounts.

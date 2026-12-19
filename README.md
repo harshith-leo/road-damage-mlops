@@ -44,7 +44,17 @@ From the repository root with the local `models/road_damage.onnx` present:
 .\.venv\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
 ```
 
-Interactive API docs at `http://127.0.0.1:8000/docs`. Upload JPEG/PNG as multipart field `file`, optionally `lat`, `lon`, `mode` (`balanced` or `review`) and `confidence`. Query-mode and confidence overrides are also supported. The response includes pixel/normalized boxes, actual per-class thresholds, optional location and model version. `/model-info` provides graph hash and training provenance. Severity is a class-and-box-area heuristic with no trained or validated severity supervision. Uploaded images are discarded after the request. Runtime requirements contain no PyTorch.
+Interactive API docs at `http://127.0.0.1:8000/docs`. Upload JPEG/PNG as multipart field `file`, optionally `lat`, `lon`, `mode` (`balanced` or `review`) and `confidence`. Query-mode and confidence overrides are also supported. The response includes pixel/normalized boxes, actual per-class thresholds, optional location and model version. `/model-info` provides graph hash and training provenance. Severity is a class-and-box-area heuristic with no trained or validated severity supervision. Uploaded images are discarded by default. Runtime requirements contain no PyTorch.
+
+## Review loop and drift monitoring
+
+`GET /detections?status=pending` lists logged detections, with optional `bbox=west,south,east,north`, severity and pagination. `PATCH /detections/{id}/review` accepts JSON `{"status":"confirmed"}`, `{"status":"rejected"}` or `{"status":"relabelled","reviewed_class":"D20"}`. The local SQLite store retains detection metadata, image hash and input statistics. `configs/api.yaml` defaults to `retain_images: false`. Local opt-in writes EXIF-oriented PNG copies keyed by upload SHA-256 to a git-ignored folder. Setting `public_demo: true` forces image retention and review writes off and uses a separate demo database. `/model-info` shows effective flags. Reset only the demo database using `.\scripts\reset_demo.ps1`.
+
+Export reviewed labels to an ignored directory with `.\.venv\Scripts\python.exe -m src.storage.export_reviewed --output runs/reviewed-export`. Only confirmed/relabelled detections with retained images are exported, and the summary counts skipped reviews. The exported partial labels require human verification before retraining.
+
+Input reference statistics are versioned from the full India+Japan+Czech training manifest, with country-conditioned target alerts and pooled composition diagnostics. The drift demo flagged eight synthetic corruption batches and the clean India target window stayed normal. Minimum window is 100 images. Confidence drift uses final FP32 validation predictions by serving mode and is only a proxy without labels. See [drift report](reports/phase6/drift_demo.md), [reference](reports/phase6/drift_reference.json), and [Phase 6 notes](docs/phases/phase-6.md).
+
+Run drift analysis on recent logged metadata using `.\.venv\Scripts\python.exe -m src.monitoring.report --window 256 --mode balanced`.
 
 ## Limitations (evaluation draft)
 

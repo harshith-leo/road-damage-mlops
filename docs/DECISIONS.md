@@ -50,3 +50,8 @@
 - **CPU serving.** Load hash-pinned FP32 ONNX once using the shared torch-free detector. A request selects balanced/review or overrides class thresholds without mutating shared settings. Include provenance and actual thresholds in responses.
 - **Input and privacy.** Bounded multipart, actual JPEG/PNG verification, decoded pixel limit, EXIF orientation/GPS fallback and explicit CORS origins. Uploads are discarded after the request. Persistent metadata and review state belong to Phase 6.
 - **Severity.** Configurable class-specific normalized box area cutoffs are a transparent heuristic, with no physical-depth or severity supervision.
+
+## 2026-12-20 - Phase 6
+
+- **Retention and review.** SQLite logs metadata by default. Explicit local retention saves oriented PNGs under the original SHA-256 key, and export requires per-prediction retention plus a present file. The public demo forces retention and review writes off with a separate resettable SQLite store. Export skip counts preserve the review audit trail.
+- **Drift.** Version the whole combined training distribution and country strata. The target alert uses the India stratum with a prespecified PSI threshold calibrated only on India validation. Pooled PSI is a composition diagnostic. Confidence reference uses frozen FP32 validation predictions by operating point. Require 100 images and report confidence drift as a proxy. The seeded synthetic test corruption demo exercises four corruption types at two strengths without accuracy inference or model tuning.

@@ -1,0 +1,48 @@
+{
+  "input": "one local validation-image API smoke; coordinates are synthetic",
+  "prediction_status": 200,
+  "detections": 4,
+  "review_status": 200,
+  "reviewed_export": {
+    "reviewed": 1,
+    "exported": 0,
+    "skipped_not_retained": 1,
+    "skipped_missing_image": 0,
+    "skipped_rejected": 0,
+    "skipped_duplicate_box": 0,
+    "skipped_invalid_box": 0,
+    "images": 0,
+    "skipped_total": 1,
+    "class_order": [
+      "D00",
+      "D10",
+      "D20",
+      "D40"
+    ]
+  },
+  "retain_images": false,
+  "image_folder_created": false,
+  "drift_window": {
+    "images": 1,
+    "mode": "balanced",
+    "input_target": {
+      "status": "insufficient data",
+      "images": 1,
+      "features": {}
+    },
+    "input_combined": {
+      "status": "insufficient data",
+      "images": 1,
+      "features": {}
+    },
+    "confidence_proxy": {
+      "status": "insufficient data",
+      "images": 1,
+      "features": {}
+    },
+    "reference_version": "phase6-v1",
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "min_window_images": 100
+  },
+  "torch_imported": false
+}

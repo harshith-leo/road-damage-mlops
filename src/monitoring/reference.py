@@ -1,4 +1,4 @@
-﻿"""Build immutable reference distributions from combined train and saved validation predictions."""
+"""Build immutable reference distributions from combined train and saved validation predictions."""
 import hashlib
 import json
 from pathlib import Path
@@ -67,6 +67,9 @@ def run():
         baseline["validation_psi"] = psi(baseline, val_columns[feature], config["psi_smoothing"])
         baseline["alert_threshold"] = max(config["psi_threshold"], 2 * baseline["validation_psi"])
     records_path = Path("runs/phase4/final/fp32/val/image_records.npz")
+    ledger = json.loads((records_path.parent / "evaluation.json").read_text())
+    if ledger["status"] != "completed" or ledger["graph_sha256"] != model["onnx_sha256"]:
+        raise RuntimeError("Validation records model provenance mismatch")
     verify_manifest_records(records_path, val_manifest)
     records = read_records(records_path)
     confidence = {}
