@@ -36,6 +36,16 @@ The validation-selected model is YOLO26n trained on India, Japan and Czech, seed
 
 FP32 end-to-end CPU latency p50/p95 is 28.00/36.19 ms on Intel Core i7-14650HX with four ORT threads. INT8 reduced size from 9.81 MB to 3.01 MB but worsened validation accuracy and latency. The review operating point reaches 57.5% validation pothole recall and 0.4775 false alarms per image; test recall is 56.5% descriptively. D10 validation/test counts are 8/9: insufficient data, do not compare models on it. The fixed 640 deployment protocol differs from PyTorch rectangular batch validation; CPU parity confirms close results under identical input shape. [Phase 4 report](reports/phase4/onnx_comparison.md) and [operating points](reports/phase3/operating_points.md).
 
+## Local prediction API
+
+From the repository root with the local `models/road_damage.onnx` present:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+Interactive API docs at `http://127.0.0.1:8000/docs`. Upload JPEG/PNG as multipart field `file`, optionally `lat`, `lon`, `mode` (`balanced` or `review`) and `confidence`. Query-mode and confidence overrides are also supported. The response includes pixel/normalized boxes, actual per-class thresholds, optional location and model version. `/model-info` provides graph hash and training provenance. Severity is a class-and-box-area heuristic with no trained or validated severity supervision. Uploaded images are discarded after the request. Runtime requirements contain no PyTorch.
+
 ## Limitations (evaluation draft)
 
 - The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.

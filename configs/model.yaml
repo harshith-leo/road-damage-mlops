@@ -1,0 +1,7 @@
+model_version: yolo26n-combined-s43-fp32-v1
+onnx_sha256: 93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2
+dataset_tag: phase-1-leakage-checked
+dvc_hash: 5b4e500eb9090b06485eae772b570d81.dir
+mlflow_run_id: 0dd45e381f394e76847b2c10ac68fe1b
+checkpoint_sha256: 651e019541a66adbafaaa8bbe4384e2963199177afe2db919a02609d7beb7b09
+training_scope: combined

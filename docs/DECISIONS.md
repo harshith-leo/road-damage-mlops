@@ -44,3 +44,9 @@
 
 - **Fixed raw ONNX and CPU parity.** Export 640 by 640, batch one, traditional raw graph; use the same torch-free OpenCV/ORT preprocessing, class-aware NMS and rescale for evaluation and serving. CPU PyTorch fixed-shape validation verifies the input-protocol effect. Raw parity on 12 images checks coordinates and scores. Dynamic input shapes would complicate calibration.
 - **Static INT8.** Calibrate 128 seeded India train images using Conv QDQ, per-channel weights. Choose INT8 only if validation three-class mAP50-95 loss <=0.01, D40 AP50 loss <=0.03, and p50 end-to-end speedup >=1.1. The measured INT8 loss 0.0168 and speedup 0.52x fail the gate. Select FP32. The smaller INT8 file is retained locally for reproducibility; test values are descriptive.
+
+## 2026-12-20 - Phase 5
+
+- **CPU serving.** Load hash-pinned FP32 ONNX once using the shared torch-free detector. A request selects balanced/review or overrides class thresholds without mutating shared settings. Include provenance and actual thresholds in responses.
+- **Input and privacy.** Bounded multipart, actual JPEG/PNG verification, decoded pixel limit, EXIF orientation/GPS fallback and explicit CORS origins. Uploads are discarded after the request. Persistent metadata and review state belong to Phase 6.
+- **Severity.** Configurable class-specific normalized box area cutoffs are a transparent heuristic, with no physical-depth or severity supervision.

@@ -1,0 +1,11 @@
+max_upload_bytes: 10485760
+max_multipart_overhead_bytes: 65536
+max_image_pixels: 20000000
+allowed_origins:
+- http://localhost:5173
+- http://127.0.0.1:5173
+severity:
+  D00: {medium: 0.02, high: 0.08}
+  D10: {medium: 0.02, high: 0.08}
+  D20: {medium: 0.01, high: 0.05}
+  D40: {medium: 0.005, high: 0.03}

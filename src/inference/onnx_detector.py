@@ -55,13 +55,22 @@ class OnnxDetector:
         self.session = ort.InferenceSession(str(Path(path)), sess_options=opts, providers=["CPUExecutionProvider"])
         self.input_name = self.session.get_inputs()[0].name
 
-    def predict(self, image):
+    def thresholds(self, mode=None, confidence=None):
+        config = self.config
+        codes = config["classes"]
+        if confidence is not None:
+            if not config["confidence"] <= confidence <= 1:
+                raise ValueError("Confidence override outside supported range")
+            return {code: float(confidence) for code in codes}
+        return dict(config["operating_points"][mode or config["operating_point"]])
+
+    def predict(self, image, *, mode=None, confidence=None):
         config = self.config
         blob, gain, pad = letterbox(image, config["imgsz"])
         raw = self.session.run(None, {self.input_name: blob})[0]
         detections = decode(raw, image.shape[:2], gain, pad, config["confidence"], config["nms_iou"], config["max_det"])
-        if "operating_point" in config:
-            thresholds = config["operating_points"][config["operating_point"]]
+        if "operating_point" in config or mode is not None or confidence is not None:
+            thresholds = self.thresholds(mode, confidence)
             codes = config["classes"]
             minimum = np.array([thresholds[code] for code in codes])
             detections = detections[detections[:, 4] >= minimum[detections[:, 5].astype(int)]]

@@ -1,0 +1,90 @@
+{
+  "health": {
+    "status": "ok",
+    "model_version": "yolo26n-combined-s43-fp32-v1"
+  },
+  "model_info": {
+    "model_version": "yolo26n-combined-s43-fp32-v1",
+    "onnx_sha256": "93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2",
+    "dataset_tag": "phase-1-leakage-checked",
+    "dvc_hash": "5b4e500eb9090b06485eae772b570d81.dir",
+    "mlflow_run_id": "0dd45e381f394e76847b2c10ac68fe1b",
+    "checkpoint_sha256": "651e019541a66adbafaaa8bbe4384e2963199177afe2db919a02609d7beb7b09",
+    "training_scope": "combined",
+    "precision": "FP32",
+    "classes": [
+      "D00",
+      "D10",
+      "D20",
+      "D40"
+    ],
+    "imgsz": 640,
+    "default_mode": "balanced",
+    "operating_points": {
+      "balanced": {
+        "D00": 0.1502012312412262,
+        "D10": 0.011132925748825073,
+        "D20": 0.24295654892921448,
+        "D40": 0.18136286735534668
+      },
+      "review": {
+        "D00": 0.062105387449264526,
+        "D10": 0.011132925748825073,
+        "D20": 0.18567615747451782,
+        "D40": 0.05889320373535156
+      }
+    },
+    "confidence_floor": 0.001,
+    "severity_method": "heuristic",
+    "severity_thresholds": {
+      "D00": {
+        "medium": 0.02,
+        "high": 0.08
+      },
+      "D10": {
+        "medium": 0.02,
+        "high": 0.08
+      },
+      "D20": {
+        "medium": 0.01,
+        "high": 0.05
+      },
+      "D40": {
+        "medium": 0.005,
+        "high": 0.03
+      }
+    }
+  },
+  "input_split": "India validation",
+  "modes": {
+    "balanced": {
+      "status": 200,
+      "detections": 4,
+      "thresholds": {
+        "D00": 0.1502012312412262,
+        "D10": 0.011132925748825073,
+        "D20": 0.24295654892921448,
+        "D40": 0.18136286735534668
+      },
+      "image_size": {
+        "width": 720,
+        "height": 720
+      }
+    },
+    "review": {
+      "status": 200,
+      "detections": 10,
+      "thresholds": {
+        "D00": 0.062105387449264526,
+        "D10": 0.011132925748825073,
+        "D20": 0.18567615747451782,
+        "D40": 0.05889320373535156
+      },
+      "image_size": {
+        "width": 720,
+        "height": 720
+      }
+    }
+  },
+  "torch_imported": false
+}
