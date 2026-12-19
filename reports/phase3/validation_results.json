@@ -1,0 +1,776 @@
+[
+  {
+    "name": "scope-india-s42",
+    "scope": "india",
+    "model": "nano",
+    "seed": 42,
+    "epoch_budget": 80,
+    "actual_epochs": 54,
+    "imgsz": 640,
+    "termination": "early stopping",
+    "run_id": "f94f93c8b21740b48a1ef42c5edffde9",
+    "checkpoint": "runs\\phase3\\scope-india-s42\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.5101007814587643,
+          "recall": 0.12719298245614036,
+          "ap50": 0.20181663796462587,
+          "ap50_95": 0.08506109007221967,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ap50": 0.0032361425118889848,
+          "ap50_95": 0.0005467584643211257,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.48317824130083253,
+          "recall": 0.549618320610687,
+          "ap50": 0.47852310093834627,
+          "ap50_95": 0.1833869952512716,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.38112499251857673,
+          "recall": 0.3018831440097478,
+          "ap50": 0.2758197904805439,
+          "ap50_95": 0.10739517869491981,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.23984891797385124,
+      "map50_95_4": 0.09409750562068306,
+      "map50_3": 0.3187198431278387,
+      "map50_95_3": 0.12528108800613702,
+      "precision_4": 0.3436010038195434,
+      "recall_4": 0.24467361176914382
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.23984891797385127,
+          "lower": 0.20906811469330688,
+          "upper": 0.2707607623034344,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.09409750562068304,
+          "lower": 0.08274716528953258,
+          "upper": 0.11135233636236727,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.3187198431278387,
+          "lower": 0.27776508896687446,
+          "upper": 0.35875653247401795,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.125281088006137,
+          "lower": 0.11008507387353265,
+          "upper": 0.14817702947030478,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.23984891797385127,
+            "lower": 0.2184469200154165,
+            "upper": 0.2675267361602798,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.09409750562068304,
+            "lower": 0.08420553288722546,
+            "upper": 0.1084366500940217,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.3187198431278387,
+            "lower": 0.29005052229313183,
+            "upper": 0.35501882380845945,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.125281088006137,
+            "lower": 0.11216252551231763,
+            "upper": 0.14429516886554478,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "size-small-s42",
+    "scope": "india",
+    "model": "small",
+    "seed": 42,
+    "epoch_budget": 80,
+    "actual_epochs": 80,
+    "imgsz": 640,
+    "termination": "epoch cap",
+    "run_id": "9bb0332eb87540898bdf1a1108d101e6",
+    "checkpoint": "runs\\phase3\\size-small-s42\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.3037498443933099,
+          "recall": 0.23684210526315788,
+          "ap50": 0.19157596087428086,
+          "ap50_95": 0.08350521220752985,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ap50": 0.0029124106407732602,
+          "ap50_95": 0.0007234700801484852,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.47544361764594334,
+          "recall": 0.6145038167938931,
+          "ap50": 0.5348934356595569,
+          "ap50_95": 0.2029477689395983,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.37374464157034853,
+          "recall": 0.3137254901960784,
+          "ap50": 0.2794875055201923,
+          "ap50_95": 0.10909431220966215,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.25221732817370085,
+      "map50_95_4": 0.0990676908592347,
+      "map50_3": 0.33531896735134337,
+      "map50_95_3": 0.13184909778559675,
+      "precision_4": 0.28823452590240045,
+      "recall_4": 0.29126785306328234
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.25221732817370085,
+          "lower": 0.22744724862755622,
+          "upper": 0.28826947728454355,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.0990676908592347,
+          "lower": 0.08783580165670424,
+          "upper": 0.11999233204479333,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.3353189673513433,
+          "lower": 0.3018730572784277,
+          "upper": 0.38250828904570694,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.13184909778559678,
+          "lower": 0.1163946973514614,
+          "upper": 0.15952075382868092,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.25221732817370085,
+            "lower": 0.2300921245968209,
+            "upper": 0.2816055279077269,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.0990676908592347,
+            "lower": 0.0880297181528332,
+            "upper": 0.11387158007601914,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.3353189673513433,
+            "lower": 0.30548598958221573,
+            "upper": 0.37485731863304766,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.13184909778559678,
+            "lower": 0.11716182626874608,
+            "upper": 0.15137751110949704,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "scope-combined-s42",
+    "scope": "combined",
+    "model": "nano",
+    "seed": 42,
+    "epoch_budget": 80,
+    "actual_epochs": 54,
+    "imgsz": 640,
+    "termination": "early stopping",
+    "run_id": "bd8f424e762246d8b0ec21b6391b8dd8",
+    "checkpoint": "runs\\phase3\\scope-combined-s42\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      },
+      "Japan": {
+        "D00": 4048,
+        "D10": 3979,
+        "D20": 6196,
+        "D40": 2243
+      },
+      "Czech": {
+        "D00": 988,
+        "D10": 399,
+        "D20": 161,
+        "D40": 197
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.39419863170295316,
+          "recall": 0.2568649233096259,
+          "ap50": 0.23471711688079458,
+          "ap50_95": 0.09883072992907767,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ap50": 0.029175124774742652,
+          "ap50_95": 0.00830159385723208,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.46823114379719616,
+          "recall": 0.5458015267175572,
+          "ap50": 0.4843764765766244,
+          "ap50_95": 0.21384729937648816,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.4317525534527742,
+          "recall": 0.3627450980392157,
+          "ap50": 0.36158177707151123,
+          "ap50_95": 0.14133026710692434,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.27746262382591824,
+      "map50_95_4": 0.11557747256743056,
+      "map50_3": 0.3602251235096434,
+      "map50_95_3": 0.15133609880416338,
+      "precision_4": 0.3235455822382309,
+      "recall_4": 0.29135288701659967
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.27746262382591824,
+          "lower": 0.2452120768523314,
+          "upper": 0.3160029752322898,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.11557747256743056,
+          "lower": 0.10240170808668915,
+          "upper": 0.13659877772760903,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.3602251235096434,
+          "lower": 0.3156672340194525,
+          "upper": 0.4029435313746252,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.15133609880416338,
+          "lower": 0.13249098744403187,
+          "upper": 0.1769683380871219,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.27746262382591824,
+            "lower": 0.25488951678282795,
+            "upper": 0.3136999802496314,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.11557747256743056,
+            "lower": 0.1043547273661494,
+            "upper": 0.13350053320643476,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.3602251235096434,
+            "lower": 0.331610309277469,
+            "upper": 0.40224516761213314,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.15133609880416338,
+            "lower": 0.13715889672858395,
+            "upper": 0.17339933810664773,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "scope-india-s43",
+    "scope": "india",
+    "model": "nano",
+    "seed": 43,
+    "epoch_budget": 80,
+    "actual_epochs": 57,
+    "imgsz": 640,
+    "termination": "early stopping",
+    "run_id": "2118884f4c994ede967af191ebf47875",
+    "checkpoint": "runs\\phase3\\scope-india-s43\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.3410570143012774,
+          "recall": 0.2149122807017544,
+          "ap50": 0.20335760132622419,
+          "ap50_95": 0.08012189829052868,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ap50": 0.0026580266942601047,
+          "ap50_95": 0.00029188430494518544,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.4575602505638716,
+          "recall": 0.5458015267175572,
+          "ap50": 0.48181324641133266,
+          "ap50_95": 0.19171322217339887,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.36594082658808436,
+          "recall": 0.32440777871752685,
+          "ap50": 0.27898475407909706,
+          "ap50_95": 0.11004989446655658,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.2417034071277285,
+      "map50_95_4": 0.09554422480885733,
+      "map50_3": 0.3213852006055513,
+      "map50_95_3": 0.12729500497682805,
+      "precision_4": 0.29113952286330835,
+      "recall_4": 0.2712803965342096
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.2417034071277285,
+          "lower": 0.21894112232800544,
+          "upper": 0.2761242341088641,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.09554422480885731,
+          "lower": 0.08332956530463778,
+          "upper": 0.11519864624753169,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.3213852006055513,
+          "lower": 0.2904367335483576,
+          "upper": 0.3664142763951627,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.12729500497682805,
+          "lower": 0.11107629286893933,
+          "upper": 0.1533895941181656,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.2417034071277285,
+            "lower": 0.21799792331637846,
+            "upper": 0.27068005059082706,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.09554422480885731,
+            "lower": 0.08536212055058999,
+            "upper": 0.11066629887218445,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.3213852006055513,
+            "lower": 0.28886527396607997,
+            "upper": 0.359411657607522,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.12729500497682805,
+            "lower": 0.11366006722842563,
+            "upper": 0.1474072331812829,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "scope-combined-s43",
+    "scope": "combined",
+    "model": "nano",
+    "seed": 43,
+    "epoch_budget": 80,
+    "actual_epochs": 71,
+    "imgsz": 640,
+    "termination": "early stopping",
+    "run_id": "0dd45e381f394e76847b2c10ac68fe1b",
+    "checkpoint": "runs\\phase3\\scope-combined-s43\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      },
+      "Japan": {
+        "D00": 4048,
+        "D10": 3979,
+        "D20": 6196,
+        "D40": 2243
+      },
+      "Czech": {
+        "D00": 988,
+        "D10": 399,
+        "D20": 161,
+        "D40": 197
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.3525925185800303,
+          "recall": 0.25,
+          "ap50": 0.24061324236003928,
+          "ap50_95": 0.10412597740986573,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ap50": 0.021085232394867842,
+          "ap50_95": 0.003973847174226032,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.534487719212848,
+          "recall": 0.6135289270697977,
+          "ap50": 0.5426215227838673,
+          "ap50_95": 0.23311182519690235,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.4278643633873399,
+          "recall": 0.376364245667229,
+          "ap50": 0.338760512354879,
+          "ap50_95": 0.13802482785738943,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.28577012747341335,
+      "map50_95_4": 0.11980911940959589,
+      "map50_3": 0.3739984258329285,
+      "map50_95_3": 0.15842087682138584,
+      "precision_4": 0.32873615029505454,
+      "recall_4": 0.30997329318425665
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.28577012747341335,
+          "lower": 0.2567695993888779,
+          "upper": 0.3189911895695449,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.11980911940959589,
+          "lower": 0.10711735207708101,
+          "upper": 0.1393043054754502,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.3739984258329285,
+          "lower": 0.33401937914269275,
+          "upper": 0.41468531575059586,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.15842087682138584,
+          "lower": 0.1411174308615932,
+          "upper": 0.18374727388457313,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.28577012747341335,
+            "lower": 0.26334437860691806,
+            "upper": 0.3207645446726034,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.11980911940959589,
+            "lower": 0.10818126404338604,
+            "upper": 0.13617273232815966,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.3739984258329285,
+            "lower": 0.3463108702273638,
+            "upper": 0.41400465432578265,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.15842087682138584,
+            "lower": 0.14264602483957065,
+            "upper": 0.17958605139358177,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "resolution-nano-india-960-s42",
+    "scope": "india",
+    "model": "nano",
+    "seed": 42,
+    "epoch_budget": 80,
+    "actual_epochs": 34,
+    "imgsz": 960,
+    "termination": "early stopping",
+    "run_id": "ee740fb3399a4e2689a37bf49fd0b30c",
+    "checkpoint": "runs\\phase3\\resolution-nano-india-960-s42\\weights\\best.pt",
+    "country_train_counts": {
+      "India": {
+        "D00": 1154,
+        "D10": 51,
+        "D20": 1484,
+        "D40": 2642
+      }
+    },
+    "val": {
+      "classes": {
+        "D00": {
+          "precision": 0.2671212689125023,
+          "recall": 0.24561403508771928,
+          "ap50": 0.18594367585344876,
+          "ap50_95": 0.06805628667977427,
+          "instances": 228
+        },
+        "D10": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "ap50": 0.004400440044004401,
+          "ap50_95": 0.0006600660066006603,
+          "instances": 8,
+          "warning": "insufficient data, do not compare models on it"
+        },
+        "D20": {
+          "precision": 0.4656434319752918,
+          "recall": 0.3931297709923664,
+          "ap50": 0.4051272173405586,
+          "ap50_95": 0.15495529625526935,
+          "instances": 262
+        },
+        "D40": {
+          "precision": 0.38650701814937655,
+          "recall": 0.26143790849673204,
+          "ap50": 0.23499404311446037,
+          "ap50_95": 0.09816344468119251,
+          "instances": 306
+        }
+      },
+      "map50_4": 0.20761634408811805,
+      "map50_95_4": 0.0804587734057092,
+      "map50_3": 0.2753549787694892,
+      "map50_95_3": 0.10705834253874538,
+      "precision_4": 0.5298179297592926,
+      "recall_4": 0.22504542864420443
+    },
+    "val_ci": {
+      "images": 1156,
+      "draws": 1000,
+      "seed": 2026,
+      "method": "similarity-group cluster bootstrap percentile",
+      "resampling_units": 465,
+      "metrics": {
+        "map50_4": {
+          "point": 0.20761634408811802,
+          "lower": 0.18191562875539266,
+          "upper": 0.23664472911843468,
+          "valid_draws": 1000
+        },
+        "map50_95_4": {
+          "point": 0.0804587734057092,
+          "lower": 0.06945250988969484,
+          "upper": 0.0991577178482345,
+          "valid_draws": 1000
+        },
+        "map50_3": {
+          "point": 0.2753549787694893,
+          "lower": 0.24170842398021022,
+          "upper": 0.3128401297731922,
+          "valid_draws": 1000
+        },
+        "map50_95_3": {
+          "point": 0.10705834253874541,
+          "lower": 0.09231722228504985,
+          "upper": 0.1320637961374445,
+          "valid_draws": 1000
+        }
+      },
+      "image_level": {
+        "images": 1156,
+        "draws": 1000,
+        "seed": 2026,
+        "method": "image bootstrap percentile",
+        "resampling_units": 1156,
+        "metrics": {
+          "map50_4": {
+            "point": 0.20761634408811802,
+            "lower": 0.18885259827776724,
+            "upper": 0.2333690670158022,
+            "valid_draws": 1000
+          },
+          "map50_95_4": {
+            "point": 0.0804587734057092,
+            "lower": 0.0719272120401561,
+            "upper": 0.09247497604905984,
+            "valid_draws": 1000
+          },
+          "map50_3": {
+            "point": 0.2753549787694893,
+            "lower": 0.25115624802750636,
+            "upper": 0.3091520733986951,
+            "valid_draws": 1000
+          },
+          "map50_95_3": {
+            "point": 0.10705834253874541,
+            "lower": 0.09572554338182489,
+            "upper": 0.12289322388352003,
+            "valid_draws": 1000
+          }
+        }
+      }
+    }
+  }
+]

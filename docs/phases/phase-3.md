@@ -1,4 +1,4 @@
-﻿# Phase 3 — Model-size and country-scope comparison
+# Phase 3 — Model-size and country-scope comparison
 
 ## Plan before training
 
@@ -68,3 +68,17 @@ Equal epochs mean 338 India minibatches versus 1,171 combined minibatches at bat
 The detached PowerShell queue skips completed validation results, resumes from last.pt, restarts an interrupted pre-checkpoint run with its original run metadata, and takes an exclusive lock to avoid duplicate queue processes. Test evaluation has a separate checkpoint/data ledger. CPU benchmark now times both preloaded-tensor ORT inference and end-to-end letterbox/inference/NMS at the configured model input size.
 
 The updated repeat CPU benchmark measured model-only p50/p95 of 23.29/32.67 ms and end-to-end p50/p95 of 28.52/42.99 ms. The earlier end-to-end measurement was 19.31/22.77 ms (saved in commit 0adfb25); laptop load and thermal state can change timing, so the final queue benchmarks each checkpoint serially under the same protocol.
+## Completed queue - training termination
+
+| Run | Actual epochs | Termination |
+|---|---:|---|
+| scope-india-s42 | 54 | early stopping |
+| size-small-s42 | 80 | epoch cap |
+| scope-combined-s42 | 54 | early stopping |
+| scope-india-s43 | 57 | early stopping |
+| scope-combined-s43 | 71 | early stopping |
+| resolution-nano-india-960-s42 | 34 | early stopping |
+
+Equal epochs expose the combined runs to more minibatches and gradient steps. The matched epoch comparison includes both data diversity and increased optimization exposure.
+
+Full metrics, both bootstrap intervals, validation selection, seed spread and CPU timings are in [model comparison](../../reports/model_comparison.md).

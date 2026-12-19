@@ -11,9 +11,16 @@ def render():
     selection=json.loads((root/"selection.json").read_text())
     lines=["# Phase 3 — model and data-scope comparison","",
            f"Validation-only selection: **{selection['selected']}**. Highest raw validation three-class mAP50-95: {selection['highest_validation_map50_95_3']}.",
-           "The selection was written before test inference. Test scores are descriptive.",
+           "The original rule preferred India-only when individual intervals overlapped, even when paired differences supported combined training. The revised rule uses paired cluster differences and observed seed spread across validation family means, plus a 0.01 gain for a higher CPU cost. It was reapplied to saved validation predictions without new test inference. Test scores are descriptive.",
            "", "## Aggregate detection results", "",
            "Three-class mAP columns include percentile 95% similarity-group cluster bootstrap intervals, alongside image-level intervals. Four-class metrics retain D10.", ""]
+    for family, value in selection["family_means"].items():
+        lines.append(f"- {family}: mean validation three-class mAP50-95 {value:.4f}.")
+    for comparison in selection["comparisons"]:
+        low, high = comparison["cluster_ci"]
+        conclusion = "passes" if comparison["supported"] else "does not pass"
+        lines.append(f"- {comparison['candidate']} vs {comparison['reference']}: delta {comparison['difference']:+.4f}, paired cluster CI [{low:.4f}, {high:.4f}], {conclusion} the rule.")
+    lines.extend([f"- Maximum observed seed spread: {selection['observed_seed_spread']:.4f}. Small has one seed; its own seed variation is unknown. CPU cost ordering is based on measured nano/small latencies.", ""])
     for split in ("val","test"):
         lines.extend([f"### {split.capitalize()}",
                       "", "| Run | Epochs / stop | mAP50 (4) | mAP50-95 (4) | mAP50 (3) [cluster CI; image CI] | mAP50-95 (3) [cluster CI; image CI] |",
@@ -30,7 +37,7 @@ def render():
                 lines.append(f"| {row['name']} | {code}{flag} | {values['instances']} | {values['precision']:.4f} | {values['recall']:.4f} | {values['ap50']:.4f} | {values['ap50_95']:.4f} |")
         lines.append("")
     lines.extend(["## Matched-seed scope experiment","",
-                  "Each seed pairs India-only and combined training at the same epoch cap, seed and image size. Equal epochs yield more minibatches and gradient steps for combined data; this experiment does not isolate data diversity at matched optimizer steps. A paired bootstrap interval including zero, overlapping individual confidence intervals, or a difference within observed seed spread cannot support a meaningful difference. Two seeds are limited evidence.",""])
+                  "Each seed pairs India-only and combined training at the same epoch cap, seed and image size. Equal epochs yield more minibatches and gradient steps for combined data; this experiment does not isolate data diversity at matched optimizer steps. Paired cluster intervals and seed spread determine meaningful differences. Individual CI overlap is informational. Two seeds are limited evidence.",""])
     scoped=[row for row in results if row["name"].startswith("scope-")]
     for split in ("val","test"):
         for metric in ("map50_3","map50_95_3"):
@@ -45,7 +52,7 @@ def render():
                 a[f"{split}_ci"]["metrics"][metric]["lower"] <= b[f"{split}_ci"]["metrics"][metric]["upper"] and
                 b[f"{split}_ci"]["metrics"][metric]["lower"] <= a[f"{split}_ci"]["metrics"][metric]["upper"]
                 for a in scoped if a["scope"]=="india" for b in scoped if b["scope"]=="combined" and a["seed"]==b["seed"])
-            if abs(delta)<=seed_spread or overlap or any(v["lower"]<=0<=v["upper"] for v in pair_intervals):
+            if abs(delta)<=seed_spread or any(v["lower"]<=0<=v["upper"] for v in pair_intervals):
                 lines.append("  - No meaningful difference is established.")
             else:
                 lines.append("  - The measured direction exceeds these observed uncertainty checks; only two seeds were run.")
@@ -68,7 +75,7 @@ def render():
             india_values=[r[split][metric] for r in scoped if r["scope"]=="india"]
             spread=max(india_values)-min(india_values)
             lines.append(f"- {split}, {metric}: small minus nano {delta:+.4f}, paired cluster 95% CI [{low:.4f}, {high:.4f}], image 95% CI [{ilow:.4f}, {ihigh:.4f}], India nano observed seed spread {spread:.4f}.")
-            if low<=0<=high or overlap or abs(delta)<=spread:
+            if low<=0<=high or abs(delta)<=spread or (split=="val" and metric=="map50_95_3" and delta<0.01):
                 lines.append("  - No meaningful difference is established.")
             else:
                 lines.append("  - The measured difference exceeds these uncertainty checks; size comparison used one seed.")

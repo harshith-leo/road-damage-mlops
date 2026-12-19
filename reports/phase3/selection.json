@@ -1,0 +1,58 @@
+{
+  "selected": "scope-combined-s43",
+  "highest_validation_map50_95_3": "scope-combined-s43",
+  "family_means": {
+    "nano-india-640": 0.12628804649148254,
+    "small-india-640": 0.13184909778559675,
+    "nano-combined-640": 0.1548784878127746,
+    "nano-india-960": 0.10705834253874538
+  },
+  "observed_seed_spread": 0.0070847780172224595,
+  "comparisons": [
+    {
+      "candidate": "nano-combined-640",
+      "reference": "nano-india-640",
+      "difference": 0.02859044132129207,
+      "cluster_ci": [
+        0.010408450423001016,
+        0.04396065855492527
+      ],
+      "more_expensive": false,
+      "supported": true
+    },
+    {
+      "candidate": "nano-india-640",
+      "reference": "nano-combined-640",
+      "difference": -0.02859044132129207,
+      "cluster_ci": [
+        -0.04396065855492527,
+        -0.010408450423001021
+      ],
+      "more_expensive": false,
+      "supported": false
+    },
+    {
+      "candidate": "nano-india-960",
+      "reference": "nano-combined-640",
+      "difference": -0.047820145274029224,
+      "cluster_ci": [
+        -0.0652759039072231,
+        -0.02772443766645557
+      ],
+      "more_expensive": true,
+      "supported": false
+    },
+    {
+      "candidate": "small-india-640",
+      "reference": "nano-combined-640",
+      "difference": -0.023029390027177854,
+      "cluster_ci": [
+        -0.03986355668778482,
+        -0.002782816033467832
+      ],
+      "more_expensive": true,
+      "supported": false
+    }
+  ],
+  "rule": "Choose by mean validation 3-class mAP50-95 across seeds. A model is meaningfully better only if (a) the paired cluster-bootstrap 95% CI of the difference excludes zero AND (b) the difference exceeds the observed seed spread. Overlapping individual CIs are reported for information but are not a criterion. When a more expensive model (more CPU time) is better, it must also win by at least 0.01 on validation 3-class mAP50-95."
+}

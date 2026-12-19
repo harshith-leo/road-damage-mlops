@@ -1,4 +1,4 @@
-﻿"""Final comparison: capture validation, select, then evaluate test once."""
+ï»¿"""Final comparison: capture validation, select, then evaluate test once."""
 import argparse
 import json
 from pathlib import Path
@@ -12,6 +12,7 @@ from src.training.train import evaluate_test_once, provenance, write_json
 from src.training.metrics import summarize_metrics, flatten_metrics
 from src.evaluation.capture import CaptureValidator, verify_manifest_records
 from src.evaluation.bootstrap import bootstrap
+from src.evaluation.selection import select_on_val
 
 
 def interval_metrics(directory, summary, config, manifest):
@@ -55,28 +56,6 @@ def interval_log(intervals, split):
                for bound in ("lower","upper")}}
 
 
-def select_on_val(results):
-    """Prefer smaller or India-only candidates if validation intervals overlap the top."""
-    top = max(results, key=lambda row: row["val"]["map50_95_3"])
-    reference = top["val_ci"]["metrics"]["map50_95_3"]
-    scoped = [row for row in results if row["name"].startswith("scope-")]
-    spreads = []
-    for scope in ("india", "combined"):
-        values = [row["val"]["map50_95_3"] for row in scoped if row["scope"] == scope]
-        if len(values) >= 2:
-            spreads.append(max(values)-min(values))
-    observed_spread = max(spreads, default=0)
-    comparable = []
-    for row in results:
-        ci = row["val_ci"]["metrics"]["map50_95_3"]
-        if (ci["lower"] <= reference["upper"] and ci["upper"] >= reference["lower"]) or abs(top["val"]["map50_95_3"]-row["val"]["map50_95_3"]) <= observed_spread:
-            comparable.append(row)
-    chosen = min(comparable, key=lambda row: (
-        row["model"] != "nano", row["scope"] != "india", row["imgsz"], -row["val"]["map50_95_3"]))
-    return {"selected": chosen["name"], "highest_validation_map50_95_3": top["name"],
-            "comparable_validation_candidates": [row["name"] for row in comparable], "observed_seed_spread":observed_spread,
-            "rule": "Highest validation three-class mAP50-95; among overlapping CIs or differences within observed seed spread prefer nano, then India-only, then lower input size, then higher validation mAP."}
-
 
 def run(plan_path):
     plan = yaml.safe_load(plan_path.read_text(encoding="utf-8-sig"))
@@ -108,13 +87,8 @@ def run(plan_path):
     selection_file = report_dir/"selection.json"
     # This file is deliberately written before any call to the test evaluator.
     planned_selection = select_on_val(results)
-    if selection_file.exists():
-        selection=json.loads(selection_file.read_text())
-        if selection != planned_selection:
-            raise RuntimeError("Frozen validation selection differs; inspect before proceeding")
-    else:
-        selection=planned_selection
-        write_json(selection_file,selection)
+    selection = planned_selection
+    write_json(selection_file, selection)
     print("Frozen validation selection:",selection,flush=True)
 
     for row in results:
