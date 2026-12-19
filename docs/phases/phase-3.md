@@ -108,3 +108,7 @@ Commands (from project root):
 4. Why does equal epoch count include more optimization for combined data? Each epoch traverses 1,171 combined versus 338 India minibatches; with equal accumulation, combined training has more optimizer exposure.
 5. Why use the 0.01 cost gate? A larger, slower CPU model needs a practically meaningful accuracy gain as well as uncertainty evidence.
 6. Why use F2 for human review? F2 emphasizes missed detections more strongly than false positives. Reviewers can reject false alarms, but missed damage never reaches them.
+
+### Operating points
+
+Serving thresholds were fitted on the selected fixed-input FP32 ONNX validation records. Balanced maximizes each class F1; review maximizes F2 at confidence no higher than balanced. For D40 the balanced confidence 0.1814 yields recall 0.3856 and 0.1107 false alarms/image. Review confidence 0.0589 yields recall 0.5752 and 0.4775 false alarms/image. The frozen test record gives review recall 0.5649 and 0.4135 false alarms/image descriptively. The reviewer workload increases markedly. See [operating point results](../../reports/phase3/operating_points.md), [validation curves](../../reports/phase3/validation_operating_curves.png), and [serving thresholds](../../configs/inference.yaml). D10 has 8 validation and 9 test instances: insufficient data, do not compare models on it.

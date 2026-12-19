@@ -205,3 +205,5 @@ The D10 India counts are 8 validation and 9 test: insufficient data, do not comp
 ## Final recommendation
 
 The combined nano family is supported by the validation mean paired cluster interval and the seed-spread check. Combined small does not pass the improvement or CPU-cost gate. Select `scope-combined-s43`, the highest validation checkpoint in the winning family. The new small run used one seed and early stopping at epoch 47. The saved test results are descriptive. See [new run provenance](phase3/small_combined_verification.json), [timing](phase3/small_combined_timing.json), and [ONNX evaluation](phase4/onnx_comparison.md).
+
+The serving configuration has separately fitted [balanced and review operating points](phase3/operating_points.md) with validation-only [PR/F1 curves](phase3/validation_operating_curves.png).

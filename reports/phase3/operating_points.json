@@ -1,0 +1,211 @@
+{
+  "rule": "Balanced maximizes F1 per class; review maximizes F2 at confidence no higher than balanced. IoU 0.50.",
+  "validation_records": "runs\\phase4\\final\\fp32\\val\\image_records.npz",
+  "test_records": "runs\\phase4\\final\\fp32\\test\\image_records.npz",
+  "operating_points": {
+    "balanced": {
+      "D00": 0.1502012312412262,
+      "D10": 0.011132925748825073,
+      "D20": 0.24295654892921448,
+      "D40": 0.18136286735534668
+    },
+    "review": {
+      "D00": 0.062105387449264526,
+      "D10": 0.011132925748825073,
+      "D20": 0.18567615747451782,
+      "D40": 0.05889320373535156
+    }
+  },
+  "val": {
+    "balanced": {
+      "D00": {
+        "threshold": 0.1502012312412262,
+        "instances": 228,
+        "tp": 69,
+        "fp": 143,
+        "fn": 159,
+        "precision": 0.32547169811320753,
+        "recall": 0.3026315789473684,
+        "f1": 0.31363636363636366,
+        "fp_per_image": 0.12370242214532871
+      },
+      "D10": {
+        "threshold": 0.011132925748825073,
+        "instances": 8,
+        "tp": 3,
+        "fp": 76,
+        "fn": 5,
+        "precision": 0.0379746835443038,
+        "recall": 0.375,
+        "f1": 0.06896551724137931,
+        "fp_per_image": 0.0657439446366782,
+        "warning": "insufficient data, do not compare models on it"
+      },
+      "D20": {
+        "threshold": 0.24295654892921448,
+        "instances": 262,
+        "tp": 136,
+        "fp": 86,
+        "fn": 126,
+        "precision": 0.6126126126126126,
+        "recall": 0.5190839694656488,
+        "f1": 0.5619834710743802,
+        "fp_per_image": 0.07439446366782007
+      },
+      "D40": {
+        "threshold": 0.18136286735534668,
+        "instances": 306,
+        "tp": 118,
+        "fp": 128,
+        "fn": 188,
+        "precision": 0.4796747967479675,
+        "recall": 0.38562091503267976,
+        "f1": 0.427536231884058,
+        "fp_per_image": 0.11072664359861592
+      }
+    },
+    "review": {
+      "D00": {
+        "threshold": 0.062105387449264526,
+        "instances": 228,
+        "tp": 108,
+        "fp": 463,
+        "fn": 120,
+        "precision": 0.18914185639229422,
+        "recall": 0.47368421052631576,
+        "f1": 0.27033792240300375,
+        "fp_per_image": 0.4005190311418685
+      },
+      "D10": {
+        "threshold": 0.011132925748825073,
+        "instances": 8,
+        "tp": 3,
+        "fp": 76,
+        "fn": 5,
+        "precision": 0.0379746835443038,
+        "recall": 0.375,
+        "f1": 0.06896551724137931,
+        "fp_per_image": 0.0657439446366782,
+        "warning": "insufficient data, do not compare models on it"
+      },
+      "D20": {
+        "threshold": 0.18567615747451782,
+        "instances": 262,
+        "tp": 147,
+        "fp": 130,
+        "fn": 115,
+        "precision": 0.5306859205776173,
+        "recall": 0.5610687022900763,
+        "f1": 0.5454545454545453,
+        "fp_per_image": 0.11245674740484429
+      },
+      "D40": {
+        "threshold": 0.05889320373535156,
+        "instances": 306,
+        "tp": 176,
+        "fp": 552,
+        "fn": 130,
+        "precision": 0.24175824175824176,
+        "recall": 0.5751633986928104,
+        "f1": 0.34042553191489355,
+        "fp_per_image": 0.47750865051903113
+      }
+    }
+  },
+  "test": {
+    "balanced": {
+      "D00": {
+        "threshold": 0.1502012312412262,
+        "instances": 173,
+        "tp": 58,
+        "fp": 119,
+        "fn": 115,
+        "precision": 0.327683615819209,
+        "recall": 0.3352601156069364,
+        "f1": 0.3314285714285714,
+        "fp_per_image": 0.10294117647058823
+      },
+      "D10": {
+        "threshold": 0.011132925748825073,
+        "instances": 9,
+        "tp": 4,
+        "fp": 136,
+        "fn": 5,
+        "precision": 0.02857142857142857,
+        "recall": 0.4444444444444444,
+        "f1": 0.05369127516778523,
+        "fp_per_image": 0.11764705882352941,
+        "warning": "insufficient data, do not compare models on it"
+      },
+      "D20": {
+        "threshold": 0.24295654892921448,
+        "instances": 275,
+        "tp": 166,
+        "fp": 92,
+        "fn": 109,
+        "precision": 0.6434108527131783,
+        "recall": 0.6036363636363636,
+        "f1": 0.6228893058161351,
+        "fp_per_image": 0.07958477508650519
+      },
+      "D40": {
+        "threshold": 0.18136286735534668,
+        "instances": 239,
+        "tp": 92,
+        "fp": 110,
+        "fn": 147,
+        "precision": 0.45544554455445546,
+        "recall": 0.38493723849372385,
+        "f1": 0.41723356009070295,
+        "fp_per_image": 0.09515570934256055
+      }
+    },
+    "review": {
+      "D00": {
+        "threshold": 0.062105387449264526,
+        "instances": 173,
+        "tp": 83,
+        "fp": 421,
+        "fn": 90,
+        "precision": 0.16468253968253968,
+        "recall": 0.4797687861271676,
+        "f1": 0.24519940915805022,
+        "fp_per_image": 0.36418685121107264
+      },
+      "D10": {
+        "threshold": 0.011132925748825073,
+        "instances": 9,
+        "tp": 4,
+        "fp": 136,
+        "fn": 5,
+        "precision": 0.02857142857142857,
+        "recall": 0.4444444444444444,
+        "f1": 0.05369127516778523,
+        "fp_per_image": 0.11764705882352941,
+        "warning": "insufficient data, do not compare models on it"
+      },
+      "D20": {
+        "threshold": 0.18567615747451782,
+        "instances": 275,
+        "tp": 176,
+        "fp": 143,
+        "fn": 99,
+        "precision": 0.5517241379310345,
+        "recall": 0.64,
+        "f1": 0.5925925925925927,
+        "fp_per_image": 0.12370242214532871
+      },
+      "D40": {
+        "threshold": 0.05889320373535156,
+        "instances": 239,
+        "tp": 135,
+        "fp": 478,
+        "fn": 104,
+        "precision": 0.22022838499184338,
+        "recall": 0.5648535564853556,
+        "f1": 0.3169014084507042,
+        "fp_per_image": 0.4134948096885813
+      }
+    }
+  }
+}

@@ -64,7 +64,7 @@ def operating_points(val_path, test_path, report, config_path):
     for ax, labels in zip(axes.ravel(), (("Recall", "Precision"), ("Confidence", "F1"), ("Confidence", "Recall"), ("Confidence", "Precision"))):
         ax.set(xlabel=labels[0], ylabel=labels[1], xlim=(0, 1), ylim=(0, 1))
         ax.legend()
-    fig.suptitle("Validation only — IoU 0.50; D10: 8 instances, insufficient data")
+    fig.suptitle("Validation only — IoU 0.50; D10: 8 instances, insufficient data, do not compare models on it", fontsize=10)
     fig.tight_layout()
     fig.savefig(report / "validation_operating_curves.png", dpi=140)
     plt.close(fig)

@@ -1,0 +1,23 @@
+model_path: models/road_damage.onnx
+imgsz: 640
+threads: 4
+confidence: 0.001
+nms_iou: 0.7
+max_det: 300
+classes:
+- D00
+- D10
+- D20
+- D40
+operating_point: balanced
+operating_points:
+  balanced:
+    D00: 0.1502012312412262
+    D10: 0.011132925748825073
+    D20: 0.24295654892921448
+    D40: 0.18136286735534668
+  review:
+    D00: 0.062105387449264526
+    D10: 0.011132925748825073
+    D20: 0.18567615747451782
+    D40: 0.05889320373535156
