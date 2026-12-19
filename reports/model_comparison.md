@@ -1,7 +1,7 @@
-# Phase 3 â€” model and data-scope comparison
+# Phase 3 — model and data-scope comparison
 
 Validation-only selection: **scope-combined-s43**. Highest raw validation three-class mAP50-95: scope-combined-s43.
-The original rule preferred India-only when individual intervals overlapped, even when paired differences supported combined training. The revised rule uses paired cluster differences and observed seed spread across validation family means, plus a 0.01 gain for a higher CPU cost. It was reapplied to saved validation predictions without new test inference. Test scores are descriptive.
+The original rule preferred India-only when individual intervals overlapped, even when paired differences supported combined training. The revised rule uses paired cluster differences and observed seed spread across validation family means, plus a 0.01 gain for a higher CPU cost. It was reapplied to the six original runs without new test inference; the seventh run was evaluated on test once after selection. Test scores are descriptive.
 
 ## Aggregate detection results
 
@@ -11,9 +11,11 @@ Three-class mAP columns include percentile 95% similarity-group cluster bootstra
 - small-india-640: mean validation three-class mAP50-95 0.1318.
 - nano-combined-640: mean validation three-class mAP50-95 0.1549.
 - nano-india-960: mean validation three-class mAP50-95 0.1071.
-- nano-combined-640 vs nano-india-640: delta +0.0286, paired cluster CI [0.0104, 0.0440], passes the rule.
-- nano-india-960 vs nano-combined-640: delta -0.0478, paired cluster CI [-0.0653, -0.0277], does not pass the rule.
-- small-india-640 vs nano-combined-640: delta -0.0230, paired cluster CI [-0.0399, -0.0028], does not pass the rule.
+- small-combined-640: mean validation three-class mAP50-95 0.1533.
+- nano-combined-640 vs nano-india-640: delta +0.0286, paired cluster CI [0.0104, 0.0440], image CI [0.0166, 0.0402], individual CIs overlap, passes the rule.
+- nano-india-960 vs nano-combined-640: delta -0.0478, paired cluster CI [-0.0653, -0.0277], image CI [-0.0619, -0.0363], individual CIs disjoint, does not pass the rule.
+- small-combined-640 vs nano-combined-640: delta -0.0016, paired cluster CI [-0.0128, 0.0079], image CI [-0.0091, 0.0074], individual CIs overlap, does not pass the rule.
+- small-india-640 vs nano-combined-640: delta -0.0230, paired cluster CI [-0.0399, -0.0028], image CI [-0.0376, -0.0087], individual CIs overlap, does not pass the rule.
 - Maximum observed seed spread: 0.0071. Small has one seed; its own seed variation is unknown. CPU cost ordering is based on measured nano/small latencies.
 
 ### Val
@@ -26,6 +28,7 @@ Three-class mAP columns include percentile 95% similarity-group cluster bootstra
 | scope-india-s43 | 57 / early stopping | 0.2417 | 0.0955 | 0.3214 [0.2904, 0.3664]; [0.2889, 0.3594] | 0.1273 [0.1111, 0.1534]; [0.1137, 0.1474] |
 | scope-combined-s43 | 71 / early stopping | 0.2858 | 0.1198 | 0.3740 [0.3340, 0.4147]; [0.3463, 0.4140] | 0.1584 [0.1411, 0.1837]; [0.1426, 0.1796] |
 | resolution-nano-india-960-s42 | 34 / early stopping | 0.2076 | 0.0805 | 0.2754 [0.2417, 0.3128]; [0.2512, 0.3092] | 0.1071 [0.0923, 0.1321]; [0.0957, 0.1229] |
+| size-small-combined-s42 | 47 / early stopping | 0.2675 | 0.1183 | 0.3475 [0.2949, 0.3934]; [0.3197, 0.3871] | 0.1533 [0.1303, 0.1798]; [0.1387, 0.1751] |
 
 | Run | Class | Instances | Precision | Recall | AP50 | AP50-95 |
 |---|---|---:|---:|---:|---:|---:|
@@ -53,6 +56,10 @@ Three-class mAP columns include percentile 95% similarity-group cluster bootstra
 | resolution-nano-india-960-s42 | D10 (insufficient data, do not compare models on it) | 8 | 1.0000 | 0.0000 | 0.0044 | 0.0007 |
 | resolution-nano-india-960-s42 | D20 | 262 | 0.4656 | 0.3931 | 0.4051 | 0.1550 |
 | resolution-nano-india-960-s42 | D40 | 306 | 0.3865 | 0.2614 | 0.2350 | 0.0982 |
+| size-small-combined-s42 | D00 | 228 | 0.3457 | 0.2544 | 0.2014 | 0.0832 |
+| size-small-combined-s42 | D10 (insufficient data, do not compare models on it) | 8 | 0.0000 | 0.0000 | 0.0273 | 0.0133 |
+| size-small-combined-s42 | D20 | 262 | 0.4633 | 0.5668 | 0.5021 | 0.2337 |
+| size-small-combined-s42 | D40 | 306 | 0.3932 | 0.3497 | 0.3391 | 0.1430 |
 
 ### Test
 
@@ -64,6 +71,7 @@ Three-class mAP columns include percentile 95% similarity-group cluster bootstra
 | scope-india-s43 | 57 / early stopping | 0.2969 | 0.1344 | 0.3901 [0.3223, 0.4387]; [0.3545, 0.4286] | 0.1784 [0.1425, 0.2034]; [0.1609, 0.2002] |
 | scope-combined-s43 | 71 / early stopping | 0.3305 | 0.1527 | 0.4277 [0.3822, 0.4700]; [0.3914, 0.4683] | 0.1999 [0.1718, 0.2255]; [0.1829, 0.2234] |
 | resolution-nano-india-960-s42 | 34 / early stopping | 0.2606 | 0.1071 | 0.3468 [0.2903, 0.3845]; [0.3177, 0.3791] | 0.1427 [0.1196, 0.1615]; [0.1294, 0.1602] |
+| size-small-combined-s42 | 47 / early stopping | 0.3164 | 0.1465 | 0.4081 [0.3653, 0.4546]; [0.3716, 0.4488] | 0.1923 [0.1689, 0.2177]; [0.1738, 0.2154] |
 
 | Run | Class | Instances | Precision | Recall | AP50 | AP50-95 |
 |---|---|---:|---:|---:|---:|---:|
@@ -91,6 +99,10 @@ Three-class mAP columns include percentile 95% similarity-group cluster bootstra
 | resolution-nano-india-960-s42 | D10 (insufficient data, do not compare models on it) | 9 | 1.0000 | 0.0000 | 0.0019 | 0.0004 |
 | resolution-nano-india-960-s42 | D20 | 275 | 0.5743 | 0.5455 | 0.5803 | 0.2547 |
 | resolution-nano-india-960-s42 | D40 | 239 | 0.3585 | 0.3264 | 0.2795 | 0.1084 |
+| size-small-combined-s42 | D00 | 173 | 0.3639 | 0.2832 | 0.2416 | 0.1075 |
+| size-small-combined-s42 | D10 (insufficient data, do not compare models on it) | 9 | 0.0000 | 0.0000 | 0.0414 | 0.0091 |
+| size-small-combined-s42 | D20 | 275 | 0.5551 | 0.6364 | 0.6281 | 0.3188 |
+| size-small-combined-s42 | D40 | 239 | 0.3965 | 0.3766 | 0.3546 | 0.1507 |
 
 ## Matched-seed scope experiment
 
@@ -134,6 +146,15 @@ Nano and small use India-only training at seed 42 and the same maximum epoch bud
   - Individual model CIs overlap (informational).
   - The measured difference exceeds these uncertainty checks; size comparison used one seed.
 
+## Combined model-size experiment
+
+Small has one seed. The family selection above compares its single score to the two-seed nano mean; the matched-seed contrast below is supplementary. Equal epochs across scopes imply unequal gradient steps. Test is descriptive.
+
+- val, map50_3: matched seed 42 small minus nano -0.0127, paired cluster CI [-0.0375, 0.0077], image CI [-0.0305, 0.0072].
+- val, map50_95_3: matched seed 42 small minus nano +0.0020, paired cluster CI [-0.0094, 0.0114], image CI [-0.0067, 0.0109].
+- test, map50_3: matched seed 42 small minus nano -0.0161, paired cluster CI [-0.0386, 0.0064], image CI [-0.0391, 0.0040].
+- test, map50_95_3: matched seed 42 small minus nano -0.0029, paired cluster CI [-0.0155, 0.0111], image CI [-0.0155, 0.0099].
+
 ## Matched training-resolution comparison
 
 Nano India seed 42 at 640 and 960 uses the same epoch cap and batch; this is a single-seed comparison.
@@ -159,6 +180,9 @@ Nano India seed 42 at 640 and 960 uses the same epoch cap and batch; this is a s
 | scope-combined-s43 | Japan | 4048 | 3979 | 6196 | 2243 |
 | scope-combined-s43 | Czech | 988 | 399 | 161 | 197 |
 | resolution-nano-india-960-s42 | India | 1154 | 51 | 1484 | 2642 |
+| size-small-combined-s42 | India | 1154 | 51 | 1484 | 2642 |
+| size-small-combined-s42 | Japan | 4048 | 3979 | 6196 | 2243 |
+| size-small-combined-s42 | Czech | 988 | 399 | 161 | 197 |
 
 ## CPU benchmark
 
@@ -170,9 +194,14 @@ Nano India seed 42 at 640 and 960 uses the same epoch cap and batch; this is a s
 | scope-india-s43 | 640 | 2,390,464 | 5.38 | 17.14 | 20.53 | 18.89 | 23.90 |
 | scope-combined-s43 | 640 | 2,390,464 | 5.38 | 15.94 | 20.09 | 22.63 | 24.42 |
 | resolution-nano-india-960-s42 | 960 | 2,390,464 | 12.45 | 35.31 | 40.65 | 50.82 | 54.04 |
+| size-small-combined-s42 | 640 | 9,466,728 | 20.77 | 76.25 | 93.57 | 70.04 | 87.59 |
 
 CPU: Intel(R) Core(TM) i7-14650HX; fixed 4 intra-op threads, 10 warmups, 100 measured runs per model at its configured input size. Model-only times ORT with preloaded tensors. End-to-end includes letterbox, ONNX Runtime inference, decoding, external NMS and rescaling; excludes image disk reads.
 
 Country evaluation is India-only by design. Japan and Czech labeled images are included only in combined training; there is no independent labeled evaluation for those countries. Per-country training counts are logged in each run.
 
 The D10 India counts are 8 validation and 9 test: insufficient data, do not compare models on it. Cluster bootstrap is primary; it resamples complete similarity groups. Image-level intervals are supplied for comparison and may underrepresent route correlation. Model selection used only validation. See the saved JSON artifacts for full precision.
+
+## Final recommendation
+
+The combined nano family is supported by the validation mean paired cluster interval and the seed-spread check. Combined small does not pass the improvement or CPU-cost gate. Select `scope-combined-s43`, the highest validation checkpoint in the winning family. The new small run used one seed and early stopping at epoch 47. The saved test results are descriptive. See [new run provenance](phase3/small_combined_verification.json), [timing](phase3/small_combined_timing.json), and [ONNX evaluation](phase4/onnx_comparison.md).

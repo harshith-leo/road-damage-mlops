@@ -18,6 +18,11 @@
         0.010408450423001016,
         0.04396065855492527
       ],
+      "image_ci": [
+        0.016603317566456787,
+        0.04024606639308905
+      ],
+      "individual_cluster_ci_overlap": true,
       "more_expensive": false,
       "supported": true
     },
@@ -29,6 +34,11 @@
         -0.0652759039072231,
         -0.02772443766645557
       ],
+      "image_ci": [
+        -0.06190585826320716,
+        -0.03625979979754603
+      ],
+      "individual_cluster_ci_overlap": false,
       "more_expensive": true,
       "supported": false
     },
@@ -40,6 +50,11 @@
         -0.012782707600813155,
         0.007903689330428112
       ],
+      "image_ci": [
+        -0.009061496227799943,
+        0.0073704211185574055
+      ],
+      "individual_cluster_ci_overlap": true,
       "more_expensive": true,
       "supported": false
     },
@@ -51,6 +66,11 @@
         -0.03986355668778482,
         -0.002782816033467832
       ],
+      "image_ci": [
+        -0.03759364470273185,
+        -0.008723437934695922
+      ],
+      "individual_cluster_ci_overlap": true,
       "more_expensive": true,
       "supported": false
     }

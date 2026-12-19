@@ -78,6 +78,7 @@ def test_selection_uses_paired_mean_and_cost_gate(tmp_path, monkeypatch):
         path.mkdir(parents=True)
         draws = np.tile(np.linspace(-.03,.03,100)[:,None],(1,4)) + value
         np.save(path/"bootstrap_draws.npy", draws)
+        np.save(path/"image_bootstrap_draws.npy", draws)
         rows.append({"name":name,"scope":scope,"model":model,"seed":seed,"imgsz":640,"val":{"map50_95_3":value}})
     result = select_on_val(rows)
     assert result["selected"] == "c43"

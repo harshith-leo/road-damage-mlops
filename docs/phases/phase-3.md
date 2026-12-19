@@ -78,7 +78,33 @@ The updated repeat CPU benchmark measured model-only p50/p95 of 23.29/32.67 ms a
 | scope-india-s43 | 57 | early stopping |
 | scope-combined-s43 | 71 | early stopping |
 | resolution-nano-india-960-s42 | 34 | early stopping |
+| size-small-combined-s42 | 47 | early stopping |
 
 Equal epochs expose the combined runs to more minibatches and gradient steps. The matched epoch comparison includes both data diversity and increased optimization exposure.
 
 Full metrics, both bootstrap intervals, validation selection, seed spread and CPU timings are in [model comparison](../../reports/model_comparison.md).
+
+## Close-out addendum (2026-12-19)
+
+The original overlapping-individual-CI rule selected `scope-india-s43` because it explicitly preferred nano and India-only when single-model CIs overlapped. Individual CIs can overlap while paired differences on the same images clearly exclude zero. The corrected rule is in [DECISIONS](../DECISIONS.md) and was committed as `fa9c02f` before the new experiment. Averaging the two seeds' aligned cluster draws gives a combined-nano gain of 0.0286 (95% CI [0.0104, 0.0440]), exceeding the largest observed seed spread 0.0071. The single-seed India small gain of 0.0066 over matched India nano has a CI crossing zero and misses the 0.01 CPU-cost gate. Two seeds remain weak evidence about optimization variance. The scope effect also includes increased optimizer steps.
+
+The combined-small seed-42 probe took 246.861 seconds/epoch, 4.49 GB peak reported GPU memory, and an estimated 5.49 GPU-hours at 80 epochs. Retained batch 16, workers 2, 640 input, patience 12 and the 80-epoch cap. The full run stopped at 47 epochs (best training epoch 35), approximately 10,400.5 seconds in the training history. Captured validation three-class mAP50-95 was 0.1533, versus 0.1549 for the two-seed combined nano mean (paired difference -0.0016, CI [-0.0128, 0.0079]). The small model's own seed spread is unknown. CPU end-to-end p50 was 70.04 ms for combined small versus 22.63 ms for combined nano under the original benchmark protocol; sessions and laptop thermal state differ. The final checkpoint is `scope-combined-s43`. Validation was selected before opening the new test split. All six previous test evaluations were reused from stored records.
+
+MLflow run `583249cbf051468eb7b19f4d5b5bf121` finished with DVC hash `5b4e500eb9090b06485eae772b570d81.dir`, dataset tag `phase-1-leakage-checked`, and frozen validation/test India counts and per-country training counts. See [verification](../../reports/phase3/small_combined_verification.json), [timing probe](../../reports/phase3/small_combined_timing.json), and [full report](../../reports/model_comparison.md).
+
+Commands (from project root):
+
+```powershell
+.\.venv\Scripts\python.exe -m src.training.train --config runs/phase3/probe_configs/small-combined.yaml --mode probe --name probe-small-combined
+.\scripts\run_phase3.ps1 -DeferBenchmark
+.\scripts\finalize_phase4.ps1 -QueuePid 30940
+```
+
+### Interview questions
+
+1. Why compare paired bootstrap draws? Both models see the same images. Resampling the same similarity groups removes some shared variation from their difference and retains correlated frames.
+2. Why can individual intervals overlap while a paired difference excludes zero? A difficult road group depresses both models' scores; the paired difference cancels shared difficulty.
+3. Why average across seeds? Weight initialization and shuffling create training variance. The two-seed means and observed ranges are useful but limited evidence.
+4. Why does equal epoch count include more optimization for combined data? Each epoch traverses 1,171 combined versus 338 India minibatches; with equal accumulation, combined training has more optimizer exposure.
+5. Why use the 0.01 cost gate? A larger, slower CPU model needs a practically meaningful accuracy gain as well as uncertainty evidence.
+6. Why use F2 for human review? F2 emphasizes missed detections more strongly than false positives. Reviewers can reject false alarms, but missed damage never reaches them.

@@ -15,6 +15,7 @@ def select_on_val(results):
     metric = "map50_95_3"
     means = {key: mean(row["val"][metric] for row in rows) for key, rows in groups.items()}
     draws = {key: np.mean([np.load(Path("runs/phase3") / row["name"] / "val_capture/bootstrap_draws.npy")[:, 3] for row in rows], axis=0) for key, rows in groups.items()}
+    image_draws = {key: np.mean([np.load(Path("runs/phase3") / row["name"] / "val_capture/image_bootstrap_draws.npy")[:, 3] for row in rows], axis=0) for key, rows in groups.items()}
     spreads = {key: float(np.ptp([row["val"][metric] for row in rows])) for key, rows in groups.items()}
     observed_spread = max(spreads.values())
     # Existing measured CPU costs establish ordering by architecture and input size.
@@ -29,10 +30,14 @@ def select_on_val(results):
     for candidate in candidates:
         delta = means[candidate] - means[chosen]
         low, high = np.percentile(draws[candidate] - draws[chosen], [2.5, 97.5])
+        image_low, image_high = np.percentile(image_draws[candidate] - image_draws[chosen], [2.5, 97.5])
+        a, b = np.percentile(draws[candidate], [2.5, 97.5]), np.percentile(draws[chosen], [2.5, 97.5])
         expensive = cost(candidate) > cost(chosen)
         supported = bool(low > 0 and delta > observed_spread and (not expensive or delta >= 0.01))
         comparisons.append({"candidate": label(candidate), "reference": label(chosen), "difference": delta,
-                            "cluster_ci": [float(low), float(high)], "more_expensive": expensive, "supported": supported})
+                            "cluster_ci": [float(low), float(high)], "image_ci": [float(image_low), float(image_high)],
+                            "individual_cluster_ci_overlap": bool(a[0] <= b[1] and b[0] <= a[1]),
+                            "more_expensive": expensive, "supported": supported})
         if supported:
             chosen = candidate
     top = max(results, key=lambda row: row["val"][metric])

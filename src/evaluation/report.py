@@ -9,17 +9,19 @@ def render():
     root=Path("reports/phase3")
     results=json.loads((root/"model_results.json").read_text())
     selection=json.loads((root/"selection.json").read_text())
-    lines=["# Phase 3 â€” model and data-scope comparison","",
+    lines=["# Phase 3 — model and data-scope comparison","",
            f"Validation-only selection: **{selection['selected']}**. Highest raw validation three-class mAP50-95: {selection['highest_validation_map50_95_3']}.",
-           "The original rule preferred India-only when individual intervals overlapped, even when paired differences supported combined training. The revised rule uses paired cluster differences and observed seed spread across validation family means, plus a 0.01 gain for a higher CPU cost. It was reapplied to saved validation predictions without new test inference. Test scores are descriptive.",
+           "The original rule preferred India-only when individual intervals overlapped, even when paired differences supported combined training. The revised rule uses paired cluster differences and observed seed spread across validation family means, plus a 0.01 gain for a higher CPU cost. It was reapplied to the six original runs without new test inference; the seventh run was evaluated on test once after selection. Test scores are descriptive.",
            "", "## Aggregate detection results", "",
            "Three-class mAP columns include percentile 95% similarity-group cluster bootstrap intervals, alongside image-level intervals. Four-class metrics retain D10.", ""]
     for family, value in selection["family_means"].items():
         lines.append(f"- {family}: mean validation three-class mAP50-95 {value:.4f}.")
     for comparison in selection["comparisons"]:
         low, high = comparison["cluster_ci"]
+        ilow, ihigh = comparison["image_ci"]
+        overlap_info = "overlap" if comparison["individual_cluster_ci_overlap"] else "disjoint"
         conclusion = "passes" if comparison["supported"] else "does not pass"
-        lines.append(f"- {comparison['candidate']} vs {comparison['reference']}: delta {comparison['difference']:+.4f}, paired cluster CI [{low:.4f}, {high:.4f}], {conclusion} the rule.")
+        lines.append(f"- {comparison['candidate']} vs {comparison['reference']}: delta {comparison['difference']:+.4f}, paired cluster CI [{low:.4f}, {high:.4f}], image CI [{ilow:.4f}, {ihigh:.4f}], individual CIs {overlap_info}, {conclusion} the rule.")
     lines.extend([f"- Maximum observed seed spread: {selection['observed_seed_spread']:.4f}. Small has one seed; its own seed variation is unknown. CPU cost ordering is based on measured nano/small latencies.", ""])
     for split in ("val","test"):
         lines.extend([f"### {split.capitalize()}",
@@ -131,16 +133,21 @@ def render():
     lines.extend(["",f"CPU: {data['cpu']}; fixed {data['threads']} intra-op threads, {data['warmup']} warmups, {data['runs']} measured runs per model at its configured input size. Model-only times ORT with preloaded tensors. End-to-end includes letterbox, ONNX Runtime inference, decoding, external NMS and rescaling; excludes image disk reads.","",
                   "Country evaluation is India-only by design. Japan and Czech labeled images are included only in combined training; there is no independent labeled evaluation for those countries. Per-country training counts are logged in each run.","",
                   "The D10 India counts are 8 validation and 9 test: insufficient data, do not compare models on it. Cluster bootstrap is primary; it resamples complete similarity groups. Image-level intervals are supplied for comparison and may underrepresent route correlation. Model selection used only validation. See the saved JSON artifacts for full precision."])
+    if combined_small:
+        lines.extend(["", "## Final recommendation", "", f"Choose `{selection['selected']}` under the recorded validation family rule. Combined small used one seed. Test results are descriptive. See [new run provenance](phase3/small_combined_verification.json), [timing](phase3/small_combined_timing.json), and [ONNX evaluation](phase4/onnx_comparison.md)."] )
     Path("reports/model_comparison.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     notes = Path("docs/phases/phase-3.md")
     marker = "\n## Completed queue - training termination"
-    original = notes.read_text(encoding="utf-8-sig").split(marker)[0].rstrip()
+    existing = notes.read_text(encoding="utf-8-sig")
+    original = existing.split(marker)[0].rstrip()
+    addendum_marker = "\n## Close-out addendum"
+    addendum = addendum_marker + existing.split(addendum_marker, 1)[1] if addendum_marker in existing else ""
     termination = [marker, "", "| Run | Actual epochs | Termination |", "|---|---:|---|"]
     for row in results:
         termination.append(f"| {row['name']} | {row['actual_epochs']} | {row['termination']} |")
     termination.extend(["", "Equal epochs expose the combined runs to more minibatches and gradient steps. The matched epoch comparison includes both data diversity and increased optimization exposure.", "",
                         "Full metrics, both bootstrap intervals, validation selection, seed spread and CPU timings are in [model comparison](../../reports/model_comparison.md)."])
-    notes.write_text(original+"\n".join(termination)+"\n",encoding="utf-8")
+    notes.write_text(original+"\n".join(termination)+"\n"+addendum,encoding="utf-8")
 
 
 if __name__=="__main__":
