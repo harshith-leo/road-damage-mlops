@@ -1,0 +1,9 @@
+# Phase 6 - Logging, review loop and monitoring
+
+## Plan
+
+Use SQLite transactions for prediction and detection metadata, with UUIDs and review state. Hash original upload bytes and retain only opt-in, orientation-corrected lossless images under a private ignored path. The public demo uses a separate resettable database, forces retention off, and rejects review writes. Export only retained reviewed labels in YOLO format and count skipped detections. A partial set of reviewed boxes cannot establish complete image annotations.
+
+Reference input statistics use the entire combined training manifest and are tied to the DVC hash. Report pooled reference drift and India-conditional drift (India is the deployment target and the India train subset belongs to the combined reference). Alert on target-domain input drift using a prespecified PSI effect threshold, calibrated against India validation if necessary before viewing test batches. Confidence and detections per image use the final model's saved India validation predictions with the frozen balanced/review thresholds, with a minimum image window. Confidence drift is a proxy for distribution shift, including shifts in damage prevalence. Synthetic corruptions use only image pixels from a seeded held-out India test sample and never labels or AP, with increasing darkening, blur, noise and downscaling. The unmodified batch uses the existing saved final ONNX test predictions. No model tuning or new training.
+
+Alternatives: a database BLOB would couple image storage to metadata retention. Use content-addressed private files instead. Pooled training statistics alone can confound country composition with corruption, so report the pooled comparison alongside India-conditioned alerts. No accounts, new countries, relabeling of the frozen dataset or automatic retraining.

@@ -1,0 +1,11 @@
+﻿min_window_images: 100
+psi_threshold: 0.25
+psi_bins: 10
+psi_smoothing: 0.5
+seed: 42
+demo_images: 256
+corruptions:
+  darkening: [0.55, 0.25]
+  blur: [2.0, 5.0]
+  noise: [18.0, 40.0]
+  downscaling: [0.5, 0.25]
