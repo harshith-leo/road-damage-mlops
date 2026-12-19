@@ -28,8 +28,8 @@ NEW to me (explain slowly, with intuition and a small example): object detection
 
 # DATA SCOPE DECISION
 
-- Main model: India only (my target domain; the labeled India train folder is the whole supervised dataset).
-- Phase 3 required experiment: India-only vs India+Japan+Czech, evaluated on the SAME India held-out test split, same seed/epochs/imgsz. The list of countries must be a config setting (configs/data.yaml) so more countries can be added later without code changes. Report per-class and per-country results honestly, including "no meaningful difference".
+- Target evaluation domain: India. The final training scope and checkpoint are selected by the Phase 3 validation-only rule in docs/DECISIONS.md.
+- Phase 3 required experiment: India-only vs India+Japan+Czech, evaluated on the SAME India held-out test split, same seed/epochs/imgsz. The list of countries must be a config setting (configs/data.yaml) to reproduce the fixed India and India+Japan+Czech scopes. Report per-class and per-country results honestly, including "no meaningful difference".
 - Do NOT put Japan/Czech images in the validation or test splits used to judge the India model.
 
 # HOW TO WORK
@@ -52,7 +52,7 @@ NEW to me (explain slowly, with intuition and a small example): object detection
 - Never overstate results. Report val AND test metrics separately; never tune on the test set. A single training run has variance: say so, and if differences between models are within plausible noise, say they are not meaningfully different.
 - Tell me explicitly when a metric is too weak to claim (e.g. per-class AP for a rare class, INT8 accuracy loss, small test counts).
 - Every number in README/docs must come from a saved artifact (metrics JSON, MLflow run, benchmark output). No invented numbers.
-- The India subset comes from Delhi, Gurugram and Haryana, NOT Mumbai, where I live. State this in the README limitations. Also be upfront about the gap between dataset images (vehicle-mounted cameras) and real pedestrian/phone photos. I may add 30-50 of my own Mumbai phone photos later under data/external_phone/; if present, build a small separate evaluation on them and report the drop honestly.
+- The India subset comes from Delhi, Gurugram and Haryana, NOT Mumbai, where I live. State this in the README limitations. Also be upfront about the gap between dataset images (vehicle-mounted cameras) and real pedestrian/phone photos. No real phone photos were evaluated.
 - Licence: the sekilab/RoadDamageDetector README says CC BY-SA 4.0, but I have not confirmed the licence of the Figshare RDD2022 record (the Figshare API returned an empty licence field). Check the Figshare record page, tell me what you find and what it implies for redistribution, and cite the dataset (Arya et al., RDD2022, Geoscience Data Journal 2024). Do NOT put dataset images in the repo, the Docker image, or the demo.
 - Keep scope small enough to finish. If a feature adds a lot of work for little portfolio value, tell me and propose cutting it.
 
@@ -72,7 +72,7 @@ PHASE 2 - Baseline training
 - Short smoke run first (1-2 epochs on a subset), then the real run. Keep checkpoints. Training must be resumable.
 
 PHASE 3 - Model comparison and data-scope experiment
-- Train at least two model sizes (e.g. nano and small; add medium only if VRAM/time allow). Same data, seed, epochs, imgsz.
+- Train at least two model sizes (nano and small). Same data, seed, epochs, imgsz.
 - Report on the held-out India TEST split: mAP50, mAP50-95, per-class AP/precision/recall, params, GFLOPs, and CPU latency (measured with the ONNX Runtime benchmark harness from Phase 4; write it reusable). Produce reports/model_comparison.md with a recommendation and its caveats.
 - Run the required India-only vs India+Japan+Czech experiment described in DATA SCOPE DECISION.
 
@@ -109,7 +109,7 @@ PHASE 9 - Deployment and README
 
 # OUT OF SCOPE (do not build; tell me if you think one is needed)
 
-User accounts/auth, Postgres/Kubernetes, multi-city support, segmentation models, a trained severity model, mobile app, automatic retraining, paid services.
+User accounts/auth, Postgres/Kubernetes, multi-city support, segmentation models, a trained severity model, mobile app, automatic retraining, paid services, ensembles, test-time augmentation, additional countries, hyperparameter search, class merging, and additional higher-resolution training or inference experiments.
 
 # DEFINITION OF DONE PER PHASE
 
