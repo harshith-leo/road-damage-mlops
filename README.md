@@ -56,6 +56,27 @@ Input reference statistics are versioned from the full India+Japan+Czech trainin
 
 Run drift analysis on recent logged metadata using `.\.venv\Scripts\python.exe -m src.monitoring.report --window 256 --mode balanced`.
 
+## Dashboard
+
+Seed the isolated synthetic demo and run FastAPI in a first PowerShell terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.storage.seed_demo
+$env:ROAD_DAMAGE_PUBLIC_DEMO = '1'
+.\.venv\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal:
+
+```powershell
+npm --prefix dashboard ci
+npm --prefix dashboard run dev
+```
+
+Open `http://127.0.0.1:5173`. The map uses Leaflet and OpenStreetMap attribution, and public markers are fictional **DEMO DATA**. Review seed rows or inspect your own photo privately with balanced/review mode, original-file EXIF GPS or a map location picker, and box overlays. The public prediction does not enter the shared database. Local mode supports metadata logging and opt-in retention.
+
+Regenerate typed API contracts with `.\scripts\generate_api_types.ps1`. `npm --prefix dashboard run build` generates static files in `dashboard/dist`. The default API base is same-origin, with optional `VITE_API_BASE_URL`. See [Phase 7 notes](docs/phases/phase-7.md).
+
 ## Limitations (evaluation draft)
 
 - The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.

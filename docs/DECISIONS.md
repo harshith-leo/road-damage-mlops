@@ -57,3 +57,8 @@
 - **Drift.** Version the whole combined training distribution and country strata. The target alert uses the India stratum with a prespecified PSI threshold calibrated only on India validation. Pooled PSI is a composition diagnostic. Confidence reference uses frozen FP32 validation predictions by operating point. Require 100 images and report confidence drift as a proxy. The seeded synthetic test corruption demo exercises four corruption types at two strengths without accuracy inference or model tuning.
 
 - **Public sandbox follow-up.** Public predictions are response-only, including coordinates. Shared reads and review writes are restricted to seeded synthetic rows, bounded by a seed cap and single-process rate limits. This avoids exposing visitor GPS in the unauthenticated map. Keep local metadata logging and opt-in retention. The 100-image drift false-alarm result is documented without tuning thresholds on test.
+
+## 2026-12-20 - Phase 7
+
+- **Dashboard contract.** Vite, React, TypeScript and Leaflet with generated FastAPI OpenAPI types. Relative API routes and local proxy permit a same-origin static deployment. Use original-file EXIF GPS extraction and normalized boxes to preserve orientation and coordinate alignment.
+- **Public map.** Synthetic-only map markers show explicit DEMO DATA labels. Unauthenticated visitors can review seed rows under capped, rate-limited sandbox rules, while their own uploads remain request-local. The frontend shows effective review and retention policy from model-info.

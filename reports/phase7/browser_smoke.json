@@ -1,0 +1,15 @@
+{
+  "synthetic_rows": 12,
+  "review_status": "confirmed",
+  "upload_status": 200,
+  "upload_mode": "review",
+  "detected_boxes": 10,
+  "selected_location_returned": true,
+  "shared_rows_after_upload": 12,
+  "js_errors": [],
+  "osm_tiles": "intercepted with blank test tiles",
+  "python_tests": 46,
+  "vitest_tests": 5,
+  "typecheck": "passed",
+  "production_build": "passed"
+}

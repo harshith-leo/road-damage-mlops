@@ -21,3 +21,4 @@ node_modules/
 /data/prepared_rebuild/
 /data/leakage_geometry.json
 /reports/label_audit/
+/dashboard/dist/
