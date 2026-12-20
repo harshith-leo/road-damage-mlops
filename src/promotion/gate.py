@@ -16,7 +16,7 @@ def fraction(value, name):
 
 def benchmark(metrics, root):
     path=root/metrics['benchmark_report']
-    raw=path.read_bytes()
+    raw=path.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(raw).hexdigest()!=metrics['benchmark_sha256']:
         raise ValueError('Stored benchmark file hash mismatch')
     data=json.loads(raw)

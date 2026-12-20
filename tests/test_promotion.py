@@ -55,3 +55,13 @@ def test_cli_returns_failure(gate_inputs,tmp_path,monkeypatch):
     paths[0].write_text(json.dumps(candidate)); paths[1].write_text(json.dumps(production)); paths[2].write_text(yaml.safe_dump(config))
     monkeypatch.setattr('sys.argv',['gate','--candidate',str(paths[0]),'--production',str(paths[1]),'--config',str(paths[2])])
     assert main()==1
+
+
+def test_benchmark_hash_is_line_ending_independent(gate_inputs):
+    candidate, production, config = gate_inputs
+    path = Path(candidate['benchmark_report'])
+    lf = path.read_bytes() + b"\n"
+    candidate['benchmark_sha256'] = hashlib.sha256(lf).hexdigest()
+    for raw in (lf, lf.replace(b"\n", b"\r\n")):
+        path.write_bytes(raw)
+        assert evaluate(candidate, production, config)['passed']

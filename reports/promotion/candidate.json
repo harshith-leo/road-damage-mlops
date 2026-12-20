@@ -21,7 +21,7 @@
   },
   "review_d40_recall": 0.5751633986928104,
   "benchmark_report": "reports/phase4/fp32_repeat_benchmark.json",
-  "benchmark_sha256": "bef052736903062093dc7fa4e756bbb8059f93df09d0730620eed15cdbc919a5",
+  "benchmark_sha256": "de455404eb721b9c8646735907fd555cb2550f0cf14822231ca74243f2d0262c",
   "sources": {
     "metrics": "reports/phase4/metrics.json",
     "operating_points": "reports/phase3/operating_points.json"
