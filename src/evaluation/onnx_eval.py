@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Evaluate the torch-free detector on frozen labels and save reusable records."""
 import argparse
 import json

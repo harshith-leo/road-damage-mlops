@@ -1,0 +1,3 @@
+max_map50_95_3_drop: 0.01
+max_review_d40_recall_drop: 0.03
+max_end_to_end_p50_ms: 50.0

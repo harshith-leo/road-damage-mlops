@@ -1,0 +1,47 @@
+{
+  "local_python_tests": 54,
+  "data_free_tests": 50,
+  "data_free_deselected": 4,
+  "data_free_torch_imported": false,
+  "ruff": "passed",
+  "frontend_tests": 5,
+  "typecheck": "passed",
+  "vite_build": "passed",
+  "linux_openapi_matches_windows": true,
+  "dummy_container": {
+    "data_absent": true,
+    "non_root": true,
+    "torch_absent": true,
+    "image_bytes": 716419544,
+    "dummy_context_bytes": 218710,
+    "demo_rows": 12,
+    "health": {
+      "status": "ok",
+      "model_version": "ci-dummy-not-production"
+    },
+    "model": "ci-dummy-not-production",
+    "dashboard_status": 200
+  },
+  "real_container": {
+    "data_absent": true,
+    "review_detections": 10,
+    "non_root": true,
+    "demo_rows_before": 12,
+    "model_hash": "93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2",
+    "torch_absent": true,
+    "image_bytes": 734984551,
+    "demo_rows_after": 12,
+    "health": {
+      "status": "ok",
+      "model_version": "yolo26n-combined-s43-fp32-v1"
+    },
+    "dashboard_status": 200
+  },
+  "gate": {
+    "passed": true,
+    "stored_cpu_p50_ms": 28.2682,
+    "budget_ms": 50,
+    "review_recall": 0.5751633986928105,
+    "val_map50_95_3": 0.14540323896032478
+  }
+}

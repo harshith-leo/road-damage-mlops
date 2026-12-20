@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Explicit per-class AP and macro aggregation."""
 from statistics import mean
 

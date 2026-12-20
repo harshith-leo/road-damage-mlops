@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Typed service response contracts."""
 from typing import Literal
 from pydantic import BaseModel, model_validator

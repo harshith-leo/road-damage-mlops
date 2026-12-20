@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 param(
     [string]$Plan = "configs/phase3_plan.yaml",
     [switch]$DeferBenchmark

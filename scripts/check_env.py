@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Phase 0 smoke test: verifies CUDA, VRAM and that YOLO runs on the GPU."""
 import sys
 import time

@@ -52,9 +52,9 @@ Interactive API docs at `http://127.0.0.1:8000/docs`. Upload JPEG/PNG as multipa
 
 Export reviewed labels to an ignored directory with `.\.venv\Scripts\python.exe -m src.storage.export_reviewed --output runs/reviewed-export`. Only confirmed/relabelled detections with retained images are exported, and the summary counts skipped reviews. The exported partial labels require human verification before retraining.
 
-Input reference statistics are versioned from the full India+Japan+Czech training manifest, with country-conditioned target alerts and pooled composition diagnostics. The drift demo flagged eight synthetic corruption batches and the clean India target window stayed normal. Minimum window is 100 images. Confidence drift uses final FP32 validation predictions by serving mode and is only a proxy without labels. The follow-up found a 74.5% false-alarm rate on unmodified 100-image windows, so the current alert rule requires independent calibration before operational use. See [drift report](reports/phase6/drift_demo.md), [reference](reports/phase6/drift_reference.json), and [Phase 6 notes](docs/phases/phase-6.md).
+Input reference statistics are versioned from the full India+Japan+Czech training manifest, with India-conditioned target alerts and pooled composition diagnostics. The recalibrated detector uses 250-image windows, per-statistic validation 99th-percentile thresholds, and input agreement of at least two statistics. On 200 overlapping uncorrupted India test windows the input false-alarm rate was 0%, with confidence proxy rates of 2% balanced and 5% review. At least 90% of corrupted windows were flagged by input at the weakest tested brightness multiplier 0.9, Gaussian blur sigma 2 px and downscaling multiplier 0.9. No tested noise strength met that input reliability criterion. Confidence caught noise at standard deviation 18, blur at sigma 2 and downscaling 0.25, but no tested darkening met the confidence reliability criterion. These are finite-grid results on the held-out India dataset, with overlapping windows, and are not guarantees for future data. See [calibrated drift report](reports/phase6/drift_demo.md) and [versioned reference](reports/phase6/drift_reference.json).
 
-Run drift analysis on recent logged metadata using `.\.venv\Scripts\python.exe -m src.monitoring.report --window 256 --mode balanced`.
+Run drift analysis on recent logged metadata using `.\.venv\Scripts\python.exe -m src.monitoring.report --window 250 --mode balanced`.
 
 ## Dashboard
 
@@ -77,6 +77,18 @@ Open `http://127.0.0.1:5173`. The map uses Leaflet and OpenStreetMap attribution
 
 Regenerate typed API contracts with `.\scripts\generate_api_types.ps1`. `npm --prefix dashboard run build` generates static files in `dashboard/dist`. The default API base is same-origin, with optional `VITE_API_BASE_URL`. See [Phase 7 notes](docs/phases/phase-7.md).
 
+## CI and container
+
+The secret-free GitHub Actions workflow runs Ruff, data-free pytest, generated OpenAPI contract verification, frontend typecheck/tests/build, Docker build and the promotion gate. The CI Docker build uses a generated dummy graph with no trained weights. Local real-model and real-data tests are marked separately.
+
+The committed promotion candidate and production baseline are compared by validation three-class mAP50-95, review operating-point D40 recall, and stored CPU p50 latency. The budget is 50 ms end-to-end on the pinned laptop benchmark protocol. Run locally with:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.promotion.gate
+```
+
+Build the production artifact locally with `docker build -t road-damage:local .` while the ignored hash-pinned `models/road_damage.onnx` is present, then `docker run --rm -p 7860:7860 road-damage:local`. The non-root CPU container serves the dashboard at `http://localhost:7860/` and health at `/health`, with the public seed sandbox enabled by default. Only the graph and matching provenance are copied into the runtime, with no dataset or PyTorch. The real model will be delivered separately from the GitHub source repository when deployment is approved. See [Phase 8 notes](docs/phases/phase-8.md).
+
 ## Limitations (evaluation draft)
 
 - The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.
@@ -86,8 +98,12 @@ Regenerate typed API contracts with `.\scripts\generate_api_types.ps1`. `npm --p
 
 - A limited validation audit inspected 37 high-confidence unmatched detections. Approximately five looked like possible unannotated road damage in a non-authoritative visual estimate. Localization differences and existing-box overlap were also common. The sample is confidence-selected, so it cannot establish a dataset-wide missing-label rate. No labels were changed. [Audit summary](reports/phase3/label_audit_summary.md).
 
-- Drift is measured against a chosen reference: India-conditioned within the combined training distribution. Simple pixel statistics cannot detect semantic shifts, and confidence drift is only a proxy. Japan supplies 56% of combined training images and India supplies 29%.
+- Drift is measured against a chosen reference: India-conditioned within the combined training distribution. Simple pixel statistics cannot reliably detect semantic shifts, and confidence drift is only a proxy. Single-feature shifts may be missed by the agreement rule. Japan supplies 56% of combined training images and India supplies 29%.
 
 Evidence: [leakage audit](reports/leakage_check.md), [residual pair review](reports/residual_test_pairs.md), and [EDA](reports/eda.md).
 
 See [Phase 1 notes](docs/phases/phase-1.md) for implementation and learning notes.
+
+## License
+
+Project-authored source is available under [GNU AGPL-3.0 only](LICENSE). The project uses [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), for which [Ultralytics' licensing guidance](https://www.ultralytics.com/license) describes the AGPL-3.0 open-source route. The corresponding training, backend, frontend and build source lives in this repository. The selected model weights will be made available with corresponding source when public deployment is approved. RDD2022 images have separate licensing considerations and are excluded from the repository and image.

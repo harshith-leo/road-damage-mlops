@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+// SPDX-License-Identifier: AGPL-3.0-only
+import { useEffect, useMemo, useState } from 'react'
 import { api, type DamageClass, type Detection, type ModelInfo, type ReviewUpdate } from './api'
 import { classCodes, classLabel, filterDetections, severityColors, type Filters } from './utils'
 import { DamageMap } from './Maps'

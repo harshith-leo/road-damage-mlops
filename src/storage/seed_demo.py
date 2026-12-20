@@ -1,4 +1,5 @@
-﻿"""Seed only clearly synthetic, capped map rows. No uploaded or dataset images."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Seed only clearly synthetic, capped map rows. No uploaded or dataset images."""
 import argparse
 import json
 from pathlib import Path

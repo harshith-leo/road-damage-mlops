@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Fixed CPU export, parity and static calibration of a selected checkpoint."""
 import argparse
 import hashlib
@@ -10,7 +11,6 @@ import shutil
 import cv2
 import numpy as np
 import onnx
-import onnxruntime as ort
 from onnxruntime.quantization import CalibrationDataReader, QuantFormat, QuantType, quantize_static
 import yaml
 

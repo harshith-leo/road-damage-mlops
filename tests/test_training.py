@@ -1,4 +1,5 @@
-﻿from types import SimpleNamespace
+# SPDX-License-Identifier: AGPL-3.0-only
+from types import SimpleNamespace
 
 import pytest
 
@@ -26,7 +27,6 @@ def test_label_path():
     assert label_path(Path("images/India/example.jpg")) == Path("labels/India/example.txt")
 
 def test_training_view_does_not_require_test_files(tmp_path):
-    from pathlib import Path
     import yaml
     from src.training.data import training_view
 

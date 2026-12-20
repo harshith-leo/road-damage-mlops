@@ -1,10 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Measure visual similarity across the India holdout using perceptual hashes."""
 from pathlib import Path
 import argparse
 import json
 
 import numpy as np
-from PIL import Image
 import yaml
 
 from src.data.similarity import extract_features, similarity_edges

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 import numpy as np
 import pytest
 
@@ -11,6 +12,7 @@ def test_ap_with_image_multiplicity():
     assert np.isnan(ap_weighted(np.array([0]), np.array([1]), 0))
 
 
+@pytest.mark.training_dependency
 def test_weighted_ap_matches_expanded_detections():
     from ultralytics.utils.metrics import compute_ap
 
@@ -22,7 +24,7 @@ def test_weighted_ap_matches_expanded_detections():
     assert ap_weighted(tp, weights, 7) == pytest.approx(expected)
 
 def test_bootstrap_keeps_negatives_and_same_image_groups(tmp_path):
-    from src.evaluation.capture import save_records
+    from src.evaluation.records import save_records
     from src.evaluation.bootstrap import bootstrap
 
     records = []
@@ -43,7 +45,7 @@ def test_bootstrap_keeps_negatives_and_same_image_groups(tmp_path):
     assert np.array_equal(draws,again,equal_nan=True)
 
 def test_record_manifest_includes_empty_images(tmp_path):
-    from src.evaluation.capture import verify_manifest_records
+    from src.evaluation.records import verify_manifest_records
     records=tmp_path/"records.npz"
     manifest=tmp_path/"manifest.txt"
     np.savez(records,names=np.array(["a.jpg","b.jpg"]))

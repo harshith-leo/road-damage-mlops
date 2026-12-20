@@ -1,4 +1,5 @@
-﻿import React from 'react'
+// SPDX-License-Identifier: AGPL-3.0-only
+import React from 'react'
 import { createRoot } from 'react-dom/client'
 import 'leaflet/dist/leaflet.css'
 import './styles.css'

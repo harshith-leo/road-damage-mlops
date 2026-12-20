@@ -1,5 +1,6 @@
-﻿import numpy as np
-from src.evaluation.potholes import match_potholes, counts_at
+# SPDX-License-Identifier: AGPL-3.0-only
+import numpy as np
+from src.evaluation.potholes import counts_at
 
 
 def test_pothole_matching_one_to_one_and_threshold():

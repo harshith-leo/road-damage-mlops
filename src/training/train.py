@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Validation-selected YOLO baseline with manual MLflow tracking."""
 import argparse
 from hashlib import sha256

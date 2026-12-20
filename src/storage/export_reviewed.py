@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Export human-reviewed boxes only when the corresponding upload was retained."""
 import argparse
 import json

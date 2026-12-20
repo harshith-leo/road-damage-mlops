@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Upload decoding, EXIF location and transparent severity rules."""
 import io
 import math

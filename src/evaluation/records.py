@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Portable per-image detection records."""
 from pathlib import Path
 import numpy as np

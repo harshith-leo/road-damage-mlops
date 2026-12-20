@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Local contact sheets of high-confidence unmatched validation detections."""
 import argparse
 import json

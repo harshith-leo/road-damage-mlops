@@ -1,4 +1,5 @@
-﻿param([int]$QueuePid)
+# SPDX-License-Identifier: AGPL-3.0-only
+param([int]$QueuePid)
 $ErrorActionPreference = "Stop"
 if ($QueuePid -gt 0) {
     $queue = Get-Process -Id $QueuePid -ErrorAction SilentlyContinue

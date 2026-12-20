@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Render the experiment results without performing any additional inference."""
 from pathlib import Path
 import json

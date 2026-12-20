@@ -1,4 +1,5 @@
-﻿"""Render the data audit as Markdown from saved measurements."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Render the data audit as Markdown from saved measurements."""
 import json
 from pathlib import Path
 

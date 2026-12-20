@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model_version": "yolo26n-combined-s43-fp32-v1",
+  "onnx_sha256": "93e5882bd5e6160fa132d7651fd93aebe4c32f0ec8e9e9c7589c48292f1932d2",
+  "dataset_tag": "phase-1-leakage-checked",
+  "dvc_hash": "5b4e500eb9090b06485eae772b570d81.dir",
+  "mlflow_run_id": "0dd45e381f394e76847b2c10ac68fe1b",
+  "validation_manifest_sha256": "a06a3ea10143ed3358a830149e3f0f3f49b1860f5f91e1738adedb8e082e84ca",
+  "evaluation_protocol": {
+    "split": "India validation",
+    "imgsz": 640,
+    "confidence_floor": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300
+  },
+  "validation": {
+    "map50_4": 0.27027001811310347,
+    "map50_95_4": 0.1097546458326295,
+    "map50_3": 0.3535128850472953,
+    "map50_95_3": 0.14540323896032478
+  },
+  "review_d40_recall": 0.5751633986928104,
+  "benchmark_report": "reports/phase4/fp32_repeat_benchmark.json",
+  "benchmark_sha256": "bef052736903062093dc7fa4e756bbb8059f93df09d0730620eed15cdbc919a5",
+  "sources": {
+    "metrics": "reports/phase4/metrics.json",
+    "operating_points": "reports/phase3/operating_points.json"
+  }
+}

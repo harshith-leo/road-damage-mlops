@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Validation-only family selection from aligned cluster-bootstrap draws."""
 from pathlib import Path
 from statistics import mean

@@ -1,4 +1,5 @@
-﻿"""Validate the chosen PyTorch checkpoint on the exact fixed-shape CPU input."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Validate the chosen PyTorch checkpoint on the exact fixed-shape CPU input."""
 import json
 from pathlib import Path
 

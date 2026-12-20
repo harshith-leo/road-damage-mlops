@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Final comparison: capture validation, select, then evaluate test once."""
 import argparse
 import json

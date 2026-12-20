@@ -1,4 +1,5 @@
-﻿"""Small single-process fixed-window limits for unauthenticated demo writes/inference."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Small single-process fixed-window limits for unauthenticated demo writes/inference."""
 from threading import Lock
 from time import monotonic
 from fastapi.responses import JSONResponse

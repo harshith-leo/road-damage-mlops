@@ -1,4 +1,5 @@
-﻿"""Image-cluster bootstrap of macro AP using fixed per-image matching results."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Image-cluster bootstrap of macro AP using fixed per-image matching results."""
 from pathlib import Path
 import json
 

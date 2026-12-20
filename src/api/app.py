@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """CPU-only prediction service. Start from the repository root with uvicorn."""
 from contextlib import asynccontextmanager
 import hashlib
@@ -10,6 +11,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFi
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 import yaml
 
 from src.api.rate_limit import DemoRateLimit
@@ -173,6 +175,9 @@ def create_app(config_root=ROOT / "configs", detector_factory=OnnxDetector):
             raise HTTPException(404, "Detection not found")
         return result
 
+    static = ROOT / "dashboard/dist"
+    if static.is_dir():
+        app.mount("/", StaticFiles(directory=static, html=True), name="dashboard")
     return app
 
 

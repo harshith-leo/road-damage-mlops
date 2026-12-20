@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Extract selected countries from the RDD2022 archive (a zip containing per-country zips)."""
 import zipfile
 from pathlib import Path

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """CPU-only raw YOLO detector with letterbox and external class-aware NMS."""
 from pathlib import Path
 

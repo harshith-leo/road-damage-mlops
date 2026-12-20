@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Capture image-level detections and match matrices during one validation pass."""
 from pathlib import Path
 
@@ -5,7 +6,7 @@ import numpy as np
 from ultralytics.models.yolo.detect import DetectionValidator
 from ultralytics.utils import ops
 
-from src.evaluation.records import save_records, read_records, verify_manifest_records
+from src.evaluation.records import save_records, read_records as read_records, verify_manifest_records as verify_manifest_records
 
 
 class CaptureValidator(DetectionValidator):

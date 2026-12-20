@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Fit operating points on saved validation records and replay them on test."""
 import argparse
 import json

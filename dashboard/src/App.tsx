@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react'
+// SPDX-License-Identifier: AGPL-3.0-only
+import { useEffect, useState } from 'react'
 import { api, type ModelInfo } from './api'
 import MapPage from './MapPage'
 import UploadPage from './UploadPage'

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """SQLite prediction and review metadata, with opt-in content-addressed retention."""
 from contextlib import contextmanager
 from datetime import datetime, timezone

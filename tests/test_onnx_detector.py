@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 import numpy as np
 
 from src.inference.onnx_detector import decode, letterbox

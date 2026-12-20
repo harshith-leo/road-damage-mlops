@@ -1,4 +1,5 @@
-﻿"""Dataset views keep Ultralytics cache files outside the DVC snapshot."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Dataset views keep Ultralytics cache files outside the DVC snapshot."""
 from collections import Counter
 from pathlib import Path
 from shutil import copyfile

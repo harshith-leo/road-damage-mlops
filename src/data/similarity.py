@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Content-based grouping for road image splits."""
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor

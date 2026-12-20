@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Finish CPU artifacts after the Phase 3 training/evaluation queue has exited."""
 import json
 from pathlib import Path

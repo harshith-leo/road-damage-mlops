@@ -1,6 +1,6 @@
-﻿"""D40 operating-point analysis from a single captured validation pass per size."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""D40 operating-point analysis from a single captured validation pass per size."""
 from collections import Counter
-from pathlib import Path
 import random
 
 import numpy as np

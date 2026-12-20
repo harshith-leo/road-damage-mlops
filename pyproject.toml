@@ -1,0 +1,14 @@
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["runs", "dashboard", "data", "models"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "real_model: requires the local trained ONNX model",
+    "real_data: checks the locally prepared RDD2022 manifests",
+    "training_dependency: optional upstream Ultralytics parity check requiring training dependencies",
+]

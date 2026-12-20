@@ -1,4 +1,5 @@
-﻿"""Evaluate the Phase 2 checkpoint on validation only and audit pothole errors."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Evaluate the Phase 2 checkpoint on validation only and audit pothole errors."""
 import argparse
 import json
 import os

@@ -1,8 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 import hashlib
 from io import BytesIO
 from pathlib import Path
 
-import numpy as np
 from PIL import Image
 from fastapi.testclient import TestClient
 import pytest
@@ -10,17 +10,8 @@ import yaml
 
 from src.api.app import create_app
 from src.api.images import exif_location, severity_for
-from src.inference.onnx_detector import OnnxDetector
+from src.inference.dummy import make_dummy
 
-
-class FakeDetector(OnnxDetector):
-    def __init__(self, path, config):
-        self.config = config
-
-    def predict(self, image, *, mode=None, confidence=None):
-        threshold = self.thresholds(mode, confidence)["D40"]
-        rows = [[10, 10, 30, 30, .7, 3], [2, 2, 8, 8, .1, 3]]
-        return np.array([row for row in rows if row[4] >= threshold], dtype=np.float32).reshape(-1, 6)
 
 
 def jpeg():
@@ -35,13 +26,10 @@ def service_config(tmp_path):
         if file.name in {"api.yaml", "model.yaml", "inference.yaml"}:
             (tmp_path / file.name).write_bytes(file.read_bytes())
     model = tmp_path / "fixture.onnx"
-    model.write_bytes(b"test fixture only")
+    make_dummy(model, tmp_path / "model.yaml")
     inference = yaml.safe_load((tmp_path / "inference.yaml").read_text())
     inference["model_path"] = str(model)
     (tmp_path / "inference.yaml").write_text(yaml.safe_dump(inference))
-    metadata = yaml.safe_load((tmp_path / "model.yaml").read_text())
-    metadata["onnx_sha256"] = hashlib.sha256(model.read_bytes()).hexdigest()
-    (tmp_path / "model.yaml").write_text(yaml.safe_dump(metadata))
     api = yaml.safe_load((tmp_path / "api.yaml").read_text())
     api["database_path"] = str(tmp_path / "predictions.db")
     api["demo_database_path"] = str(tmp_path / "demo.db")
@@ -55,7 +43,7 @@ def service_config(tmp_path):
 
 @pytest.fixture
 def client(service_config):
-    with TestClient(create_app(service_config, FakeDetector)) as client:
+    with TestClient(create_app(service_config)) as client:
         yield client
 
 
@@ -138,8 +126,8 @@ def test_exif_fallback_and_form_precedence(client):
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["image_size"] == {"width": 80, "height": 100}
-    assert body["detections"][0]["box_normalized"]["x1"] == pytest.approx(10 / 80)
-    assert body["detections"][0]["box_normalized"]["y1"] == pytest.approx(10 / 100)
+    assert body["detections"][0]["box_normalized"]["x1"] == pytest.approx(0 / 80, abs=1e-6)
+    assert body["detections"][0]["box_normalized"]["y1"] == pytest.approx(20 / 100)
     assert body["location"] == {"latitude":19.5, "longitude":72.75, "source":"exif"}
     assert upload(client, payload=payload, data={"lat":"0", "lon":"0"}).json()["location"]["source"] == "form"
     assert upload(client).json()["location"] is None
@@ -177,12 +165,12 @@ def test_opt_in_review_export_and_public_demo(service_config):
     from src.storage.reset_demo import reset_demo
     path = service_config / "api.yaml"
     config = yaml.safe_load(path.read_text())
-    with TestClient(create_app(service_config, FakeDetector)) as client:
+    with TestClient(create_app(service_config)) as client:
         first = upload(client).json()["detections"][0]["id"]
         assert client.patch(f"/detections/{first}/review", json={"status":"confirmed"}).status_code == 200
     config["retain_images"] = True
     path.write_text(yaml.safe_dump(config))
-    with TestClient(create_app(service_config, FakeDetector)) as client:
+    with TestClient(create_app(service_config)) as client:
         rows = upload(client, "/predict?mode=review").json()["detections"]
         assert client.patch(f"/detections/{rows[0]['id']}/review", json={"status":"relabelled", "reviewed_class":"D20"}).status_code == 200
         assert client.patch(f"/detections/{rows[1]['id']}/review", json={"status":"rejected"}).status_code == 200
@@ -205,7 +193,7 @@ def test_opt_in_review_export_and_public_demo(service_config):
     assert seed(demo_store, config["demo_max_rows"]) == 12
     with pytest.raises(ValueError):
         seed(demo_store, 5)
-    with TestClient(create_app(service_config, FakeDetector)) as client:
+    with TestClient(create_app(service_config)) as client:
         result = upload(client, data={"lat":"19.1", "lon":"72.9"}).json()
         assert result["location"]["latitude"] == 19.1
         detection = result["detections"][0]["id"]
@@ -242,7 +230,7 @@ def test_demo_rate_limit_and_legacy_rows(service_config):
     config = yaml.safe_load(path.read_text())
     config["database_path"], original = config["demo_database_path"], config["database_path"]
     path.write_text(yaml.safe_dump(config))
-    with TestClient(create_app(service_config, FakeDetector)) as client:
+    with TestClient(create_app(service_config)) as client:
         legacy_id = upload(client, data={"lat":"19.1","lon":"72.9"}).json()["detections"][0]["id"]
     config["database_path"] = original
     config["public_demo"] = True
@@ -250,10 +238,21 @@ def test_demo_rate_limit_and_legacy_rows(service_config):
     config["demo_rate_limits"]["review"]["per_client"] = 2
     path.write_text(yaml.safe_dump(config))
     seed(Store(config["demo_database_path"]), 100)
-    with TestClient(create_app(service_config, FakeDetector)) as client:
+    with TestClient(create_app(service_config)) as client:
         assert client.get("/detections").json()["total"] == 12
         assert upload(client).status_code == 200
         assert upload(client).status_code == 429
         assert client.patch(f"/detections/{legacy_id}/review",json={"status":"confirmed"}).status_code == 404
         assert client.patch("/detections/demo-detection-1/review",json={"status":"confirmed"}).status_code == 200
         assert client.patch("/detections/demo-detection-1/review",json={"status":"rejected"}).status_code == 429
+
+
+@pytest.mark.real_model
+@pytest.mark.skipif(not Path("models/road_damage.onnx").exists(), reason="local real model absent")
+def test_real_model_cpu_contract(service_config):
+    for name in ("model.yaml", "inference.yaml"):
+        (service_config/name).write_bytes((Path("configs")/name).read_bytes())
+    with TestClient(create_app(service_config)) as client:
+        response=upload(client)
+        assert response.status_code==200
+        assert response.json()["model_version"]==client.get("/model-info").json()["model_version"]

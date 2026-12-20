@@ -1,0 +1,82 @@
+name: CI and promotion gate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - run: python -m pip install -r requirements-ci.txt
+      - run: python -m ruff check src scripts tests
+      - run: python -m pytest -m "not real_model and not real_data and not training_dependency" -q
+      - run: python -m src.promotion.gate
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: python -m pip install -r requirements.txt
+      - run: npm --prefix dashboard ci
+      - name: Check generated OpenAPI contract
+        shell: pwsh
+        run: |
+          python -c "import json; from pathlib import Path; from src.api.app import app; Path('dashboard/openapi.json').write_text(json.dumps(app.openapi(), indent=2), encoding='utf-8')"
+          if ($LASTEXITCODE -ne 0) { throw 'Schema generation failed' }
+          npm --prefix dashboard run generate:api
+          if ($LASTEXITCODE -ne 0) { throw 'Type generation failed' }
+          git diff --exit-code -- dashboard/openapi.json dashboard/src/api.generated.ts
+      - run: npm --prefix dashboard run typecheck
+      - run: npm --prefix dashboard run test
+      - run: npm --prefix dashboard run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install onnx==1.23.2 numpy==2.4.6 PyYAML==6.0.4
+      - run: python -m src.inference.dummy --output models/ci_dummy.onnx --metadata models/ci_dummy.yaml
+      - run: docker build --build-arg MODEL_ARTIFACT=models/ci_dummy.onnx --build-arg MODEL_METADATA=models/ci_dummy.yaml -t road-damage-ci:local .
+      - name: Smoke-test CPU container
+        shell: pwsh
+        run: |
+          docker run -d --name road-damage-ci -p 127.0.0.1:7860:7860 road-damage-ci:local
+          if ($LASTEXITCODE -ne 0) { throw 'Container start failed' }
+          try {
+            $healthy = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              try { $health = Invoke-RestMethod http://127.0.0.1:7860/health -TimeoutSec 2; if ($health.status -eq 'ok') { $healthy = $true; break } } catch { Start-Sleep -Seconds 2 }
+            }
+            if (-not $healthy) { throw 'Container health check failed' }
+            $info = Invoke-RestMethod http://127.0.0.1:7860/model-info
+            if ($info.model_version -ne 'ci-dummy-not-production') { throw 'Unexpected model' }
+            $html = Invoke-WebRequest http://127.0.0.1:7860/ -UseBasicParsing
+            if ($html.StatusCode -ne 200 -or $html.Content -notmatch 'Road damage monitoring') { throw 'Dashboard unavailable' }
+            docker exec road-damage-ci python -c "import importlib.util,os; assert os.getuid()!=0; assert importlib.util.find_spec('torch') is None"
+            if ($LASTEXITCODE -ne 0) { throw 'Runtime safety check failed' }
+          } finally {
+            docker logs road-damage-ci
+            docker rm -f road-damage-ci
+          }

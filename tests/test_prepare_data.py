@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 from pathlib import Path
 
 import pytest
@@ -32,6 +33,7 @@ def test_block_split_disjoint_and_reproducible():
     assert not groups[1] & groups[2]
     assert sum(map(len, first.values())) == len(samples)
 
+@pytest.mark.real_data
 def test_prepared_manifests_share_holdout():
     root = Path("data/prepared")
     if not (root / "combined_test.txt").is_file():
@@ -90,6 +92,7 @@ def test_similarity_components_are_transitive_and_reproducible():
     assert set(membership) == set(range(20))
 
 
+@pytest.mark.real_data
 def test_prepared_similarity_groups_disjoint_and_reproducible():
     import json
     import yaml

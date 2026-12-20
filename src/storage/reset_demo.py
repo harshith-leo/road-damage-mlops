@@ -1,4 +1,5 @@
-﻿"""Reset only the separate public-demo SQLite database."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Reset only the separate public-demo SQLite database."""
 from pathlib import Path
 import yaml
 from src.storage.store import Store

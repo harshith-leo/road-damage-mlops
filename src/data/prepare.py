@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Audit RDD2022 and prepare deterministic YOLO datasets."""
 from collections import Counter, defaultdict
 from dataclasses import dataclass
