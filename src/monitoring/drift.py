@@ -1,4 +1,4 @@
-﻿"""Versioned histogram references and drift scores, with no image dependencies in artifacts."""
+"""Versioned histogram references and drift scores, with no image dependencies in artifacts."""
 import numpy as np
 
 
@@ -22,9 +22,17 @@ def psi(reference, values, smoothing):
     return float(np.sum((q - p) * np.log(q / p)))
 
 
+def calibrated_reference(reference, scores, percentile=99):
+    """Freeze feature thresholds from clean windows, without changing their histograms."""
+    return {name: {**baseline, "alert_threshold": float(np.percentile(scores[name], percentile))}
+            for name, baseline in reference.items()}
+
+
 def compare(reference, observations, config, image_count):
     if image_count < config["min_window_images"]:
         return {"status": "insufficient data", "images": image_count, "features": {}}
+    if config.get("window_images") and image_count != config["window_images"]:
+        raise ValueError("Drift thresholds require the calibrated window size")
     features = {}
     for name, baseline in reference.items():
         values = observations[name]
@@ -33,6 +41,7 @@ def compare(reference, observations, config, image_count):
             continue
         score = psi(baseline, values, config["psi_smoothing"])
         threshold = baseline.get("alert_threshold", config["psi_threshold"])
-        features[name] = {"psi": score, "threshold": threshold, "flagged": score >= threshold, "observations": len(values)}
-    flagged = any(row.get("flagged", False) for row in features.values())
-    return {"status": "shifted" if flagged else "normal", "images": image_count, "features": features}
+        features[name] = {"psi": score, "threshold": threshold, "flagged": score > threshold if config.get("strict_threshold") else score >= threshold, "observations": len(values)}
+    required = config.get("required_flags", 1)
+    flagged = sum(row.get("flagged", False) for row in features.values()) >= required
+    return {"status": "shifted" if flagged else "normal", "images": image_count, "features": features, "required_flags": required}
