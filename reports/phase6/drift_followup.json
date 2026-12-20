@@ -1,0 +1,6934 @@
+{
+  "windows": 110,
+  "window_size": 100,
+  "repeats": 10,
+  "images": 1156,
+  "input_flagged": 82,
+  "confidence_flagged": 41,
+  "thresholds": {
+    "width": 0.25,
+    "height": 0.25,
+    "brightness": 0.2685867257992287,
+    "contrast": 0.25,
+    "blur": 0.25
+  },
+  "confidence_threshold": 0.25,
+  "strength_grid": {
+    "darkening": [
+      {
+        "strength": 0.95,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.19630465911627323,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.39139506977200433,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.1193019309458437,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.9,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.8313036483829697,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.801946334870046,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.19508074017243332,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.8,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 2.5600794373254763,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 2.0536215803202262,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.4556026095583292,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.7,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 4.497831469725793,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 3.370263711052054,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 1.0676565712534163,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.55,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 5.505686004398446,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 6.162765131850255,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 2.522280281466004,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      }
+    ],
+    "blur": [
+      {
+        "strength": 0.25,
+        "status": "normal",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.15637818894825786,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.04021953253513977,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.5,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.1742439386996502,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 1.5855304031997064,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 1,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.19135183726009977,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 5.511300597467295,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 1.5,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.20249613420673074,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 5.653181915587066,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 2,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.206418130812145,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 8.184700681201901,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      }
+    ],
+    "noise": [
+      {
+        "strength": 2,
+        "status": "normal",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04009016329268574,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.14923001619493353,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.042621873272714834,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 5,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.041914398737518996,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.14603985591456314,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 1.2334290411205107,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 10,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.042603100668945106,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.1400653134346314,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 5.014893538208341,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 15,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.03925460917462979,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.13509561908346707,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 5.605139067055638,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 18,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "height": {
+            "psi": 0.011264605836107847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.034802058950573,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.13930138275885798,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 8.743264980560973,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      }
+    ],
+    "downscaling": [
+      {
+        "strength": 0.95,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "height": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.1742439386996502,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 1.2370900625437409,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.9,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "height": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.1742439386996502,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.8663734927936291,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.8,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "height": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.1742439386996502,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.4875569859808193,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.65,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "height": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04671271751238969,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.17447655812954316,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.19495746363398844,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          }
+        }
+      },
+      {
+        "strength": 0.5,
+        "status": "shifted",
+        "images": 256,
+        "features": {
+          "width": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "height": {
+            "psi": 15.48199312209855,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 256
+          },
+          "brightness": {
+            "psi": 0.04882338608736629,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 256
+          },
+          "contrast": {
+            "psi": 0.17526280869204658,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          },
+          "blur": {
+            "psi": 0.20167880938489527,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 256
+          }
+        }
+      }
+    ]
+  },
+  "weakest_flagged": {
+    "darkening": 0.95,
+    "blur": 0.5,
+    "noise": 5,
+    "downscaling": 0.95
+  },
+  "normal_windows": [
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11836369129020062,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.35823210713329845,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1271880667919108,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.22682501668403904,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 59
+          },
+          "detections_per_image": {
+            "psi": 0.08288626005399688,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17752925845305256,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.623970691892568,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11451628684627052,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2117487780176478,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 67
+          },
+          "detections_per_image": {
+            "psi": 0.0744057387517038,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.06565077473160817,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2788767781092791,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.05210419205278741,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.10466094076707425,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 84
+          },
+          "detections_per_image": {
+            "psi": 0.09817297859580999,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12392739352691372,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2929074601038574,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07501877735060733,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.13525484179303093,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 62
+          },
+          "detections_per_image": {
+            "psi": 0.05258578107375461,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0792363636514512,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.32623892525780684,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07554504550388415,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.16246895881353826,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 52
+          },
+          "detections_per_image": {
+            "psi": 0.04352374343257777,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.16466136530527667,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.448313345546746,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.0979254331402985,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.08550506249412741,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 80
+          },
+          "detections_per_image": {
+            "psi": 0.028299338529710803,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1773079936679009,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3679004209342525,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.15640620802598296,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.11258220802639882,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 66
+          },
+          "detections_per_image": {
+            "psi": 0.02007995253843855,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.19236821394158027,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.378734971852621,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14470980296592947,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.4316922376625202,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.08418986456218258,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0997355933350532,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2333654839444012,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11782978331248847,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2905645237332447,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 67
+          },
+          "detections_per_image": {
+            "psi": 0.01587373696790876,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10767485488209891,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.21788153658945225,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09888356157672464,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.214142860379894,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 63
+          },
+          "detections_per_image": {
+            "psi": 0.017262413913123074,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.07595354215876134,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.13805258313649377,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1709905598943431,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.07279192799805649,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.02377153431225043,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11695893930180508,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.23522064112024293,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1514792705038831,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.16888975234611442,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 50
+          },
+          "detections_per_image": {
+            "psi": 0.058371675404794106,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.227990677819046,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4188416884046952,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.13564406076182087,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.09992708807358865,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 67
+          },
+          "detections_per_image": {
+            "psi": 0.015715762343756053,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11854632435021907,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.5179464621859126,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.05523366229992888,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2202321299041106,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 76
+          },
+          "detections_per_image": {
+            "psi": 0.02292155778222707,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1789583010457626,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.29278370375781104,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.16149355762535175,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.4909300079844474,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 62
+          },
+          "detections_per_image": {
+            "psi": 0.11029114793477361,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10574989769617003,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4171584437261297,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08704204020552027,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.16634382347067714,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 62
+          },
+          "detections_per_image": {
+            "psi": 0.015715762343756053,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.07112455633642782,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2803090149663005,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09636663971641396,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.10734935781419921,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 58
+          },
+          "detections_per_image": {
+            "psi": 0.026141997916125967,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09309057291149035,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.1995221300026193,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07300977149100503,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3410185478263025,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 82
+          },
+          "detections_per_image": {
+            "psi": 0.04534848768451487,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.22933726664760562,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.28062442857551245,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14242861044781793,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.13843438942383235,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 55
+          },
+          "detections_per_image": {
+            "psi": 0.06251115873419844,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.08590144228918799,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3306207461433413,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1507263594444768,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.25960032728908405,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 80
+          },
+          "detections_per_image": {
+            "psi": 0.08215109430358383,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11939166958776551,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3446624746484656,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.15506800340069132,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.19329081776887444,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 60
+          },
+          "detections_per_image": {
+            "psi": 0.01966972247860009,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11619345125669343,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.25872623089314994,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09896058218127836,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.12577120708673029,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 72
+          },
+          "detections_per_image": {
+            "psi": 0.05601422370064177,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.2507598510157513,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4059832420036638,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11970393943190877,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2489862019812496,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 40
+          },
+          "detections_per_image": {
+            "psi": 0.07262945562883312,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09036571948702674,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3487889289940773,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14579980292461112,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.22317227625524483,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 78
+          },
+          "detections_per_image": {
+            "psi": 0.02212385682855454,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.07684650426752397,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.45353605936082275,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09575604551525643,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.16370698600463895,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 75
+          },
+          "detections_per_image": {
+            "psi": 0.04450297195626291,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11537780406128166,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4423704999307632,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.20532167508270233,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.42838980909865315,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 78
+          },
+          "detections_per_image": {
+            "psi": 0.026093258962561795,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.14021038795776528,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.38417234465697697,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.10035799346148445,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.06953860910113649,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 61
+          },
+          "detections_per_image": {
+            "psi": 0.05608696458369568,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.20796054041832224,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.28729448553229386,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.05544259237328125,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2783137222316328,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 66
+          },
+          "detections_per_image": {
+            "psi": 0.07537353402218992,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12811079880916693,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.38307964603373185,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.18993651763528469,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3329105636967615,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 65
+          },
+          "detections_per_image": {
+            "psi": 0.03050205595066966,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.055942585148650276,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.19051715946125075,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.10454395290150753,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2685782874807127,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 55
+          },
+          "detections_per_image": {
+            "psi": 0.024923151053038377,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.16894443397718356,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4031428641208561,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.06466172759098135,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.19997587233122094,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 99
+          },
+          "detections_per_image": {
+            "psi": 0.07732227785082207,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.20630135515227557,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.20276701409947634,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08519213640425019,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.18622741959001402,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 61
+          },
+          "detections_per_image": {
+            "psi": 0.03048144278390018,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12315973439985191,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.28444690997315614,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14917262428521774,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2033167469463831,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 68
+          },
+          "detections_per_image": {
+            "psi": 0.04353636698862499,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10646870214792284,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2529957290209713,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.10425068215817872,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.15494379450748205,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 61
+          },
+          "detections_per_image": {
+            "psi": 0.023617140647357628,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10773732698999262,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3345981880099978,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11836479610118028,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.19501996728225776,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 64
+          },
+          "detections_per_image": {
+            "psi": 0.01587373696790876,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09166375522546709,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.365682214080499,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11814294886992109,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.33407384063940554,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 68
+          },
+          "detections_per_image": {
+            "psi": 0.060227577735139703,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10292957998649262,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3054554937932922,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.21026723508325468,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.5271514372571361,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 58
+          },
+          "detections_per_image": {
+            "psi": 0.03480624287365012,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12583676883928255,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.26652169058696046,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11120391367051137,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.20963616392876475,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 97
+          },
+          "detections_per_image": {
+            "psi": 0.09711176368492791,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17896396161752215,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.5552092337568778,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.2023062937059011,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.36268692174625566,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 59
+          },
+          "detections_per_image": {
+            "psi": 0.026941112529790062,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.08885143417138551,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2204829512658639,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.3214332490426492,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.5697725844575092,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 53
+          },
+          "detections_per_image": {
+            "psi": 0.06839823947340593,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.056978815570935065,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3094912836677704,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.13644565774085143,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.35012777327775046,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 67
+          },
+          "detections_per_image": {
+            "psi": 0.05811502333543585,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.20902706841203725,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.40582258686775347,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.13315304326486774,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.051531512417758385,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 72
+          },
+          "detections_per_image": {
+            "psi": 0.022124936507909157,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1916793808422427,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3286427462906284,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09355100546328197,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.13914787880735133,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 57
+          },
+          "detections_per_image": {
+            "psi": 0.035367857055617444,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.08945414140479209,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.1292482499314955,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.16648111888803796,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.30364019089729677,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 70
+          },
+          "detections_per_image": {
+            "psi": 0.01673479222164979,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10805518939220671,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.39755884727993795,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11383857926285292,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1080773742305753,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 66
+          },
+          "detections_per_image": {
+            "psi": 0.050370437987389265,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1073671425114199,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.18088273358936519,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07816515036471293,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.20687554648725628,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 81
+          },
+          "detections_per_image": {
+            "psi": 0.04648832734932612,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.14160195350624175,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.30863489249232795,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1278973090609282,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.14085225103840962,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.029485788347081696,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0867969329975067,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.23839541727010444,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.15936064165706154,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.14712184543864323,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 49
+          },
+          "detections_per_image": {
+            "psi": 0.04274255366291573,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09993003793716017,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.30456968141328683,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08415247480533361,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.11376289288151296,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 72
+          },
+          "detections_per_image": {
+            "psi": 0.0339747911475641,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10105369982577277,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.25246143035216023,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.17803772967019824,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.15038642931772522,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 56
+          },
+          "detections_per_image": {
+            "psi": 0.07537353402218992,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0959941775789896,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.1230193461383061,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.15171584827509688,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.25708262913079477,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 47
+          },
+          "detections_per_image": {
+            "psi": 0.03827368357470454,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1743343077755284,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3053568207111104,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07959159200676877,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.20329306248470377,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 63
+          },
+          "detections_per_image": {
+            "psi": 0.018835165292797447,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17835984524558876,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2203663504275181,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.0904804400769206,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.18301051344650127,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "detections_per_image": {
+            "psi": 0.10332767191064204,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.3349421862335785,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.27043768883179864,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14774167192960874,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.19335467824776348,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 73
+          },
+          "detections_per_image": {
+            "psi": 0.020713902215862605,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.15412369310556212,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.5893297238331965,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08985629178860488,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3379738196645258,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 66
+          },
+          "detections_per_image": {
+            "psi": 0.02377153431225043,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0703703886130299,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.23968020325527406,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.24579730465669436,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.47159242172490334,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 72
+          },
+          "detections_per_image": {
+            "psi": 0.058800424813898106,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10756899369882274,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.32022577649617007,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11159523227444702,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1749760592004723,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 60
+          },
+          "detections_per_image": {
+            "psi": 0.017146959849978525,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11398743079133235,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4867540528773739,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08148302632978155,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.49841864049444884,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 59
+          },
+          "detections_per_image": {
+            "psi": 0.08376487224833076,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.08148302632978155,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.22457129179836813,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09846623437065137,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.12635197454469063,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 84
+          },
+          "detections_per_image": {
+            "psi": 0.03196979536768434,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.16902634823616602,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.21371971396019473,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.0971329849482579,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.17031358649998085,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 81
+          },
+          "detections_per_image": {
+            "psi": 0.03196979536768434,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0826445820644612,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.23670525940694423,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14894819020529945,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.11524098776809918,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 78
+          },
+          "detections_per_image": {
+            "psi": 0.08152352637713631,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1680196867543984,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3546552210280265,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1741298250067891,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.23478783970565467,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 68
+          },
+          "detections_per_image": {
+            "psi": 0.08140328997998615,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11371498989965,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3463867613755,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07596201952480322,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.09428802795681995,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 56
+          },
+          "detections_per_image": {
+            "psi": 0.018835165292797447,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10748102716726422,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.17657689866076473,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.04719866614851536,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1879951629519993,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 48
+          },
+          "detections_per_image": {
+            "psi": 0.054026895491979234,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17197347680819902,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.39433541391377036,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09369558837532206,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2665259581533029,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 54
+          },
+          "detections_per_image": {
+            "psi": 0.05573148129556383,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.2910110271563467,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.24539697198580723,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11666188147783799,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.22991705999003126,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 82
+          },
+          "detections_per_image": {
+            "psi": 0.02353020671593946,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.19799276892145362,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.6267345360445334,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.19120171332296318,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.17900241229839323,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.06408709608120054,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.18011829383845257,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2577937694163825,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07092741168435664,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1151785707879263,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 87
+          },
+          "detections_per_image": {
+            "psi": 0.05683016516591426,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.11272570525113297,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3103995271647338,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09176638911963576,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.18048219925771966,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.03256494771442347,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.14657150689270856,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.14089580097541093,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.0807112311846548,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.37518031567282484,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 73
+          },
+          "detections_per_image": {
+            "psi": 0.05601422370064177,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.13797845744381596,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.35996383408629634,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.0834549625059783,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.4579022976817102,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 51
+          },
+          "detections_per_image": {
+            "psi": 0.05236965112952742,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.18923794494410517,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.16712215235018937,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09276955818647634,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.09200459317145654,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 60
+          },
+          "detections_per_image": {
+            "psi": 0.029689911564782526,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17993173601878282,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3722378952378438,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1646912850527288,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.14025392842169335,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 78
+          },
+          "detections_per_image": {
+            "psi": 0.04503316108487823,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.16796171747540517,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2537617727850064,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.12938053810692224,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.21357621780933014,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 71
+          },
+          "detections_per_image": {
+            "psi": 0.11092043246631099,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1516332459924483,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2794964639343194,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.0957238286344406,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.24635455615389995,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 44
+          },
+          "detections_per_image": {
+            "psi": 0.09617312006360747,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09917165585995007,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3937334321538236,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11289867014835779,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2785180786194131,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 64
+          },
+          "detections_per_image": {
+            "psi": 0.04878013196036715,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.13317102972626485,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.36655075227612993,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09747585236917812,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.22598840604683618,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 74
+          },
+          "detections_per_image": {
+            "psi": 0.03767346022850885,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.05201466893511948,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.47503378535885843,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.13337739310591915,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.12203175789716597,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 48
+          },
+          "detections_per_image": {
+            "psi": 0.03827368357470454,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.13233145021571774,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2491974292957551,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1837101191310869,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2962132540935619,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 74
+          },
+          "detections_per_image": {
+            "psi": 0.047513522264312553,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.20377350166337246,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.20533233812092244,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.10295577336037115,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.06491075160314157,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 62
+          },
+          "detections_per_image": {
+            "psi": 0.02377153431225043,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.3727137547122518,
+            "threshold": 0.2685867257992287,
+            "flagged": true,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.131911368143599,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.17161490246129496,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3443705479082953,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 65
+          },
+          "detections_per_image": {
+            "psi": 0.04733235249931632,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.06260836256286251,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.29761358710417457,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11483668483930935,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.038925978071741286,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 79
+          },
+          "detections_per_image": {
+            "psi": 0.04648832734932612,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17306916988530785,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.7424996163531123,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1699968125788457,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.4185820746547067,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 66
+          },
+          "detections_per_image": {
+            "psi": 0.08256323139018772,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09074583964927761,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3043636232136619,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07942140545170923,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.07521283718213098,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 75
+          },
+          "detections_per_image": {
+            "psi": 0.022709437852212876,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.06056919015615202,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2904199086400695,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14046348606734022,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.30107300584928687,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 79
+          },
+          "detections_per_image": {
+            "psi": 0.04353636698862499,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.15551097582569906,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.16536637891431594,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.12674245770475281,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.13293535706576073,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 68
+          },
+          "detections_per_image": {
+            "psi": 0.0161038769421056,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.08750207312053891,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.33449195072928395,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.06354859432783969,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.39835945937240747,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 74
+          },
+          "detections_per_image": {
+            "psi": 0.022124936507909157,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.19584599938297825,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2988845054606484,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14962139209499173,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2342229634173115,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 65
+          },
+          "detections_per_image": {
+            "psi": 0.017185935972888075,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.22050307684228634,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.19857099734972183,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14654390864999736,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2131524849330755,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 57
+          },
+          "detections_per_image": {
+            "psi": 0.023716012755673817,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09549881797841532,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.29506916879380113,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11577037915711587,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3338550567246197,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.045891648901477226,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12584729593643654,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.38056475186145494,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.11519068686645063,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1506581644093326,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 50
+          },
+          "detections_per_image": {
+            "psi": 0.05093789225097072,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1395251245208292,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.5100076015431391,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.12567878898719254,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2773557585457037,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 76
+          },
+          "detections_per_image": {
+            "psi": 0.04408051832036293,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.20395754228533616,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.37520071941444705,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1302755250224012,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2326867557125947,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 62
+          },
+          "detections_per_image": {
+            "psi": 0.03256494771442347,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.17641297871536238,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.23445425237634412,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.047369126978303484,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3291363416359393,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 59
+          },
+          "detections_per_image": {
+            "psi": 0.03377384844533714,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.22341762278274052,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.14205424083298135,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08969387286519102,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.38734556807578724,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 54
+          },
+          "detections_per_image": {
+            "psi": 0.02467398749159601,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1645719421325938,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2817146514575285,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.19164759606931098,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.32017730076749096,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 84
+          },
+          "detections_per_image": {
+            "psi": 0.036415177694081896,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12000214482552986,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.38345135780293543,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.12067520471433196,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.43309758030742035,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 56
+          },
+          "detections_per_image": {
+            "psi": 0.08843492214339337,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.10958587126311502,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.290927023571589,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.07936563264866216,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3626544546949632,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 75
+          },
+          "detections_per_image": {
+            "psi": 0.047513522264312553,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.0767549267014245,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.37152354648533736,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.14150130017702411,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.15078535779925525,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 87
+          },
+          "detections_per_image": {
+            "psi": 0.0597005371201471,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.06958275814244498,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.4055440371259888,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1071595434330149,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.25145172430290597,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 68
+          },
+          "detections_per_image": {
+            "psi": 0.0577043699093845,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.23493145932029783,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.5007497158028992,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.09664398290255527,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.3999665654580018,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 49
+          },
+          "detections_per_image": {
+            "psi": 0.1493693360618626,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1941726793553438,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2983988948766789,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.13423456460302918,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.08321809507435185,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 73
+          },
+          "detections_per_image": {
+            "psi": 0.016259913675493995,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12608662043445878,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.39533641908077827,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08744597450371693,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1658080427576623,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 69
+          },
+          "detections_per_image": {
+            "psi": 0.03480624287365012,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.16962460546422373,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.3349627417270941,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.17561737434234204,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.1750274506413321,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 63
+          },
+          "detections_per_image": {
+            "psi": 0.05258578107375461,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.16751763417972987,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.40619974410115006,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.10750361049887115,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.2530568432113172,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 75
+          },
+          "detections_per_image": {
+            "psi": 0.05261956192943061,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.1158766938445701,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.2866681747987494,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.08655129993156518,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.19387875630629545,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 65
+          },
+          "detections_per_image": {
+            "psi": 0.03480624287365012,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.18567081943363026,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.24363330181447976,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1624525319293932,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.31246698495608377,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 61
+          },
+          "detections_per_image": {
+            "psi": 0.04473808086240979,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.12204999419080029,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.30762354927858354,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.06571675051421372,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.4117554964204044,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 81
+          },
+          "detections_per_image": {
+            "psi": 0.02353020671593946,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.15663322019286474,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.22731224843561484,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.1317625202617985,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "shifted",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.380069275904281,
+            "threshold": 0.25,
+            "flagged": true,
+            "observations": 60
+          },
+          "detections_per_image": {
+            "psi": 0.02332159469518763,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "width": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "height": {
+            "psi": 0.03850295372563077,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "brightness": {
+            "psi": 0.09774446101719098,
+            "threshold": 0.2685867257992287,
+            "flagged": false,
+            "observations": 100
+          },
+          "contrast": {
+            "psi": 0.24101968126886492,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          },
+          "blur": {
+            "psi": 0.10025076872307163,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      },
+      "confidence_proxy": {
+        "status": "normal",
+        "images": 100,
+        "features": {
+          "confidence": {
+            "psi": 0.09070523203585441,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 81
+          },
+          "detections_per_image": {
+            "psi": 0.054802008769971586,
+            "threshold": 0.25,
+            "flagged": false,
+            "observations": 100
+          }
+        }
+      }
+    }
+  ]
+}

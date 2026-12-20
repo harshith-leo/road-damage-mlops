@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS predictions (
  image_hash TEXT NOT NULL, width INTEGER NOT NULL, height INTEGER NOT NULL,
  brightness REAL NOT NULL, contrast REAL NOT NULL, blur REAL NOT NULL,
  n_detections INTEGER NOT NULL, mode TEXT NOT NULL, thresholds TEXT NOT NULL,
- confidence_override REAL, image_retained INTEGER NOT NULL CHECK(image_retained IN (0,1))
+ confidence_override REAL, image_retained INTEGER NOT NULL CHECK(image_retained IN (0,1)),
+ is_demo INTEGER NOT NULL DEFAULT 0 CHECK(is_demo IN (0,1))
 );
 CREATE TABLE IF NOT EXISTS detections (
  id TEXT PRIMARY KEY, prediction_id TEXT NOT NULL REFERENCES predictions(id) ON DELETE CASCADE,
@@ -40,6 +41,9 @@ class Store:
         self.database.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript(SCHEMA)
+            db.execute("BEGIN IMMEDIATE")
+            if "is_demo" not in {row[1] for row in db.execute("PRAGMA table_info(predictions)")}:
+                db.execute("ALTER TABLE predictions ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0 CHECK(is_demo IN (0,1))")
 
     @contextmanager
     def connect(self):
@@ -72,7 +76,7 @@ class Store:
                             new_file = path
                         finally:
                             temporary.unlink(missing_ok=True)
-                db.execute("""INSERT INTO predictions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                db.execute("""INSERT INTO predictions (id,timestamp,model_version,image_hash,width,height,brightness,contrast,blur,n_detections,mode,thresholds,confidence_override,image_retained) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                            (prediction.id, now(), prediction.model_version, image_hash, stats["width"], stats["height"],
                             stats["brightness"], stats["contrast"], stats["blur"], len(prediction.detections), prediction.mode,
                             json.dumps(prediction.thresholds), prediction.confidence_override, int(retained)))
@@ -98,11 +102,12 @@ class Store:
         for name in ("box_pixels", "box_normalized"):
             result[name] = json.loads(result[name])
         result["image_retained"] = bool(result["image_retained"])
+        result["is_demo"] = bool(result["is_demo"])
         result["severity_method"] = "heuristic"
         return result
 
-    def list_detections(self, bbox=None, severity=None, status=None, limit=100, offset=0):
-        filters, params = [], []
+    def list_detections(self, bbox=None, severity=None, status=None, limit=100, offset=0, demo_only=False):
+        filters, params = (["p.is_demo=1"] if demo_only else []), []
         if bbox is not None:
             west, south, east, north = bbox
             filters.append("d.lon BETWEEN ? AND ? AND d.lat BETWEEN ? AND ?")
@@ -118,15 +123,16 @@ class Store:
         with self.connect() as db:
             db.execute("BEGIN")
             total = db.execute("SELECT COUNT(*)" + join + where, params).fetchone()[0]
-            rows = db.execute("SELECT d.*,p.timestamp,p.model_version,p.image_retained" + join + where +
+            rows = db.execute("SELECT d.*,p.timestamp,p.model_version,p.image_retained,p.is_demo" + join + where +
                               " ORDER BY p.timestamp DESC,d.id LIMIT ? OFFSET ?", [*params, limit, offset]).fetchall()
         return {"total": total, "items": [self.detection_row(row) for row in rows]}
 
-    def review(self, detection_id, status, reviewed_class):
+    def review(self, detection_id, status, reviewed_class, demo_only=False):
         with self.connect() as db:
-            cursor = db.execute("UPDATE detections SET review_status=?,reviewed_class=?,reviewed_at=? WHERE id=?",
+            condition = " AND prediction_id IN (SELECT id FROM predictions WHERE is_demo=1)" if demo_only else ""
+            cursor = db.execute("UPDATE detections SET review_status=?,reviewed_class=?,reviewed_at=? WHERE id=?" + condition,
                                 (status, reviewed_class, None if status == "pending" else now(), detection_id))
             if cursor.rowcount == 0:
                 return None
-            row = db.execute("SELECT d.*,p.timestamp,p.model_version,p.image_retained FROM detections d JOIN predictions p ON p.id=d.prediction_id WHERE d.id=?", (detection_id,)).fetchone()
+            row = db.execute("SELECT d.*,p.timestamp,p.model_version,p.image_retained,p.is_demo FROM detections d JOIN predictions p ON p.id=d.prediction_id WHERE d.id=?", (detection_id,)).fetchone()
             return self.detection_row(row)

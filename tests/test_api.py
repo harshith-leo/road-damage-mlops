@@ -199,13 +199,25 @@ def test_opt_in_review_export_and_public_demo(service_config):
         export_reviewed(store, output)
     config["public_demo"] = True
     path.write_text(yaml.safe_dump(config))
+    from src.storage.seed_demo import seed
+    demo_store = Store(config["demo_database_path"])
+    assert seed(demo_store, config["demo_max_rows"]) == 12
+    assert seed(demo_store, config["demo_max_rows"]) == 12
+    with pytest.raises(ValueError):
+        seed(demo_store, 5)
     with TestClient(create_app(service_config, FakeDetector)) as client:
-        detection = upload(client).json()["detections"][0]["id"]
+        result = upload(client, data={"lat":"19.1", "lon":"72.9"}).json()
+        assert result["location"]["latitude"] == 19.1
+        detection = result["detections"][0]["id"]
         info = client.get("/model-info").json()
-        assert info["public_demo"] and not info["retain_images"] and not info["review_writes_enabled"]
-        assert client.get("/detections").json()["items"][0]["image_retained"] is False
-        assert client.patch(f"/detections/{detection}/review", json={"status":"confirmed"}).status_code == 403
-        assert reset_demo(config) == 1
+        assert info["public_demo"] and not info["retain_images"] and info["review_writes_enabled"]
+        listing = client.get("/detections").json()
+        assert listing["total"] == 12 and all(row["is_demo"] for row in listing["items"])
+        assert client.patch(f"/detections/{detection}/review", json={"status":"confirmed"}).status_code == 404
+        assert client.patch("/detections/demo-detection-0/review", json={"status":"confirmed"}).status_code == 200
+        with demo_store.connect() as db:
+            assert db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] == 12
+        assert reset_demo(config) == 12
         assert client.get("/detections").json()["total"] == 0
     assert store.list_detections()["total"] == 3
 
@@ -221,3 +233,27 @@ def test_portrait_pixel_orientation():
     pixels, _ = decode_upload(buffer.getvalue(), "image/jpeg", 10000)
     assert pixels.shape == (100, 80, 3)
     assert pixels[10, 70, 2] > 240 and pixels[10, 10, 2] < 10
+
+
+def test_demo_rate_limit_and_legacy_rows(service_config):
+    from src.storage.store import Store
+    from src.storage.seed_demo import seed
+    path = service_config / "api.yaml"
+    config = yaml.safe_load(path.read_text())
+    config["database_path"], original = config["demo_database_path"], config["database_path"]
+    path.write_text(yaml.safe_dump(config))
+    with TestClient(create_app(service_config, FakeDetector)) as client:
+        legacy_id = upload(client, data={"lat":"19.1","lon":"72.9"}).json()["detections"][0]["id"]
+    config["database_path"] = original
+    config["public_demo"] = True
+    config["demo_rate_limits"]["predict"]["per_client"] = 1
+    config["demo_rate_limits"]["review"]["per_client"] = 2
+    path.write_text(yaml.safe_dump(config))
+    seed(Store(config["demo_database_path"]), 100)
+    with TestClient(create_app(service_config, FakeDetector)) as client:
+        assert client.get("/detections").json()["total"] == 12
+        assert upload(client).status_code == 200
+        assert upload(client).status_code == 429
+        assert client.patch(f"/detections/{legacy_id}/review",json={"status":"confirmed"}).status_code == 404
+        assert client.patch("/detections/demo-detection-1/review",json={"status":"confirmed"}).status_code == 200
+        assert client.patch("/detections/demo-detection-1/review",json={"status":"rejected"}).status_code == 429

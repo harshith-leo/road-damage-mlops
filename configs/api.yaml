@@ -15,3 +15,8 @@ retain_images: false
 public_demo: false
 review_writes_enabled: true
 demo_database_path: runs/demo/demo.db
+demo_max_rows: 100
+demo_rate_limits:
+  window_seconds: 60
+  predict: {per_client: 6, global: 60}
+  review: {per_client: 30, global: 180}

@@ -18,7 +18,7 @@ def export_reviewed(store, output):
     output.mkdir(parents=True, exist_ok=True)
     with store.connect() as db:
         rows = db.execute("""SELECT d.*,p.image_hash,p.image_retained FROM detections d
-            JOIN predictions p ON p.id=d.prediction_id WHERE review_status!='pending'
+            JOIN predictions p ON p.id=d.prediction_id WHERE review_status!='pending' AND p.is_demo=0
             ORDER BY reviewed_at DESC,d.id""").fetchall()
     counts = {"reviewed": len(rows), "exported": 0, "skipped_not_retained": 0, "skipped_missing_image": 0,
               "skipped_rejected": 0, "skipped_duplicate_box": 0, "skipped_invalid_box": 0, "images": 0}

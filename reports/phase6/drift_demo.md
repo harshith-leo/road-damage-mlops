@@ -174,3 +174,16 @@ The target input alert compares with the India stratum of the combined training 
 
 | Comparison | Feature | PSI | Threshold | Flag |
 |---|---|---:|---:|---|
+
+## Follow-up: sensitivity and false alarms
+
+Ten seeded random partitions of the 1,156 unmodified India test images yielded 110 complete 100-image windows (56 omitted per partition). Windows are disjoint within a partition and overlap across repetitions. Input alerts flagged 82/110 (74.5%) and the confidence proxy flagged 41/110 (37.3%). Contrast triggered 79 windows, brightness 3 and blur 1 (overlap possible). This is an empirical false-alarm rate under the uncorrupted-window assumption, not independent route-level evidence. The original 256-image window passed, but the minimum-size window rule is overly sensitive. Do not treat these thresholds as production-ready or tune them using the test results.
+
+| Corruption | Weakest tested flagged strength | Input alert threshold |
+|---|---|---|
+| Darkening | brightness multiplier 0.95 | PSI 0.269 for brightness, 0.25 other features |
+| Gaussian blur | sigma 0.5 px | same |
+| Gaussian noise | standard deviation 5 intensity units | same |
+| Downscaling | dimension multiplier 0.95 | same |
+
+These are the weakest flagged values on the finite grid, using the same 256 images as the earlier experiment. No label or inference was needed for this input-statistic sweep. The false-alarm result means flagged mild shifts must be interpreted cautiously. The confidence proxy threshold is PSI 0.25. On the original eight corrupted windows, confidence alerts flagged both blur and noise strengths and downscaling 0.25. Both darkening strengths and downscaling 0.5 remained normal by confidence while input drift flagged them. Saved records and all tested strengths are in [follow-up JSON](drift_followup.json).

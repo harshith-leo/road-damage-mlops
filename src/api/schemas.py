@@ -87,6 +87,7 @@ class ReviewUpdate(BaseModel):
 
 
 class StoredDetection(Detection):
+    is_demo: bool
     prediction_id: str
     timestamp: str
     model_version: str
