@@ -1,27 +1,43 @@
 {
-  "reference_sha256": "ad8c80a56d9987d472d8f05342cfa2d3864b2fe845360f72c9441dddf6107e88",
+  "reference_sha256": "dd2bc69a76036eda18065d924a3bc7394012c86de2ddcecb819b781803579cbc",
   "test_manifest_sha256": "3a88639713a348975e21bd0c5e397978c2d01f1ea3c462b817f10ed7d64f38b3",
   "original_records_sha256": "c9fda42a0f449ee46898e09d06e492fe2ee62abe6bac2b813636b0cb005311fd",
-  "sample_sha256": "e260bf019484e576172b9094d410c37d92930a08650e3992a05e4ff6694a02db",
-  "seed": 42,
-  "images": 256,
-  "corruptions": {
-    "darkening": [
-      0.55,
-      0.25
+  "sample_sha256": "e2d4ad4a563d00d67ae559f1d8c35d22ec3c861b9f2ffc88841b664f78586ac2",
+  "config": {
+    "seed": 42,
+    "window_sizes": [
+      100,
+      250,
+      500
     ],
-    "blur": [
-      2.0,
-      5.0
-    ],
-    "noise": [
-      18.0,
-      40.0
-    ],
-    "downscaling": [
-      0.5,
-      0.25
-    ]
-  },
-  "mode": "balanced"
+    "window_images": 250,
+    "windows_per_size": 200,
+    "percentile": 99,
+    "input_required_flags": 2,
+    "confidence_required_flags": 1,
+    "reliable_detection_rate": 0.9,
+    "corruption_sample_images": 750,
+    "corruptions": {
+      "darkening": [
+        0.9,
+        0.55,
+        0.25
+      ],
+      "blur": [
+        0.5,
+        2.0,
+        5.0
+      ],
+      "noise": [
+        5.0,
+        18.0,
+        40.0
+      ],
+      "downscaling": [
+        0.9,
+        0.5,
+        0.25
+      ]
+    }
+  }
 }

@@ -1,895 +1,747 @@
 {
-  "normal India test": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "normal",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.04671271751238969,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.15637818894825786,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 0.04021953253513977,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        }
-      }
-    },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.7527539053152326,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.3109066000291698,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 2.596491132365966,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "confidence_proxy": {
-      "status": "normal",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.029254276033362912,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 169
-        },
-        "detections_per_image": {
-          "psi": 0.004257724447207249,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        }
-      }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
+  "reference_sha256": "dd2bc69a76036eda18065d924a3bc7394012c86de2ddcecb819b781803579cbc",
+  "config": {
+    "seed": 42,
+    "window_sizes": [
+      100,
+      250,
+      500
+    ],
+    "window_images": 250,
+    "windows_per_size": 200,
+    "percentile": 99,
+    "input_required_flags": 2,
+    "confidence_required_flags": 1,
+    "reliable_detection_rate": 0.9,
+    "corruption_sample_images": 750,
+    "corruptions": {
+      "darkening": [
+        0.9,
+        0.55,
+        0.25
+      ],
+      "blur": [
+        0.5,
+        2.0,
+        5.0
+      ],
+      "noise": [
+        5.0,
+        18.0,
+        40.0
+      ],
+      "downscaling": [
+        0.9,
+        0.5,
+        0.25
+      ]
+    }
   },
-  "darkening 0.55": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 5.505686004398446,
-          "threshold": 0.2685867257992287,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 6.162765131850255,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 2.522280281466004,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
+  "test_diagnostics": {
+    "100": {
+      "input": {
+        "windows": 200,
+        "any_rate": 0.73,
+        "two_rate": 0.04,
+        "features": {
+          "width": {
+            "median": 0.037249496929483816,
+            "p95": 0.037249496929483816,
+            "p99": 0.037249496929483816,
+            "flag_rate": 0.0
+          },
+          "height": {
+            "median": 0.037249496929483816,
+            "p95": 0.037249496929483816,
+            "p99": 0.037249496929483816,
+            "flag_rate": 0.0
+          },
+          "brightness": {
+            "median": 0.14629560477452735,
+            "p95": 0.2647871319560201,
+            "p99": 0.34787098641712044,
+            "flag_rate": 0.045
+          },
+          "contrast": {
+            "median": 0.29916804839858574,
+            "p95": 0.5008256322390873,
+            "p99": 0.7240265749051277,
+            "flag_rate": 0.715
+          },
+          "blur": {
+            "median": 0.12021001886220439,
+            "p95": 0.21608008222340133,
+            "p99": 0.23986337735981408,
+            "flag_rate": 0.01
+          }
+        }
+      },
+      "confidence_balanced": {
+        "windows": 200,
+        "any_rate": 0.31,
+        "two_rate": 0.0,
+        "features": {
+          "confidence": {
+            "median": 0.1968595118735562,
+            "p95": 0.40254620897740456,
+            "p99": 0.4650534424818218,
+            "flag_rate": 0.31
+          },
+          "detections_per_image": {
+            "median": 0.0441845901396677,
+            "p95": 0.10989492385386639,
+            "p99": 0.13615951137232066,
+            "flag_rate": 0.0
+          }
+        }
+      },
+      "confidence_review": {
+        "windows": 200,
+        "any_rate": 0.035,
+        "two_rate": 0.0,
+        "features": {
+          "confidence": {
+            "median": 0.10804687075618649,
+            "p95": 0.23358385046486804,
+            "p99": 0.2922641337349254,
+            "flag_rate": 0.035
+          },
+          "detections_per_image": {
+            "median": 0.04607500294177916,
+            "p95": 0.12465908552541324,
+            "p99": 0.17736078936520905,
+            "flag_rate": 0.0
+          }
         }
       }
     },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 5.382766073964348,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 5.672439334425903,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 4.469650105051545,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
+    "250": {
+      "input": {
+        "windows": 200,
+        "any_rate": 0.425,
+        "two_rate": 0.0,
+        "features": {
+          "width": {
+            "median": 0.011111047015323828,
+            "p95": 0.011111047015323828,
+            "p99": 0.011111047015323828,
+            "flag_rate": 0.0
+          },
+          "height": {
+            "median": 0.011111047015323828,
+            "p95": 0.011111047015323828,
+            "p99": 0.011111047015323828,
+            "flag_rate": 0.0
+          },
+          "brightness": {
+            "median": 0.07355952374862466,
+            "p95": 0.12512933379080377,
+            "p99": 0.14547952688432333,
+            "flag_rate": 0.0
+          },
+          "contrast": {
+            "median": 0.2380892528557511,
+            "p95": 0.33860072901181765,
+            "p99": 0.3826796678757933,
+            "flag_rate": 0.425
+          },
+          "blur": {
+            "median": 0.054624789359032914,
+            "p95": 0.09810719804224405,
+            "p99": 0.10779927513555175,
+            "flag_rate": 0.0
+          }
+        }
+      },
+      "confidence_balanced": {
+        "windows": 200,
+        "any_rate": 0.005,
+        "two_rate": 0.0,
+        "features": {
+          "confidence": {
+            "median": 0.09789524784063461,
+            "p95": 0.19910199337420165,
+            "p99": 0.24330926268663056,
+            "flag_rate": 0.005
+          },
+          "detections_per_image": {
+            "median": 0.026211990245710724,
+            "p95": 0.055246673554449115,
+            "p99": 0.08459156616743983,
+            "flag_rate": 0.0
+          }
+        }
+      },
+      "confidence_review": {
+        "windows": 200,
+        "any_rate": 0.0,
+        "two_rate": 0.0,
+        "features": {
+          "confidence": {
+            "median": 0.06414477105284921,
+            "p95": 0.11823034365320666,
+            "p99": 0.1478049628459366,
+            "flag_rate": 0.0
+          },
+          "detections_per_image": {
+            "median": 0.024597820275326154,
+            "p95": 0.05741002011774839,
+            "p99": 0.06783615689207538,
+            "flag_rate": 0.0
+          }
         }
       }
     },
-    "confidence_proxy": {
-      "status": "normal",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.054625887527062725,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 150
-        },
-        "detections_per_image": {
-          "psi": 0.015321440372340399,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
+    "500": {
+      "input": {
+        "windows": 200,
+        "any_rate": 0.185,
+        "two_rate": 0.0,
+        "features": {
+          "width": {
+            "median": 0.004029338388997496,
+            "p95": 0.004029338388997496,
+            "p99": 0.004029338388997496,
+            "flag_rate": 0.0
+          },
+          "height": {
+            "median": 0.004029338388997496,
+            "p95": 0.004029338388997496,
+            "p99": 0.004029338388997496,
+            "flag_rate": 0.0
+          },
+          "brightness": {
+            "median": 0.05645343044516192,
+            "p95": 0.08166385037808598,
+            "p99": 0.08977822012278096,
+            "flag_rate": 0.0
+          },
+          "contrast": {
+            "median": 0.21955861352218314,
+            "p95": 0.27561809479133953,
+            "p99": 0.29688193425414655,
+            "flag_rate": 0.185
+          },
+          "blur": {
+            "median": 0.029599768370111697,
+            "p95": 0.047117464519698664,
+            "p99": 0.05324915913385577,
+            "flag_rate": 0.0
+          }
+        }
+      },
+      "confidence_balanced": {
+        "windows": 200,
+        "any_rate": 0.0,
+        "two_rate": 0.0,
+        "features": {
+          "confidence": {
+            "median": 0.06983947691676208,
+            "p95": 0.11623030396550998,
+            "p99": 0.1392168460309908,
+            "flag_rate": 0.0
+          },
+          "detections_per_image": {
+            "median": 0.017429869498348318,
+            "p95": 0.03302828568593352,
+            "p99": 0.03794667316708183,
+            "flag_rate": 0.0
+          }
+        }
+      },
+      "confidence_review": {
+        "windows": 200,
+        "any_rate": 0.0,
+        "two_rate": 0.0,
+        "features": {
+          "confidence": {
+            "median": 0.050994249137387065,
+            "p95": 0.07863234374385805,
+            "p99": 0.08930473638212408,
+            "flag_rate": 0.0
+          },
+          "detections_per_image": {
+            "median": 0.01968996373474579,
+            "p95": 0.03752439347748199,
+            "p99": 0.04587074335607755,
+            "flag_rate": 0.0
+          }
         }
       }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
+    }
   },
-  "darkening 0.25": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 9.322938708569893,
-          "threshold": 0.2685867257992287,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 12.95537887637979,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 5.511300597467295,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
+  "corruptions": {
+    "darkening_0.9": {
+      "kind": "darkening",
+      "strength": 0.9,
+      "input": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "blur": 0.055
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 1,
+        "windows": 200,
+        "rate": 0.005,
+        "feature_rates": {
+          "confidence": 0.005,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 4,
+        "windows": 200,
+        "rate": 0.02,
+        "feature_rates": {
+          "confidence": 0.02,
+          "detections_per_image": 0.0
         }
       }
     },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 10.104485882392227,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 13.459279101345928,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 5.5240111388774595,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
+    "darkening_0.55": {
+      "kind": "darkening",
+      "strength": 0.55,
+      "input": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 1,
+        "windows": 200,
+        "rate": 0.005,
+        "feature_rates": {
+          "confidence": 0.005,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 0,
+        "windows": 200,
+        "rate": 0.0,
+        "feature_rates": {
+          "confidence": 0.0,
+          "detections_per_image": 0.0
         }
       }
     },
-    "confidence_proxy": {
-      "status": "normal",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.1224636167683121,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 96
-        },
-        "detections_per_image": {
-          "psi": 0.07693708637514378,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
+    "darkening_0.25": {
+      "kind": "darkening",
+      "strength": 0.25,
+      "input": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 54,
+        "windows": 200,
+        "rate": 0.27,
+        "feature_rates": {
+          "confidence": 0.27,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 3,
+        "windows": 200,
+        "rate": 0.015,
+        "feature_rates": {
+          "confidence": 0.015,
+          "detections_per_image": 0.0
         }
       }
     },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
+    "blur_0.5": {
+      "kind": "blur",
+      "strength": 0.5,
+      "input": {
+        "flagged": 165,
+        "windows": 200,
+        "rate": 0.825,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 0.0,
+          "contrast": 0.825,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 0,
+        "windows": 200,
+        "rate": 0.0,
+        "feature_rates": {
+          "confidence": 0.0,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 3,
+        "windows": 200,
+        "rate": 0.015,
+        "feature_rates": {
+          "confidence": 0.015,
+          "detections_per_image": 0.0
+        }
+      }
+    },
+    "blur_2.0": {
+      "kind": "blur",
+      "strength": 2.0,
+      "input": {
+        "flagged": 193,
+        "windows": 200,
+        "rate": 0.965,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 0.0,
+          "contrast": 0.965,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.83,
+          "detections_per_image": 1.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.68,
+          "detections_per_image": 1.0
+        }
+      }
+    },
+    "blur_5.0": {
+      "kind": "blur",
+      "strength": 5.0,
+      "input": {
+        "flagged": 197,
+        "windows": 200,
+        "rate": 0.985,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 0.0,
+          "contrast": 0.985,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.0,
+          "detections_per_image": 1.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.0,
+          "detections_per_image": 1.0
+        }
+      }
+    },
+    "noise_5.0": {
+      "kind": "noise",
+      "strength": 5.0,
+      "input": {
+        "flagged": 127,
+        "windows": 200,
+        "rate": 0.635,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 0.0,
+          "contrast": 0.635,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 4,
+        "windows": 200,
+        "rate": 0.02,
+        "feature_rates": {
+          "confidence": 0.02,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 16,
+        "windows": 200,
+        "rate": 0.08,
+        "feature_rates": {
+          "confidence": 0.08,
+          "detections_per_image": 0.0
+        }
+      }
+    },
+    "noise_18.0": {
+      "kind": "noise",
+      "strength": 18.0,
+      "input": {
+        "flagged": 86,
+        "windows": 200,
+        "rate": 0.43,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 0.0,
+          "contrast": 0.43,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 1.0,
+          "detections_per_image": 0.005
+        }
+      },
+      "confidence_review": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 1.0,
+          "detections_per_image": 1.0
+        }
+      }
+    },
+    "noise_40.0": {
+      "kind": "noise",
+      "strength": 40.0,
+      "input": {
+        "flagged": 139,
+        "windows": 200,
+        "rate": 0.695,
+        "feature_rates": {
+          "width": 0.0,
+          "height": 0.0,
+          "brightness": 0.0,
+          "contrast": 0.695,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 1.0,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.995,
+          "detections_per_image": 0.675
+        }
+      }
+    },
+    "downscaling_0.9": {
+      "kind": "downscaling",
+      "strength": 0.9,
+      "input": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "width": 1.0,
+          "height": 1.0,
+          "brightness": 0.0,
+          "contrast": 0.825,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 0,
+        "windows": 200,
+        "rate": 0.0,
+        "feature_rates": {
+          "confidence": 0.0,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 1,
+        "windows": 200,
+        "rate": 0.005,
+        "feature_rates": {
+          "confidence": 0.005,
+          "detections_per_image": 0.0
+        }
+      }
+    },
+    "downscaling_0.5": {
+      "kind": "downscaling",
+      "strength": 0.5,
+      "input": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "width": 1.0,
+          "height": 1.0,
+          "brightness": 0.0,
+          "contrast": 0.86,
+          "blur": 0.945
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 3,
+        "windows": 200,
+        "rate": 0.015,
+        "feature_rates": {
+          "confidence": 0.015,
+          "detections_per_image": 0.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 2,
+        "windows": 200,
+        "rate": 0.01,
+        "feature_rates": {
+          "confidence": 0.01,
+          "detections_per_image": 0.0
+        }
+      }
+    },
+    "downscaling_0.25": {
+      "kind": "downscaling",
+      "strength": 0.25,
+      "input": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "width": 1.0,
+          "height": 1.0,
+          "brightness": 0.0,
+          "contrast": 0.915,
+          "blur": 1.0
+        }
+      },
+      "confidence_balanced": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.775,
+          "detections_per_image": 1.0
+        }
+      },
+      "confidence_review": {
+        "flagged": 200,
+        "windows": 200,
+        "rate": 1.0,
+        "feature_rates": {
+          "confidence": 0.37,
+          "detections_per_image": 1.0
+        }
+      }
+    }
   },
-  "blur 2.0": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.04671271751238969,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.206418130812145,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 8.184700681201901,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
+  "clean_test": {
+    "input": {
+      "flagged": 0,
+      "windows": 200,
+      "rate": 0.0,
+      "feature_rates": {
+        "width": 0.0,
+        "height": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.85,
+        "blur": 0.0
       }
     },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.7527539053152326,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.39369564582692745,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 8.776478915509916,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
+    "confidence_balanced": {
+      "flagged": 4,
+      "windows": 200,
+      "rate": 0.02,
+      "feature_rates": {
+        "confidence": 0.02,
+        "detections_per_image": 0.0
       }
     },
-    "confidence_proxy": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.30599452816135886,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 31
-        },
-        "detections_per_image": {
-          "psi": 0.5688887851268677,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
+    "confidence_review": {
+      "flagged": 10,
+      "windows": 200,
+      "rate": 0.05,
+      "feature_rates": {
+        "confidence": 0.05,
+        "detections_per_image": 0.0
       }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
+    }
   },
-  "blur 5.0": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.04671271751238969,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.2653398015822608,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 12.95537887637979,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
+  "clean_matched_sample": {
+    "input": {
+      "flagged": 0,
+      "windows": 200,
+      "rate": 0.0,
+      "feature_rates": {
+        "width": 0.0,
+        "height": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.665,
+        "blur": 0.0
       }
     },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.7527539053152326,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.4568364884034527,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 14.177741331517533,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
+    "confidence_balanced": {
+      "flagged": 1,
+      "windows": 200,
+      "rate": 0.005,
+      "feature_rates": {
+        "confidence": 0.005,
+        "detections_per_image": 0.0
       }
     },
-    "confidence_proxy": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "status": "insufficient data",
-          "observations": 0
-        },
-        "detections_per_image": {
-          "psi": 1.918719624817634,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
+    "confidence_review": {
+      "flagged": 3,
+      "windows": 200,
+      "rate": 0.015,
+      "feature_rates": {
+        "confidence": 0.015,
+        "detections_per_image": 0.0
       }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
-  },
-  "noise 18.0": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.034802058950573,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.13930138275885798,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 8.743264980560973,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.6619128276014611,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.3501485513340035,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 3.273372168708169,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "confidence_proxy": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 1.5957269402044019,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 85
-        },
-        "detections_per_image": {
-          "psi": 0.14987197629455165,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        }
-      }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
-  },
-  "noise 40.0": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "height": {
-          "psi": 0.011264605836107847,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.041410844797038104,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.20953282188393355,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 11.880770041119519,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 4.934247255519418,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.6493223813585326,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.37205068551002995,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 5.514434721556147,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "confidence_proxy": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.8759457318143089,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 136
-        },
-        "detections_per_image": {
-          "psi": 0.016793875488580932,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        }
-      }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
-  },
-  "downscaling 0.5": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 15.48199312209855,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 15.48199312209855,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.04882338608736629,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.17526280869204658,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 0.20167880938489527,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        }
-      }
-    },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 16.003391823174184,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 16.003391823174184,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.7571638820488388,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.3326497473306295,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 2.3144906660913853,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "confidence_proxy": {
-      "status": "normal",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.06166197794507633,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 136
-        },
-        "detections_per_image": {
-          "psi": 0.013094058884563903,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        }
-      }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
-  },
-  "downscaling 0.25": {
-    "images": 256,
-    "mode": "balanced",
-    "input_target": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 15.48199312209855,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 15.48199312209855,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.04671271751238969,
-          "threshold": 0.2685867257992287,
-          "flagged": false,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.20606475706287344,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 0.5915480108445241,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "input_combined": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "width": {
-          "psi": 16.003391823174184,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "height": {
-          "psi": 16.003391823174184,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "brightness": {
-          "psi": 0.7527539053152326,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "contrast": {
-          "psi": 0.3531865653168814,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        },
-        "blur": {
-          "psi": 2.2525471739709118,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "confidence_proxy": {
-      "status": "shifted",
-      "images": 256,
-      "features": {
-        "confidence": {
-          "psi": 0.1964266770555453,
-          "threshold": 0.25,
-          "flagged": false,
-          "observations": 39
-        },
-        "detections_per_image": {
-          "psi": 0.47443134401272075,
-          "threshold": 0.25,
-          "flagged": true,
-          "observations": 256
-        }
-      }
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
-  },
-  "short window": {
-    "images": 20,
-    "mode": "balanced",
-    "input_target": {
-      "status": "insufficient data",
-      "images": 20,
-      "features": {}
-    },
-    "input_combined": {
-      "status": "insufficient data",
-      "images": 20,
-      "features": {}
-    },
-    "confidence_proxy": {
-      "status": "insufficient data",
-      "images": 20,
-      "features": {}
-    },
-    "reference_version": "phase6-v1",
-    "model_version": "yolo26n-combined-s43-fp32-v1",
-    "min_window_images": 100
+    }
   }
 }

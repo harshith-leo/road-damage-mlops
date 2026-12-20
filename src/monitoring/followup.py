@@ -1,4 +1,5 @@
-﻿"""Test frozen alerts across randomized windows and a finite corruption-strength grid."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Test frozen alerts across randomized windows and a finite corruption-strength grid."""
 import json
 from pathlib import Path
 import random
@@ -13,7 +14,7 @@ from src.evaluation.records import read_records
 
 def run():
     root = Path('reports/phase6')
-    ref = json.loads((root/'drift_reference.json').read_text())
+    ref = json.loads((root/'drift_reference_v1.json').read_text())
     cfg = ref['config']
     paths = [ROOT/line for line in (ROOT/'india_test.txt').read_text().splitlines() if line]
     saved = {row['name']:row for row in read_records('runs/phase4/final/fp32/test/image_records.npz')}

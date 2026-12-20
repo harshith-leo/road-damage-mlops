@@ -1,6 +1,6 @@
-﻿"""Shared image statistics on oriented BGR pixels before model preprocessing."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Shared image statistics on oriented BGR pixels before model preprocessing."""
 import cv2
-import numpy as np
 
 FEATURES = ("width", "height", "brightness", "contrast", "blur")
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Versioned histogram references and drift scores, with no image dependencies in artifacts."""
 import numpy as np
 

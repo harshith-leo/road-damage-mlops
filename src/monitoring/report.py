@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Produce a drift report on prediction metadata and selected serving-mode confidences."""
 import argparse
 import json
@@ -15,16 +16,22 @@ def report_window(reference, input_columns, confidence_columns, image_count, con
     return {"images": image_count, "mode": mode, "reference_version": reference["version"],
             "model_version": reference["model"]["model_version"], "min_window_images": config["min_window_images"],
             "input_target": compare(reference["input"]["India"], input_columns, config, image_count),
-            "input_combined": compare(reference["input"]["combined"], input_columns, config, image_count),
-            "confidence_proxy": compare(reference["confidence"][mode], confidence_columns, config, confidence_image_count)}
+            "input_combined": compare(reference["input"]["combined"], input_columns, {**config, "required_flags": 1}, image_count),
+            "confidence_proxy": compare(reference["confidence"][mode], confidence_columns, {**config, "required_flags": config.get("confidence_required_flags", 1)}, confidence_image_count)}
 
 
 def from_database(store, reference, window, mode):
     with store.connect() as db:
         rows = db.execute("SELECT * FROM predictions WHERE model_version=? ORDER BY timestamp DESC LIMIT ?",
                           (reference["model"]["model_version"], window)).fetchall()
-        matching = [row for row in rows if row["mode"] == mode and row["confidence_override"] is None and
-                    json.loads(row["thresholds"]) == reference["operating_points"][mode]]
+        eligible = db.execute("SELECT * FROM predictions WHERE model_version=? AND mode=? AND confidence_override IS NULL ORDER BY timestamp DESC",
+                              (reference["model"]["model_version"], mode))
+        matching = []
+        for row in eligible:
+            if json.loads(row["thresholds"]) == reference["operating_points"][mode]:
+                matching.append(row)
+                if len(matching) == window:
+                    break
         confidence = []
         for row in matching:
             confidence.extend(r[0] for r in db.execute("SELECT confidence FROM detections WHERE prediction_id=?", (row["id"],)))
@@ -54,13 +61,14 @@ def render_reports(batches, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--window", type=int, default=256)
+    parser.add_argument("--window", type=int, default=None)
     parser.add_argument("--mode", choices=("balanced", "review"), default="balanced")
     parser.add_argument("--output", type=Path, default=Path("runs/service/drift_report.md"))
     args = parser.parse_args()
-    if args.window < 1:
-        parser.error("window must be positive")
     config = yaml.safe_load(Path("configs/api.yaml").read_text())
     reference = json.loads(Path("reports/phase6/drift_reference.json").read_text())
+    window = reference["config"]["window_images"]
+    if args.window is not None and args.window != window:
+        parser.error(f"Window must equal the calibrated size {window}")
     store = Store(config["demo_database_path" if config["public_demo"] else "database_path"])
-    render_reports({"recent predictions": from_database(store, reference, args.window, args.mode)}, args.output)
+    render_reports({"recent predictions": from_database(store, reference, window, args.mode)}, args.output)

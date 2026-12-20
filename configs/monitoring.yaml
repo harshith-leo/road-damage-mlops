@@ -1,4 +1,5 @@
-﻿min_window_images: 100
+# Historical v1 histogram-construction settings. Runtime uses the frozen calibrated reference and configs/drift_calibration.yaml.
+min_window_images: 100
 psi_threshold: 0.25
 psi_bins: 10
 psi_smoothing: 0.5

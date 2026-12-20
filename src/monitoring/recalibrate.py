@@ -1,4 +1,5 @@
-﻿"""Calibrate only on train/validation, then evaluate the frozen drift rule on test."""
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Calibrate only on train/validation, then evaluate the frozen drift rule on test."""
 import argparse
 import hashlib
 import json
@@ -12,7 +13,7 @@ import yaml
 from src.evaluation.records import read_records, verify_manifest_records
 from src.inference.onnx_detector import OnnxDetector
 from src.monitoring.demo import corrupt
-from src.monitoring.drift import calibrated_reference, compare, histogram_reference, psi
+from src.monitoring.drift import calibrated_reference, histogram_reference, psi
 from src.monitoring.reference import ROOT, columns, confidence_columns, hash_file
 from src.monitoring.statistics import FEATURES, image_statistics
 
@@ -159,7 +160,7 @@ def calibrate():
 
 
 def rates(ref,stats,recs,window_members):
-    cfg=ref['config']; size=cfg['window_images']; result={}
+    cfg=ref['config']; result={}
     inputs=scores_for(ref['input']['India'],window_members,lambda ids:input_col(stats,ids),cfg['psi_smoothing'])
     for label,scores,baselines,required in [('input',inputs,ref['input']['India'],cfg['required_flags'])]+[(f'confidence_{mode}',scores_for(ref['confidence'][mode],window_members,lambda ids:confidence_col(recs,ids,thresholds),cfg['psi_smoothing']),ref['confidence'][mode],cfg['confidence_required_flags']) for mode,thresholds in ref['operating_points'].items()]:
         thresholds={k:v['alert_threshold'] for k,v in baselines.items()}; matrix=np.array(list(scores.values())).T
@@ -195,6 +196,10 @@ def evaluate():
             result['corruptions'][name]={'kind':kind,'strength':strength,**rates(ref,stats,recs,members)}
             print(name,{k:v['rate'] for k,v in result['corruptions'][name].items() if isinstance(v,dict)},flush=True)
             (REPORT/'drift_demo.json').write_text(json.dumps(result,indent=2))
+    provenance={'reference_sha256':result['reference_sha256'],'test_manifest_sha256':hash_file(ROOT/'india_test.txt'),
+                'original_records_sha256':hash_file(SAVED/'test/image_records.npz'),
+                'sample_sha256':hashlib.sha256('\n'.join(sample).encode()).hexdigest(),'config':cfg}
+    (REPORT/'drift_demo_provenance.json').write_text(json.dumps(provenance,indent=2))
     print('Clean test',result['clean_test'],flush=True)
 
 

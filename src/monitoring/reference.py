@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Build immutable reference distributions from combined train and saved validation predictions."""
 import hashlib
 import json
@@ -12,7 +13,7 @@ from src.monitoring.drift import histogram_reference, psi
 from src.evaluation.records import read_records, verify_manifest_records
 
 ROOT = Path("data/prepared")
-REPORT = Path("reports/phase6/drift_reference.json")
+REPORT = Path("reports/phase6/drift_reference_v1.json")
 
 
 def hash_file(path):
