@@ -1,6 +1,30 @@
 # AI-powered road damage detection
 
-An MLOps portfolio project for detecting longitudinal cracks, transverse cracks, alligator cracks and potholes from road photographs.
+An MLOps portfolio project for detecting longitudinal cracks, transverse cracks, alligator cracks and potholes from road photographs. Civic road surveys and citizen complaints can be slow to aggregate. This prototype combines object detection with a human review map, reproducible experiments, deployment checks and drift monitoring.
+
+**Demo:** the local CPU container is available; public hosting is pending account setup and artifact publication.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[RDD2022 XML and images] --> B[YOLO conversion and similarity-group split]
+    B --> C[DVC versioned data]
+    C --> D[Local CUDA YOLO training]
+    D --> E[MLflow runs and validation selection]
+    E --> F[FP32 ONNX and frozen evaluation]
+    F --> G[Promotion gate and CI]
+    G --> H[CPU FastAPI and ONNX Runtime]
+    I[React and Leaflet dashboard] --> H
+    H --> I
+    H -->|Local metadata only| J[SQLite and human review]
+    J --> K[Reviewed labels with retained images]
+    J --> L[Input and confidence drift report]
+    K -. future manual retraining .-> D
+    H -->|Public demo| M[Synthetic-only review sandbox]
+```
+
+The held-out test split is used for frozen evaluation only. Checkpoint selection, operating points and promotion decisions use India validation. CI checks committed metrics and a dummy model while the deployment downloads the independently versioned real graph.
 
 ## Dataset and evaluation
 
@@ -87,9 +111,24 @@ The committed promotion candidate and production baseline are compared by valida
 .\.venv\Scripts\python.exe -m src.promotion.gate
 ```
 
-Build the production artifact locally with `docker build -t road-damage:local .` while the ignored hash-pinned `models/road_damage.onnx` is present, then `docker run --rm -p 7860:7860 road-damage:local`. The non-root CPU container serves the dashboard at `http://localhost:7860/` and health at `/health`, with the public seed sandbox enabled by default. Only the graph and matching provenance are copied into the runtime, with no dataset or PyTorch. The real model will be delivered separately from the GitHub source repository when deployment is approved. See [Phase 8 notes](docs/phases/phase-8.md).
+Build the production artifact locally with `docker build -t road-damage:local .` while the ignored hash-pinned `models/road_damage.onnx` is present, then `docker run --rm -p 7860:7860 road-damage:local`. The non-root CPU container serves the dashboard at `http://localhost:7860/` and health at `/health`, with the public seed sandbox enabled by default. Only the graph and matching provenance are copied into the runtime, with no dataset or PyTorch. The real model is delivered separately from the GitHub source repository. A local Compose deployment uses the existing ignored graph. See [Phase 8 notes](docs/phases/phase-8.md).
 
-## Limitations (evaluation draft)
+## Run the complete service locally
+
+With Docker Desktop running and the hash-pinned `models/road_damage.onnx` present:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:7860/health
+Invoke-RestMethod http://127.0.0.1:7860/model-info
+```
+
+Open `http://127.0.0.1:7860/`. Stop it with `docker compose down`. Compose mirrors the Render Free compute cap (512 MiB, 0.1 CPU), so inference can be slower than laptop benchmarks. The public mode permits one active upload at a time, with JPEG/PNG limited to 10 MiB and 12 megapixels, no shared upload persistence and only synthetic review rows. The separate local Python service keeps its existing upload limit.
+
+Hosting instructions and model artifact publication are in [Phase 9 notes](docs/phases/phase-9.md).
+
+## Limitations
 
 - The original filename-block split had 5,264 cross-split perceptual/color links and 1,424 additional geometrically verified links. Content-based grouping reduced both detected cross-split counts to zero. The fixed holdout still has eight low-pHash test candidates (0.7% of 1,156); visual and secondary-similarity checks did not establish near-identical frames. All eight are retained. Unknown route IDs leave possible geographic overlap.
 - The largest connected similarity group contains 2,293 images. Keeping it together changes the train, validation and test class mixes and reduces effective independent sample counts. The split deliberately preserves groups before class balance; all comparisons use the same held-out split.
@@ -99,6 +138,9 @@ Build the production artifact locally with `docker build -t road-damage:local .`
 - A limited validation audit inspected 37 high-confidence unmatched detections. Approximately five looked like possible unannotated road damage in a non-authoritative visual estimate. Localization differences and existing-box overlap were also common. The sample is confidence-selected, so it cannot establish a dataset-wide missing-label rate. No labels were changed. [Audit summary](reports/phase3/label_audit_summary.md).
 
 - Drift is measured against a chosen reference: India-conditioned within the combined training distribution. Simple pixel statistics cannot reliably detect semantic shifts, and confidence drift is only a proxy. Single-feature shifts may be missed by the agreement rule. Japan supplies 56% of combined training images and India supplies 29%.
+
+- Severity is an unvalidated class-and-box-area heuristic. GPS coordinates can be missing, inaccurate or manually selected. FP32 test pothole review recall is 56.5% at 22.0% precision, so many damages are missed and false alarms require human verification. INT8 degraded both validation accuracy and CPU latency. This prototype is unsuitable for safety-critical inspection or autonomous maintenance decisions.
+- Public synthetic markers represent fictional locations and review states. The demo deliberately keeps visitor predictions private and does not collect public feedback for retraining. Free hosting may sleep, reset its seed database or run slowly.
 
 Evidence: [leakage audit](reports/leakage_check.md), [residual pair review](reports/residual_test_pairs.md), and [EDA](reports/eda.md).
 

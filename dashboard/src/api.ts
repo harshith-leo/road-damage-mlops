@@ -23,7 +23,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     const messages: Record<number, string> = {
       413: 'This image is too large. Choose a JPEG or PNG under 10 MiB.',
       415: 'Only JPEG and PNG are accepted. Convert HEIC/HEIF photos to JPEG before uploading.',
-      429: 'The demo rate limit was reached. Please wait a minute and try again.',
+      429: 'The demo is busy or the rate limit was reached. Please try again shortly.',
       403: 'Review writes are unavailable for this item.',
     }
     const payload = await response.json().catch(() => null)

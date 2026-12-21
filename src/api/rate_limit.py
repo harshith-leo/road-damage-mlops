@@ -12,6 +12,7 @@ class DemoRateLimit:
         self.window = -1
         self.global_counts = {}
         self.client_counts = {}
+        self.active_predictions = 0
 
     async def __call__(self, scope, receive, send):
         kind = None
@@ -34,11 +35,23 @@ class DemoRateLimit:
                 client_count = self.client_counts.get(key, 0)
                 rule = self.limits[kind]
                 allowed = global_count < rule["global"] and client_count < rule["per_client"]
-                if allowed:
+                busy = kind == "predict" and self.active_predictions >= self.limits["max_inflight_predictions"]
+                if allowed and not busy:
+                    if kind == "predict":
+                        self.active_predictions += 1
                     self.global_counts[kind] = global_count + 1
                     self.client_counts[key] = client_count + 1
+            if busy:
+                await JSONResponse({"detail": "Demo busy. Try again shortly."}, status_code=429,
+                                   headers={"Retry-After": "2"})(scope, receive, send)
+                return
             if not allowed:
                 await JSONResponse({"detail": "Demo rate limit reached. Try again shortly."}, status_code=429,
                                    headers={"Retry-After": str(self.limits["window_seconds"])})(scope, receive, send)
                 return
-        await self.app(scope, receive, send)
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            if kind == "predict":
+                with self.lock:
+                    self.active_predictions -= 1

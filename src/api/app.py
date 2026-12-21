@@ -68,6 +68,9 @@ def create_app(config_root=ROOT / "configs", detector_factory=OnnxDetector):
     config = yaml.safe_load((config_root / "api.yaml").read_text(encoding="utf-8-sig"))
     if os.environ.get("ROAD_DAMAGE_PUBLIC_DEMO") == "1":
         config["public_demo"] = True
+    if config["public_demo"]:
+        config["max_image_pixels"] = min(config["max_image_pixels"], config["demo_max_image_pixels"])
+        inference["threads"] = config["demo_inference_threads"]
     provenance = yaml.safe_load((config_root / "model.yaml").read_text(encoding="utf-8-sig"))
     model_path = ROOT / inference["model_path"]
 

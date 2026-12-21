@@ -1,0 +1,14 @@
+﻿services:
+  - type: web
+    name: road-damage-mlops
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: MODEL_ARTIFACT
+        sync: false
+      - key: ROAD_DAMAGE_PUBLIC_DEMO
+        value: '1'

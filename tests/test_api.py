@@ -256,3 +256,39 @@ def test_real_model_cpu_contract(service_config):
         response=upload(client)
         assert response.status_code==200
         assert response.json()["model_version"]==client.get("/model-info").json()["model_version"]
+
+
+def test_demo_concurrency_limit():
+    import asyncio
+    from src.api.rate_limit import DemoRateLimit
+
+    async def check():
+        entered = asyncio.Event()
+        release = asyncio.Event()
+        messages = []
+
+        async def endpoint(scope, receive, send):
+            entered.set()
+            await release.wait()
+
+        async def receive():
+            raise AssertionError("Busy request must be rejected before reading its body")
+
+        async def send(message):
+            messages.append(message)
+
+        limits = {"window_seconds": 60, "max_inflight_predictions": 1,
+                  "predict": {"global": 60, "per_client": 6}}
+        app = DemoRateLimit(endpoint, limits)
+        scope = {"type": "http", "method": "POST", "path": "/predict", "client": ("test", 0)}
+        first = asyncio.create_task(app(scope, receive, send))
+        await entered.wait()
+        await app(scope, receive, send)
+        assert messages[0]["status"] == 429
+        release.set()
+        await first
+        assert app.active_predictions == 0
+        await app(scope, receive, send)
+        assert app.active_predictions == 0
+
+    asyncio.run(check())

@@ -13,10 +13,13 @@ database_path: runs/service/predictions.db
 retained_images_path: runs/service/retained_images
 retain_images: false
 public_demo: false
+demo_max_image_pixels: 12000000
+demo_inference_threads: 1
 review_writes_enabled: true
 demo_database_path: runs/demo/demo.db
 demo_max_rows: 100
 demo_rate_limits:
   window_seconds: 60
+  max_inflight_predictions: 1
   predict: {per_client: 6, global: 60}
   review: {per_client: 30, global: 180}

@@ -1,0 +1,13 @@
+﻿services:
+  road-damage:
+    build:
+      context: .
+      args:
+        MODEL_ARTIFACT: ${MODEL_ARTIFACT:-models/road_damage.onnx}
+    ports:
+      - '127.0.0.1:7860:7860'
+    environment:
+      ROAD_DAMAGE_PUBLIC_DEMO: '1'
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.1
